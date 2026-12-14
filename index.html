@@ -1,0 +1,1445 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#faf7f2" />
+  <title>MAISON SÉJOUR — The Bath Edition | Objects of Quiet Hospitality</title>
+  <meta name="description" content="Curated zero-plastic travertine, marble, porcelain, oak, and bamboo bath collections for Airbnb hosts and boutique property managers." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --alabaster: #faf7f2;
+      --travertine: #f1ebe2;
+      --stone: #e5dcd0;
+      --surface: #ffffff;
+      --espresso: #1c1917;
+      --ink: #292524;
+      --taupe: #6d645b;
+      --brass: #9e7852;
+      --brass-deep: #7d5b39;
+      --sage: #485e57;
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--alabaster);
+      color: var(--espresso);
+      font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      padding-bottom: calc(82px + var(--safe-bottom));
+    }
+    h1, h2, h3, .serif {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-weight: 500;
+    }
+
+    /* Mobile-First Sticky Header */
+    .header-wrap {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(250, 247, 242, 0.95);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--stone);
+    }
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 16px;
+      gap: 10px;
+      max-width: 1380px;
+      margin: 0 auto;
+    }
+    .wordmark {
+      display: flex;
+      flex-direction: column;
+      line-height: 1;
+      text-decoration: none;
+      color: var(--espresso);
+    }
+    .wordmark .main {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 19px;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+    }
+    .wordmark .sub {
+      font-size: 8.5px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--brass-deep);
+      margin-top: 3px;
+    }
+    .nav-desktop-links { display: none; }
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .icon-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 1px solid var(--stone);
+      background: #fff;
+      color: var(--espresso);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+    .trade-btn {
+      background: var(--espresso);
+      color: var(--alabaster);
+      border: none;
+      border-radius: 999px;
+      height: 40px;
+      padding: 0 14px;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .trade-badge {
+      background: var(--brass);
+      color: #fff;
+      padding: 2px 7px;
+      border-radius: 999px;
+      font-size: 11px;
+      letter-spacing: 0;
+    }
+
+    /* Expandable Search Bar */
+    .search-drawer {
+      display: none;
+      padding: 0 16px 12px;
+      max-width: 1380px;
+      margin: 0 auto;
+    }
+    .search-drawer.open { display: block; }
+    .search-input {
+      width: 100%;
+      height: 42px;
+      padding: 0 16px;
+      border: 1px solid var(--stone);
+      border-radius: 999px;
+      background: #fff;
+      font-size: 14px;
+      color: var(--espresso);
+      outline: none;
+    }
+    .search-input:focus { border-color: var(--brass); }
+
+    /* Mobile Horizontal Quick-Nav Pills (Trimmed to 3 editorial anchors) */
+    .pill-strip {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding: 8px 16px 12px;
+      scrollbar-width: none;
+      max-width: 1380px;
+      margin: 0 auto;
+    }
+    .pill-strip::-webkit-scrollbar { display: none; }
+    .nav-pill {
+      flex: 0 0 auto;
+      text-decoration: none;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--taupe);
+      background: #fff;
+      border: 1px solid var(--stone);
+      padding: 7px 14px;
+      border-radius: 999px;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+    .nav-pill.active, .nav-pill:hover {
+      background: var(--espresso);
+      color: #fff;
+      border-color: var(--espresso);
+    }
+
+    /* Mobile-First Hero */
+    .hero {
+      display: flex;
+      flex-direction: column;
+      background: var(--travertine);
+      border-bottom: 1px solid var(--stone);
+    }
+    .hero-visual {
+      width: 100%;
+      height: 290px;
+      overflow: hidden;
+    }
+    .hero-visual img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .hero-copy {
+      padding: 28px 18px 34px;
+    }
+    .eyebrow {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--brass-deep);
+      margin-bottom: 10px;
+    }
+    .hero-copy h1 {
+      font-size: 38px;
+      line-height: 1.04;
+      margin: 0 0 14px;
+    }
+    .hero-copy h1 em { font-style: italic; color: var(--brass-deep); }
+    .hero-copy p {
+      font-size: 14px;
+      line-height: 1.7;
+      color: var(--taupe);
+      margin: 0 0 22px;
+    }
+    .hero-cta-row {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 46px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      text-decoration: none;
+      padding: 0 24px;
+      background: var(--espresso);
+      color: #fff;
+      width: 100%;
+    }
+    .hero-sublink {
+      font-size: 11.5px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--taupe);
+      text-decoration: none;
+      border-bottom: 1px solid var(--stone);
+      padding-bottom: 3px;
+      align-self: center;
+    }
+    .hero-sublink:hover {
+      color: var(--espresso);
+      border-color: var(--espresso);
+    }
+    .pillars {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      padding-top: 18px;
+      border-top: 1px solid var(--stone);
+    }
+    .pillar strong {
+      display: block;
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 21px;
+      font-weight: 600;
+    }
+    .pillar span {
+      font-size: 9.5px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--taupe);
+    }
+
+    /* Manifesto */
+    .manifesto {
+      padding: 36px 18px 8px;
+      text-align: center;
+      max-width: 820px;
+      margin: 0 auto;
+    }
+    .manifesto h2 {
+      font-size: 28px;
+      line-height: 1.18;
+      margin: 0 0 10px;
+    }
+    .manifesto p {
+      font-size: 13.5px;
+      line-height: 1.75;
+      color: var(--taupe);
+      margin: 0;
+    }
+
+    main {
+      max-width: 1380px;
+      margin: 0 auto;
+      padding: 16px 0 60px;
+    }
+    .section-head {
+      padding: 28px 18px 14px;
+      border-bottom: 1px solid var(--stone);
+      margin-bottom: 18px;
+    }
+    .section-head h2 {
+      font-size: 32px;
+      margin: 2px 0 6px;
+      line-height: 1.06;
+    }
+    .section-head p {
+      margin: 0;
+      font-size: 13px;
+      color: var(--taupe);
+      line-height: 1.6;
+    }
+
+    /* Sandbox UX #2: Bathroom Finish Matcher */
+    .matcher-bar {
+      padding: 0 18px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .matcher-label {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--taupe);
+    }
+    .matcher-pills {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      padding-bottom: 2px;
+    }
+    .matcher-pills::-webkit-scrollbar { display: none; }
+    .match-pill {
+      flex: 0 0 auto;
+      font-family: inherit;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      color: var(--taupe);
+      background: #fff;
+      border: 1px solid var(--stone);
+      padding: 7px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .match-pill.active {
+      background: var(--espresso);
+      color: #fff;
+      border-color: var(--espresso);
+    }
+    .matcher-note {
+      font-size: 12.5px;
+      color: var(--brass-deep);
+      background: var(--travertine);
+      border: 1px solid var(--stone);
+      border-radius: 10px;
+      padding: 9px 14px;
+      display: none;
+    }
+    .matcher-note.visible { display: block; }
+
+    /* Mobile Snap-Carousel for Turnkey Suites */
+    .suites-grid {
+      display: flex;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      gap: 14px;
+      padding: 4px 18px 14px;
+      scrollbar-width: none;
+    }
+    .suites-grid::-webkit-scrollbar { display: none; }
+    .suite-card {
+      flex: 0 0 86vw;
+      max-width: 390px;
+      scroll-snap-align: start;
+      background: var(--surface);
+      border: 1px solid var(--stone);
+      border-radius: 16px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: opacity 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+    .suite-card.matched {
+      border-color: var(--brass);
+      box-shadow: 0 10px 28px rgba(158, 120, 82, 0.14);
+    }
+    .suite-card.dimmed {
+      opacity: 0.55;
+    }
+    .suite-photo {
+      position: relative;
+      height: 220px;
+      background: var(--travertine);
+    }
+    .suite-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .suite-tag {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      background: rgba(250, 247, 242, 0.94);
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-size: 9.5px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+    .suite-match-badge {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      background: var(--brass-deep);
+      color: #fff;
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-size: 9.5px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      display: none;
+    }
+    .suite-card.matched .suite-match-badge { display: inline-block; }
+    .suite-save {
+      position: absolute;
+      bottom: 10px;
+      right: 12px;
+      background: var(--sage);
+      color: #fff;
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-size: 10.5px;
+      font-weight: 600;
+    }
+    .suite-body {
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+    .suite-pos {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--brass-deep);
+      margin-bottom: 4px;
+    }
+    .suite-body h3 {
+      font-size: 25px;
+      margin: 0 0 8px;
+      line-height: 1.12;
+    }
+    .suite-body p {
+      font-size: 13px;
+      line-height: 1.6;
+      color: var(--taupe);
+      margin: 0 0 14px;
+    }
+    .suite-pieces {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-bottom: 16px;
+    }
+    .piece-chip {
+      font-family: inherit;
+      font-size: 10.5px;
+      background: var(--alabaster);
+      border: 1px solid var(--stone);
+      color: var(--ink);
+      padding: 4px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+    .piece-chip:hover {
+      border-color: var(--brass);
+      background: var(--travertine);
+    }
+    .suite-foot {
+      margin-top: auto;
+      padding-top: 14px;
+      border-top: 1px solid var(--stone);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .suite-pricing .strike {
+      font-size: 11px;
+      color: var(--taupe);
+      text-decoration: line-through;
+      display: block;
+    }
+    .suite-pricing .bundle-amt {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 26px;
+      font-weight: 600;
+    }
+    .suite-pricing .egp { font-size: 10px; color: var(--taupe); }
+    .suite-btn {
+      min-height: 42px;
+      padding: 0 16px;
+      border-radius: 999px;
+      background: var(--espresso);
+      color: #fff;
+      border: 1px solid var(--espresso);
+      font-size: 10.5px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      cursor: pointer;
+    }
+    .suite-btn.in-cart {
+      background: var(--brass-deep);
+      border-color: var(--brass-deep);
+    }
+
+    /* Sandbox UX #4: Concierge Photo Escape Hatch */
+    .concierge-strip {
+      margin: 22px 18px 8px;
+      padding: 20px 22px;
+      background: var(--travertine);
+      border: 1px solid var(--stone);
+      border-radius: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      align-items: flex-start;
+    }
+    .concierge-strip h3 {
+      margin: 0 0 4px;
+      font-size: 24px;
+      line-height: 1.15;
+    }
+    .concierge-strip p {
+      margin: 0;
+      font-size: 13px;
+      color: var(--taupe);
+      line-height: 1.6;
+    }
+    .concierge-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 42px;
+      padding: 0 20px;
+      border-radius: 999px;
+      background: var(--sage);
+      color: #fff;
+      text-decoration: none;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    /* Sandbox UX #3: Progressive Disclosure Category Tabs for 32 Objects */
+    .objects-section {
+      margin-top: 24px;
+    }
+    .category-tabs {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding: 0 18px 16px;
+      scrollbar-width: none;
+    }
+    .category-tabs::-webkit-scrollbar { display: none; }
+    .cat-tab {
+      flex: 0 0 auto;
+      font-family: inherit;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--taupe);
+      background: #fff;
+      border: 1px solid var(--stone);
+      padding: 9px 16px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .cat-tab.active {
+      background: var(--espresso);
+      color: #fff;
+      border-color: var(--espresso);
+    }
+
+    /* Chapters & Objects */
+    .chapter {
+      padding: 0 18px;
+    }
+    .chapter-hero {
+      background: var(--travertine);
+      border: 1px solid var(--stone);
+      border-radius: 14px;
+      overflow: hidden;
+      margin-bottom: 18px;
+    }
+    .chapter-img img {
+      width: 100%;
+      height: 190px;
+      object-fit: cover;
+      display: block;
+    }
+    .chapter-copy { padding: 20px; }
+    .chapter-copy h2 { font-size: 28px; margin: 0 0 8px; line-height: 1.1; }
+    .chapter-copy p { font-size: 13px; line-height: 1.65; color: var(--taupe); margin: 0; }
+
+    .obj-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+    .obj-card {
+      background: var(--surface);
+      border: 1px solid var(--stone);
+      border-radius: 14px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .obj-media {
+      position: relative;
+      aspect-ratio: 4 / 3;
+      background: var(--travertine);
+      overflow: hidden;
+      cursor: pointer;
+    }
+    .obj-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .sku-pill {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      background: rgba(250, 247, 242, 0.94);
+      font-size: 9.5px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      padding: 4px 9px;
+      border-radius: 999px;
+      border: 1px solid var(--stone);
+    }
+    .obj-body {
+      padding: 16px 18px 18px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      gap: 6px;
+    }
+    .obj-mat {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--brass-deep);
+    }
+    .obj-title {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 22px;
+      font-weight: 600;
+      line-height: 1.16;
+      margin: 0;
+    }
+    .obj-desc {
+      font-size: 12.5px;
+      line-height: 1.6;
+      color: var(--taupe);
+      margin: 0;
+    }
+    .obj-foot {
+      margin-top: auto;
+      padding-top: 12px;
+      border-top: 1px solid var(--stone);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .obj-price strong {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 24px;
+      font-weight: 600;
+    }
+    .obj-price span { font-size: 10px; color: var(--taupe); margin-left: 3px; }
+    .add-btn {
+      min-height: 40px;
+      padding: 0 16px;
+      border-radius: 999px;
+      background: transparent;
+      border: 1px solid var(--espresso);
+      color: var(--espresso);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      cursor: pointer;
+    }
+    .add-btn.added { background: var(--espresso); color: #fff; }
+
+    /* Floating Mobile Proposal Bar */
+    .floating-bar {
+      position: fixed;
+      left: 14px;
+      right: 14px;
+      bottom: calc(12px + var(--safe-bottom));
+      z-index: 45;
+      background: var(--espresso);
+      color: var(--alabaster);
+      border-radius: 16px;
+      padding: 12px 16px;
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: 0 14px 32px rgba(28, 25, 23, 0.28);
+    }
+    .floating-bar.visible { display: flex; }
+    .floating-bar .fb-meta { font-size: 10.5px; letter-spacing: 0.08em; text-transform: uppercase; color: #d6d3d1; }
+    .floating-bar .fb-total { font-family: "Cormorant Garamond", Georgia, serif; font-size: 22px; font-weight: 600; }
+    .floating-bar .fb-btn {
+      background: var(--brass);
+      color: #fff;
+      border: none;
+      border-radius: 999px;
+      min-height: 40px;
+      padding: 0 16px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      cursor: pointer;
+    }
+
+    /* Bottom-Sheet Modal on Mobile */
+    .backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(28, 25, 23, 0.7);
+      z-index: 80;
+      align-items: flex-end;
+      justify-content: center;
+    }
+    .backdrop.open { display: flex; }
+    .modal {
+      background: var(--alabaster);
+      border-radius: 22px 22px 0 0;
+      width: 100%;
+      max-height: 90vh;
+      overflow: auto;
+      padding: 24px 18px calc(28px + var(--safe-bottom));
+      position: relative;
+      border-top: 1px solid var(--stone);
+    }
+    .sheet-handle {
+      width: 42px;
+      height: 4px;
+      background: var(--stone);
+      border-radius: 999px;
+      margin: 0 auto 14px;
+    }
+    .close-btn {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 1px solid var(--stone);
+      background: #fff;
+      font-size: 18px;
+      cursor: pointer;
+    }
+    .unit-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--travertine);
+      border: 1px solid var(--stone);
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin: 14px 0;
+      gap: 10px;
+    }
+    .stepper {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .step-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 1px solid var(--stone);
+      background: #fff;
+      font-size: 18px;
+      cursor: pointer;
+    }
+    .cart-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #fff;
+      border: 1px solid var(--stone);
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-bottom: 10px;
+      gap: 10px;
+    }
+    .rm-btn {
+      border: 1px solid var(--stone);
+      background: transparent;
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 11px;
+      cursor: pointer;
+    }
+    .reassurance-line {
+      font-size: 11.5px;
+      color: var(--taupe);
+      text-align: center;
+      margin: 14px 0 10px;
+      letter-spacing: 0.02em;
+    }
+    .action-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 8px;
+    }
+    .wa-btn {
+      background: var(--sage);
+      color: #fff;
+      border: none;
+      border-radius: 999px;
+      min-height: 48px;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+    }
+    .copy-link-btn {
+      background: transparent;
+      border: none;
+      color: var(--taupe);
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      text-decoration: underline;
+      text-underline-offset: 4px;
+      cursor: pointer;
+      padding: 6px;
+      align-self: center;
+    }
+    .copy-link-btn:hover { color: var(--espresso); }
+
+    footer {
+      background: var(--espresso);
+      color: var(--travertine);
+      padding: 44px 20px;
+      text-align: center;
+    }
+    footer .f-brand {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 24px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+    footer p { font-size: 11px; color: #a8a29e; letter-spacing: 0.08em; margin: 4px 0; }
+
+    /* Tablet Breakpoint (>= 640px) */
+    @media (min-width: 640px) {
+      .nav { padding: 14px 28px; }
+      .pill-strip { padding: 8px 28px 12px; }
+      .hero-cta-row { flex-direction: row; align-items: center; gap: 20px; }
+      .btn-primary { width: auto; }
+      .hero-sublink { align-self: auto; }
+      .obj-grid { grid-template-columns: repeat(2, 1fr); gap: 20px; }
+      .suites-grid { display: grid; grid-template-columns: repeat(2, 1fr); overflow: visible; padding: 0 28px; }
+      .suite-card { flex: none; max-width: none; }
+      .section-head, .chapter, .matcher-bar, .category-tabs { padding-left: 28px; padding-right: 28px; }
+      .concierge-strip {
+        margin-left: 28px;
+        margin-right: 28px;
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+      }
+      .backdrop { align-items: center; padding: 24px; }
+      .modal { border-radius: 18px; max-width: 720px; padding: 28px; }
+      .sheet-handle { display: none; }
+    }
+
+    /* Desktop Breakpoint (>= 980px) */
+    @media (min-width: 980px) {
+      body { padding-bottom: 0; }
+      .nav { padding: 14px 40px; }
+      .nav-desktop-links {
+        display: flex;
+        gap: 26px;
+        margin-left: 16px;
+      }
+      .nav-desktop-links a {
+        font-size: 11px;
+        font-weight: 600;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        text-decoration: none;
+        color: var(--taupe);
+      }
+      .nav-desktop-links a:hover { color: var(--espresso); }
+      .pill-strip { display: none; }
+      .hero {
+        display: grid;
+        grid-template-columns: 1fr 1.08fr;
+        min-height: 600px;
+      }
+      .hero-visual { order: 2; height: auto; min-height: 540px; }
+      .hero-copy { order: 1; padding: 68px 60px; display: flex; flex-direction: column; justify-content: center; }
+      .hero-copy h1 { font-size: 62px; }
+      .manifesto { padding: 68px 28px 20px; }
+      .manifesto h2 { font-size: 42px; }
+      .section-head, .chapter, .matcher-bar, .category-tabs { padding-left: 40px; padding-right: 40px; }
+      .concierge-strip { margin-left: 40px; margin-right: 40px; padding: 24px 30px; }
+      .suites-grid { padding: 0 40px; gap: 28px; }
+      .suite-photo { height: 300px; }
+      .chapter-hero { display: grid; grid-template-columns: 1fr 1.2fr; }
+      .chapter-hero.text-only { grid-template-columns: 1fr; }
+      .chapter-img img { height: 100%; max-height: 290px; }
+      .chapter-copy { padding: 36px 42px; }
+      .chapter-copy h2 { font-size: 36px; }
+      .obj-grid { grid-template-columns: repeat(3, 1fr); gap: 24px; }
+      .floating-bar { display: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="header-wrap">
+    <header class="nav">
+      <a class="wordmark" href="#">
+        <span class="main">Maison Séjour</span>
+        <span class="sub">Objects of Quiet Hospitality</span>
+      </a>
+      <nav class="nav-desktop-links">
+        <a href="#suites">Turnkey Suites</a>
+        <a href="#objects">Objects &amp; Add-Ons</a>
+        <a href="#concierge">Bathroom Match</a>
+      </nav>
+      <div class="nav-actions">
+        <button id="toggleSearch" class="icon-btn" type="button" aria-label="Search">
+          <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        </button>
+        <button id="openEstimator" class="trade-btn" type="button">
+          Selection <span id="cartBadge" class="trade-badge">0</span>
+        </button>
+      </div>
+    </header>
+    <div id="searchDrawer" class="search-drawer">
+      <input id="searchInput" class="search-input" type="search" placeholder="Search marble, oak, bamboo, reed diffuser..." />
+    </div>
+    <div class="pill-strip">
+      <a class="nav-pill active" href="#suites">Turnkey Suites</a>
+      <a class="nav-pill" href="#objects">Objects &amp; Add-Ons</a>
+      <a class="nav-pill" href="#concierge">Bathroom Match</a>
+    </div>
+  </div>
+
+  <section class="hero">
+    <div class="hero-visual">
+      <img src="assets/suites/cover_hero.jpg" alt="Maison Séjour Travertine Bath Sanctuary" />
+    </div>
+    <div class="hero-copy">
+      <div class="eyebrow">The Bath Edition · Host &amp; Trade Lookbook</div>
+      <h1>Tactile Calm for <em>Five-Star</em> Stays.</h1>
+      <p>
+        Curated exclusively for Airbnb hosts and boutique property managers.
+        Maison Séjour replaces disposable plastics with honed marble, matte porcelain,
+        oiled oak, natural bamboo, amber glass, and handwoven seagrass.
+      </p>
+      <div class="hero-cta-row">
+        <a class="btn-primary" href="#suites">Explore Turnkey Suites</a>
+        <a class="hero-sublink" href="#objects">Or browse 32 individual objects &darr;</a>
+      </div>
+      <div class="pillars">
+        <div class="pillar"><strong>Natural</strong><span>Stone, Oak &amp; Glass</span></div>
+        <div class="pillar"><strong>4 Suites</strong><span>Room-in-a-Box</span></div>
+        <div class="pillar"><strong>32 Objects</strong><span>Host Pricing</span></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="manifesto">
+    <div class="eyebrow">The Maison Séjour Standard</div>
+    <h2>The bathroom is where guests judge the standard of an entire residence.</h2>
+    <p>
+      Every piece in The Bath Edition has been hand-audited for material weight and warm organic harmony —
+      priced transparently for single-unit Superhosts and multi-property portfolios.
+    </p>
+  </div>
+
+  <main>
+    <section id="suites">
+      <div class="section-head">
+        <div class="eyebrow">Swipe or Tap · Room-in-a-Box Collections</div>
+        <h2>Turnkey Bathroom Suites</h2>
+        <p>Complete 7-item sets ready to style — tap any piece chip inside a suite to inspect it up close.</p>
+      </div>
+
+      <div class="matcher-bar">
+        <span class="matcher-label">Match your bathroom finish</span>
+        <div id="matcherPills" class="matcher-pills">
+          <button class="match-pill active" data-match="all" type="button">All Suites</button>
+          <button class="match-pill" data-match="kit_signature_stone" type="button">Warm Beige / Travertine</button>
+          <button class="match-pill" data-match="kit_warm_organic" type="button">White Marble / Editorial</button>
+          <button class="match-pill" data-match="kit_coastal_spa" type="button">Coastal / Sahel &amp; Gouna</button>
+          <button class="match-pill" data-match="kit_superhost_modern" type="button">Dark / Modern High-Turnover</button>
+        </div>
+        <div id="matcherNote" class="matcher-note"></div>
+      </div>
+
+      <div id="suitesGrid" class="suites-grid"></div>
+
+      <div id="concierge" class="concierge-strip">
+        <div>
+          <div class="eyebrow" style="margin-bottom:4px;">Complimentary Styling Match</div>
+          <h3>Not sure which suite fits your tiles?</h3>
+          <p>Send us a quick photo of your bathroom on WhatsApp — we’ll recommend the exact suite and confirm stock.</p>
+        </div>
+        <a id="conciergeWaBtn" class="concierge-btn" href="#" target="_blank" rel="noopener">Send Bathroom Photo &nearr;</a>
+      </div>
+    </section>
+
+    <section id="objects" class="objects-section">
+      <div class="section-head">
+        <div class="eyebrow">À La Carte · 32 Curated Pieces</div>
+        <h2>Individual Objects &amp; Add-Ons</h2>
+        <p>Browse by category to add single pieces or customize a Turnkey Suite.</p>
+      </div>
+      <div id="categoryTabs" class="category-tabs"></div>
+      <div id="chaptersRoot"></div>
+    </section>
+  </main>
+
+  <div id="floatingBar" class="floating-bar">
+    <div>
+      <div class="fb-meta"><span id="fbCount">0</span> Selected</div>
+      <div id="fbTotal" class="fb-total">EGP 0</div>
+    </div>
+    <button id="fbOpenBtn" class="fb-btn" type="button">View Selection &rarr;</button>
+  </div>
+
+  <div id="detailModal" class="backdrop">
+    <div class="modal">
+      <div class="sheet-handle"></div>
+      <button id="closeDetail" class="close-btn">&times;</button>
+      <div id="detailBody"></div>
+    </div>
+  </div>
+
+  <div id="estimatorModal" class="backdrop">
+    <div class="modal">
+      <div class="sheet-handle"></div>
+      <button id="closeEstimator" class="close-btn">&times;</button>
+      <div class="eyebrow">Maison Séjour · Order Estimate</div>
+      <h2 style="margin:0 0 6px;font-size:30px;">Your Bath Selection</h2>
+      <p style="margin:0;font-size:13px;color:var(--taupe);">Scale your selected Turnkey Suites and objects across your active units.</p>
+      <div class="unit-bar">
+        <span style="font-size:12px;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;">Bathrooms / Units</span>
+        <div class="stepper">
+          <button id="decUnit" class="step-btn" type="button">&minus;</button>
+          <strong id="unitDisplay" style="min-width:26px;text-align:center;font-size:16px;">1</strong>
+          <button id="incUnit" class="step-btn" type="button">+</button>
+        </div>
+      </div>
+      <div id="cartItems"></div>
+      <div style="padding-top:14px;border-top:1px solid var(--stone);display:flex;justify-content:space-between;align-items:baseline;">
+        <span style="font-size:11px;letter-spacing:0.1em;text-transform:uppercase;color:var(--taupe);">Estimated Total</span>
+        <span id="cartGrandTotal" class="serif" style="font-size:30px;font-weight:600;">EGP 0</span>
+      </div>
+      <p class="reassurance-line">Cairo, North Coast &amp; El Gouna delivery · No minimum order · Stock confirmed on WhatsApp</p>
+      <div class="action-stack">
+        <a id="waShareBtn" class="wa-btn" href="#" target="_blank" rel="noopener">Confirm Availability on WhatsApp</a>
+        <button id="copyQuoteBtn" class="copy-link-btn" type="button">Copy Summary for Later</button>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <div class="f-brand">Maison Séjour</div>
+    <p>OBJECTS OF QUIET HOSPITALITY · CAIRO · NORTH COAST · EL GOUNA</p>
+    <p style="opacity:0.65;margin-top:10px;">The Bath Edition · Exclusive Trade &amp; Host Lookbook · Prices in EGP</p>
+  </footer>
+
+  <script>
+    // CONFIG: Add your WhatsApp number in international format without '+' (e.g. "2010XXXXXXXX")
+    const WHATSAPP_NUMBER = "";
+
+    function buildWaUrl(message) {
+      const base = WHATSAPP_NUMBER ? `https://wa.me/${WHATSAPP_NUMBER}` : "https://wa.me/";
+      return `${base}?text=${encodeURIComponent(message)}`;
+    }
+
+    const SKUS = [{"id": "MS-BTH-001", "collection": "vanity", "name": "Alba Limestone-Matte 6-Piece Master Suite", "tagline": "Complete 6-piece organic stoneware-finish porcelain ensemble: lidded waste vessel, enclosed brush, rounded dispenser, dual tumblers, and soap dish.", "material": "Matte Porcelain & Brushed Steel", "pieces": "6-Piece Suite", "price": 4960, "image": "assets/skus/MS-BTH-001.jpg"}, {"id": "MS-BTH-002", "collection": "vanity", "name": "Siena Scalloped Sandstone 6-Piece Master Suite", "tagline": "Tactile carved-scallop warm travertine porcelain ensemble delivering resort-grade cohesion across sink and toilet zones.", "material": "Carved Travertine Porcelain", "pieces": "6-Piece Suite", "price": 4960, "image": "assets/skus/MS-BTH-002.jpg"}, {"id": "MS-BTH-003", "collection": "vanity", "name": "Verona Blush-Travertine 4-Piece Countertop Set", "tagline": "Solid natural veined blush-sand marble dispenser, tumbler, and soap dish unified on a matching carved stone vanity tray.", "material": "Natural Honed Marble & Brass Pump", "pieces": "4-Piece Set", "price": 3520, "image": "assets/skus/MS-BTH-003.jpg"}, {"id": "MS-BTH-004", "collection": "vanity", "name": "Carrara Veined Stone 4-Piece Set on Walnut Plinth", "tagline": "Heavyweight sculpted lilac-taupe veined marble vessels resting neatly on a hand-finished walnut wood base tray.", "material": "Natural Veined Marble & Solid Walnut", "pieces": "4-Piece Set", "price": 2320, "image": "assets/skus/MS-BTH-004.jpg"}, {"id": "MS-BTH-005", "collection": "vanity", "name": "Onyx & Natural Bamboo 6-Piece Architectural Suite", "tagline": "Finely fluted matte charcoal 6-piece ensemble crowned with warm natural bamboo lids, collars, and tray accents.", "material": "Fluted Matte Resin-Stone & Natural Bamboo", "pieces": "6-Piece Suite", "price": 1040, "image": "assets/skus/MS-BTH-005.jpg"}, {"id": "MS-BTH-006", "collection": "vanity", "name": "Pebble-Grey & Bamboo 6-Piece Minimalist Suite", "tagline": "Horizontally ribbed warm pebble-grey bathroom suite paired with satin natural bamboo lids and collars.", "material": "Ribbed Matte Stone-Finish & Bamboo", "pieces": "6-Piece Suite", "price": 830, "image": "assets/skus/MS-BTH-006.jpg"}, {"id": "MS-BTH-007", "collection": "vanity", "name": "Botanica Matte Ivory Porcelain 4-Piece Vanity Set", "tagline": "Satin matte cream porcelain pump dispenser, sculpted orb toothbrush holder, and ceramic tray with subtle muted-sage leaf relief.", "material": "Matte Glazed Porcelain", "pieces": "4-Piece Set", "price": 1120, "image": "assets/skus/MS-BTH-007.jpg"}, {"id": "MS-BTH-008", "collection": "vanity", "name": "Kyoto Faceted Ceramic Dispenser Duo on Bamboo Tray", "tagline": "Twin geometric-faceted matte ivory and matte charcoal ceramic pump bottles with bamboo collars unified on a carved bamboo tray.", "material": "Matte Ceramic & Natural Bamboo", "pieces": "3-Piece Duo + Tray", "price": 320, "image": "assets/skus/MS-BTH-008.jpg"}, {"id": "MS-BTH-009", "collection": "vanity", "name": "Atelier Grid Matte Dispenser with Bamboo Collar", "tagline": "Minimalist grid-embossed cylindrical pump dispenser in warm taupe, ivory, or charcoal topped with a tactile bamboo collar.", "material": "Matte Stone-Finish & Bamboo Collar", "pieces": "Single Dispenser", "price": 240, "image": "assets/skus/MS-BTH-009.jpg"}, {"id": "MS-BTH-010", "collection": "vessels", "name": "Aurelia Walnut-Framed Mirror on Brushed Brass Stand", "tagline": "Sculptural tilting oval walnut hardwood vanity mirror poised on a slender brushed-brass countertop easel.", "material": "Solid Walnut Wood & Brushed Brass", "pieces": "Single Mirror", "price": 620, "image": "assets/skus/MS-BTH-010.jpg"}, {"id": "MS-BTH-011", "collection": "vessels", "name": "Nordic Solid Oiled Oak Tissue Vessel", "tagline": "Heirloom-weight solid European oak facial tissue box with softly chamfered edges and satin oiled grain.", "material": "Solid Oiled Oak Wood", "pieces": "Single Vessel", "price": 880, "image": "assets/skus/MS-BTH-011.jpg"}, {"id": "MS-BTH-012", "collection": "vessels", "name": "Siena Linen-Leatherette Valet Tissue Organizer", "tagline": "Two-tone warm ivory and taupe linen-textured leatherette tissue cover with integrated amenity slots for combs or travel kits.", "material": "Textured Linen-Grain Leatherette", "pieces": "Single Valet Box", "price": 350, "image": "assets/skus/MS-BTH-012.jpg"}, {"id": "MS-BTH-013", "collection": "vessels", "name": "Atelier Fluted Stoneware Lidded Apothecary Vessel", "tagline": "Artisanal ribbed cream stoneware canister with domed knob lid and tactile rope-and-wood bead handles for cotton pads or bath salts.", "material": "Fluted Matte Stoneware, Rope & Wood", "pieces": "Single Lidded Vessel", "price": 1200, "image": "assets/skus/MS-BTH-013.jpg"}, {"id": "MS-BTH-014", "collection": "vessels", "name": "Solis Amber Glass & Cork Sphere Apothecary Jar", "tagline": "Mouth-blown warm amber borosilicate glass jar sealed with an oversized natural Portuguese cork sphere stopper.", "material": "Amber Borosilicate Glass & Natural Cork", "pieces": "Single Canister", "price": 1920, "image": "assets/skus/MS-BTH-014.jpg"}, {"id": "MS-BTH-015", "collection": "vessels", "name": "Côte French Cane & Solid Oak Vanity Tray", "tagline": "Woven natural rattan cane webbing framed in solid warm oak with curved carry handles — built for rolled hand towels and bottles.", "material": "Woven Natural Cane & Solid Oak", "pieces": "Single Tray", "price": 1040, "image": "assets/skus/MS-BTH-015.jpg"}, {"id": "MS-BTH-016", "collection": "vessels", "name": "Marquetry Teakwood Architectural Tray Duo", "tagline": "Set of two nesting organic-mosaic natural teakwood trays adding instant warmth to marble vanities or soaking-tub ledges.", "material": "Hand-Laid Natural Teakwood", "pieces": "Set of 2 Trays", "price": 2400, "image": "assets/skus/MS-BTH-016.jpg"}, {"id": "MS-BTH-017", "collection": "vessels", "name": "Onsen Slatted Bamboo Bath Mat & Soap Dish", "tagline": "Water-resistant natural bamboo slatted spa mat paired with a matching self-draining carved bamboo bar-soap dish.", "material": "Water-Treated Natural Bamboo", "pieces": "2-Piece Spa Set", "price": 400, "image": "assets/skus/MS-BTH-017.jpg"}, {"id": "MS-BTH-018", "collection": "scent", "name": "Noir & Brass 3-Piece Signature Fragrance Coffret", "tagline": "Curated boutique fragrance ritual pairing a matte charcoal reed diffuser, scented candle, and fine linen room mist with brushed-gold caps.", "material": "Matte Black Glass & Brushed Brass", "pieces": "3-Piece Fragrance Set", "price": 1680, "image": "assets/skus/MS-BTH-018.jpg"}, {"id": "MS-BTH-019", "collection": "scent", "name": "Neroli & Driftwood Glass Reed Diffuser", "tagline": "Heavyweight clear apothecary glass reed diffuser crowned with a brushed brass collar and natural rattan reeds.", "material": "Heavy Apothecary Glass & Brushed Gold", "pieces": "Diffuser + Reeds", "price": 1150, "image": "assets/skus/MS-BTH-019.jpg"}, {"id": "MS-BTH-020", "collection": "scent", "name": "Velvet Taupe Frosted Glass Wood-Wick Candle Trio", "tagline": "Three frosted sand-taupe glass candle vessels poured with clean-burning scented wax and crackling natural wood wicks.", "material": "Frosted Sand Glass & Natural Wood Wick", "pieces": "Set of 3 Candles", "price": 1330, "image": "assets/skus/MS-BTH-020.jpg"}, {"id": "MS-BTH-021", "collection": "scent", "name": "Sanctuary Scent, Candle & Wood Tray Vignette", "tagline": "Ready-to-style circular solid wood tray ensemble combining an amber glass diffuser, ribbed votive holder, frosted candle, and rattan accents.", "material": "Natural Wood, Ribbed Glass & Wax", "pieces": "5-Piece Styled Tray", "price": 1200, "image": "assets/skus/MS-BTH-021.jpg"}, {"id": "MS-BTH-022", "collection": "scent", "name": "Travertine Stoneware Pillar Candle Holder", "tagline": "Porous sand-toned cylindrical stoneware candle vessel accented with twisted organic cotton rope and raw wooden beads.", "material": "Textured Stoneware, Cotton Rope & Wood", "pieces": "Single Holder", "price": 640, "image": "assets/skus/MS-BTH-022.jpg"}, {"id": "MS-BTH-023", "collection": "scent", "name": "Alabaster Sculpted Stoneware Taper Trio", "tagline": "Graduated set of rustic off-white sculpted ceramic taper holders adding organic architectural height to bathroom shelves.", "material": "Rustic Matte Stoneware & Twine", "pieces": "Set of 3 Heights", "price": 350, "image": "assets/skus/MS-BTH-023.jpg"}, {"id": "MS-BTH-024", "collection": "scent", "name": "Terre Two-Tone Earth Ceramic Sculptural Vase", "tagline": "Matte sand and rich umber glazed ceramic architectural vase ideal for dried pampas plumes or preserved eucalyptus.", "material": "Hand-Glazed Earth Stoneware", "pieces": "Single Vase", "price": 1040, "image": "assets/skus/MS-BTH-024.jpg"}, {"id": "MS-BTH-025", "collection": "scent", "name": "Fluted Ivory Porcelain Botanical Planter", "tagline": "Ribbed matte porcelain countertop planter paired with lifelike moisture-resistant eucalyptus foliage for zero-upkeep freshness.", "material": "Fluted Matte Porcelain & Faux Botanicals", "pieces": "Single Planter", "price": 390, "image": "assets/skus/MS-BTH-025.jpg"}, {"id": "MS-BTH-026", "collection": "storage", "name": "Palazzo Ivory Leatherette Bin & Tissue Duo", "tagline": "Five-star hotel classic: structured matte ivory pebbled-leatherette open waste bin paired with a matching tissue cover.", "material": "Structured Matte Ivory Leatherette", "pieces": "2-Piece Suite Duo", "price": 1680, "image": "assets/skus/MS-BTH-026.jpg"}, {"id": "MS-BTH-027", "collection": "storage", "name": "Gouna Woven Jute & Cotton Macramé Bin & Tissue Duo", "tagline": "Coastal resort essential combining hand-coiled natural jute and cream cotton macramé trim across tissue cover and waste basket.", "material": "Natural Jute Rope & Cotton Macramé", "pieces": "2-Piece Coastal Duo", "price": 400, "image": "assets/skus/MS-BTH-027.jpg"}, {"id": "MS-BTH-028", "collection": "storage", "name": "Sahel Handwoven Seagrass & Linen Laundry Hamper", "tagline": "Architectural cylindrical woven seagrass hamper with a tailored removable ivory linen liner and flat woven lid.", "material": "Natural Seagrass & Washable Linen", "pieces": "Single Lidded Hamper", "price": 2560, "image": "assets/skus/MS-BTH-028.jpg"}, {"id": "MS-BTH-029", "collection": "storage", "name": "Kyoto Slatted Bamboo & Linen Lidded Storage Trio", "tagline": "Three graduated slatted natural bamboo organizers lined in cream linen to conceal backup towels, toilet rolls, and guest refills.", "material": "Slatted Natural Bamboo & Linen Liner", "pieces": "Set of 3 Boxes", "price": 1360, "image": "assets/skus/MS-BTH-029.jpg"}, {"id": "MS-BTH-030", "collection": "storage", "name": "Coton Woven Rope Guest Towel Baskets (3-Pc)", "tagline": "Three structured hand-coiled ivory cotton-rope baskets with integrated side handles for rolled hand towels and spa amenities.", "material": "100% Heavyweight Woven Cotton Rope", "pieces": "Set of 3 Baskets", "price": 540, "image": "assets/skus/MS-BTH-030.jpg"}, {"id": "MS-BTH-031", "collection": "storage", "name": "Atelier Matte Black 5-Piece Architectural Shower Caddy Suite", "tagline": "Zero-drill rust-proof powder-coated matte black wire corner shelves, twin soap racks, and vertical tumbler caddy for crisp shower organization.", "material": "Powder-Coated Rust-Proof Metal", "pieces": "5-Piece Wall Suite", "price": 540, "image": "assets/skus/MS-BTH-031.jpg"}, {"id": "MS-BTH-032", "collection": "storage", "name": "Nuage Oatmeal Terry 100% Cotton Spa Bathrobe", "tagline": "Plush, heavyweight 100% pure cotton shawl-collar hotel bathrobe in signature warm oatmeal-taupe.", "material": "100% Pure Heavyweight Cotton Terry", "pieces": "Single Bathrobe", "price": 1520, "image": "assets/skus/MS-BTH-032.jpg"}];
+    const SUITES = [{"id": "kit_signature_stone", "roman": "TURNKEY SUITE I", "name": "The Alba Signature Master Bath Kit", "positioning": "Flagship Luxury Listing · Zamalek / New Cairo / El Gouna Penthouse", "matchNote": "Best for warm beige, travertine, or wood-toned bathrooms — matte limestone porcelain and oiled oak elevate neutral tile immediately.", "description": "Our flagship stone-and-oak architectural setup combining the 6-piece limestone-matte porcelain master suite, oiled oak tissue vessel, amber apothecary jar, walnut-and-brass mirror, signature fragrance coffret, and seagrass hamper.", "sku_ids": ["MS-BTH-001", "MS-BTH-010", "MS-BTH-011", "MS-BTH-014", "MS-BTH-018", "MS-BTH-025", "MS-BTH-028"], "hero_image": "assets/suites/cover_hero.jpg", "a_la_carte": 13010, "bundle_price": 11400, "savings": 1610}, {"id": "kit_warm_organic", "roman": "TURNKEY SUITE II", "name": "The Verona Travertine & Cane Vanity Kit", "positioning": "Boutique Design Stay · High-ADR Editorial Unit", "matchNote": "Best for white marble or bright minimalist bathrooms — blush travertine and French cane add immediate editorial warmth for listing photos.", "description": "Built around solid honed blush-travertine stone, woven French cane, fluted stoneware, and sculpted candle vessels for warm, magazine-ready listing photography.", "sku_ids": ["MS-BTH-003", "MS-BTH-013", "MS-BTH-015", "MS-BTH-019", "MS-BTH-022", "MS-BTH-024", "MS-BTH-026"], "hero_image": "assets/suites/vanity_suite.jpg", "a_la_carte": 10270, "bundle_price": 9000, "savings": 1270}, {"id": "kit_coastal_spa", "roman": "TURNKEY SUITE III", "name": "The Sahel Coastal & Onsen Spa Kit", "positioning": "North Coast / Red Sea Villa · Barefoot Luxury", "matchNote": "Best for Sahel and El Gouna villas — moisture-hardy bamboo, woven jute, and plush cotton terry built for humid coastal stays.", "description": "Moisture-hardy natural bamboo, woven jute macramé, stoneware planters, wood-wick candles, slatted bamboo bath mat, and plush oatmeal cotton spa robe.", "sku_ids": ["MS-BTH-006", "MS-BTH-017", "MS-BTH-020", "MS-BTH-025", "MS-BTH-027", "MS-BTH-030", "MS-BTH-032"], "hero_image": "assets/suites/spa_sanctuary.jpg", "a_la_carte": 5410, "bundle_price": 4750, "savings": 660}, {"id": "kit_superhost_modern", "roman": "TURNKEY SUITE IV", "name": "The Onyx Superhost Turnkey Kit", "positioning": "Multi-Unit Portfolio Manager · High-Turnover Value & Cohesion", "matchNote": "Best for modern grey/dark tiles or high-turnover multi-unit portfolios — durable fluted charcoal, bamboo, and zero-drill shower caddies.", "description": "Cohesive fluted charcoal & bamboo 6-piece suite paired with matte architectural shower caddies, linen-leatherette valet tissue box, cotton rope towel baskets, and bamboo storage boxes — engineered for effortless scalability.", "sku_ids": ["MS-BTH-005", "MS-BTH-008", "MS-BTH-012", "MS-BTH-021", "MS-BTH-029", "MS-BTH-030", "MS-BTH-031"], "hero_image": "assets/suites/hardware_suite.jpg", "a_la_carte": 5350, "bundle_price": 4650, "savings": 700}];
+    const CHAPTERS = [{"id": "vanity", "roman": "CHAPTER I", "short": "Vanity", "title": "Sculptural Vanity Suites & Dispensers", "subtitle": "Carved honed marble, sandstone-textured porcelain, and fluted bamboo architectural ensembles that establish quiet luxury at the very first wash.", "banner": "assets/suites/vanity_suite.jpg"}, {"id": "vessels", "roman": "CHAPTER II", "short": "Vessels & Trays", "title": "Countertop Vessels, Trays & Hardwood Objects", "subtitle": "Heirloom oiled oak tissue covers, mouth-blown amber glass canisters, woven French cane trays, and brushed-brass vanity mirrors.", "banner": ""}, {"id": "scent", "roman": "CHAPTER III", "short": "Scent & Botanicals", "title": "Signature Scent, Candlelight & Botanicals", "subtitle": "Curated boutique fragrance coffrets, wood-wick frosted candles, raw travertine stoneware taper holders, and maintenance-free greenery.", "banner": "assets/suites/scent_botanical.jpg"}, {"id": "storage", "roman": "CHAPTER IV", "short": "Storage & Spa", "title": "Woven Storage, Spa Textiles & Shower Architecture", "subtitle": "Hand-braided seagrass hampers, linen-lined bamboo storage boxes, plush oatmeal cotton robes, and zero-drill matte metal shower caddies.", "banner": "assets/suites/spa_sanctuary.jpg"}];
+
+    const byId = Object.fromEntries(SKUS.map(s => [s.id, s]));
+    const cart = new Map();
+    let units = 1;
+    let activeMatch = "all";
+    let activeCategory = "vanity";
+
+    const suitesGrid = document.getElementById("suitesGrid");
+    const chaptersRoot = document.getElementById("chaptersRoot");
+    const categoryTabs = document.getElementById("categoryTabs");
+    const matcherPills = document.getElementById("matcherPills");
+    const matcherNote = document.getElementById("matcherNote");
+    const searchInput = document.getElementById("searchInput");
+    const searchDrawer = document.getElementById("searchDrawer");
+    const toggleSearch = document.getElementById("toggleSearch");
+    const cartBadge = document.getElementById("cartBadge");
+    const floatingBar = document.getElementById("floatingBar");
+    const fbCount = document.getElementById("fbCount");
+    const fbTotal = document.getElementById("fbTotal");
+    const detailModal = document.getElementById("detailModal");
+    const detailBody = document.getElementById("detailBody");
+    const estimatorModal = document.getElementById("estimatorModal");
+    const cartItems = document.getElementById("cartItems");
+    const unitDisplay = document.getElementById("unitDisplay");
+    const cartGrandTotal = document.getElementById("cartGrandTotal");
+    const copyQuoteBtn = document.getElementById("copyQuoteBtn");
+    const waShareBtn = document.getElementById("waShareBtn");
+    const conciergeWaBtn = document.getElementById("conciergeWaBtn");
+
+    conciergeWaBtn.href = buildWaUrl("Hi Maison Séjour — I'd love a suite recommendation for my bathroom. Sending a photo now:");
+
+    toggleSearch.onclick = () => {
+      searchDrawer.classList.toggle("open");
+      if (searchDrawer.classList.contains("open")) searchInput.focus();
+    };
+
+    document.querySelectorAll(".nav-pill").forEach(p => {
+      p.addEventListener("click", () => {
+        document.querySelectorAll(".nav-pill").forEach(x => x.classList.remove("active"));
+        p.classList.add("active");
+      });
+    });
+
+    matcherPills.querySelectorAll(".match-pill").forEach(btn => {
+      btn.addEventListener("click", () => {
+        activeMatch = btn.dataset.match;
+        matcherPills.querySelectorAll(".match-pill").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        if (activeMatch === "all") {
+          matcherNote.classList.remove("visible");
+        } else {
+          const matchedSuite = SUITES.find(s => s.id === activeMatch);
+          if (matchedSuite) {
+            matcherNote.textContent = matchedSuite.matchNote;
+            matcherNote.classList.add("visible");
+          }
+        }
+        renderSuites();
+      });
+    });
+
+    document.getElementById("closeDetail").onclick = () => detailModal.classList.remove("open");
+    detailModal.onclick = e => { if (e.target === detailModal) detailModal.classList.remove("open"); };
+    document.getElementById("closeEstimator").onclick = () => estimatorModal.classList.remove("open");
+    estimatorModal.onclick = e => { if (e.target === estimatorModal) estimatorModal.classList.remove("open"); };
+    document.getElementById("openEstimator").onclick = () => { renderCart(); estimatorModal.classList.add("open"); };
+    document.getElementById("fbOpenBtn").onclick = () => { renderCart(); estimatorModal.classList.add("open"); };
+
+    document.getElementById("decUnit").onclick = () => { if (units > 1) { units--; renderCart(); updateSummaryBar(); } };
+    document.getElementById("incUnit").onclick = () => { if (units < 100) { units++; renderCart(); updateSummaryBar(); } };
+
+    function updateSummaryBar() {
+      const entries = Array.from(cart.values());
+      const perUnit = entries.reduce((a, b) => a + b.price, 0);
+      cartBadge.textContent = cart.size;
+      fbCount.textContent = `${cart.size} item${cart.size === 1 ? "" : "s"}`;
+      fbTotal.textContent = `EGP ${(perUnit * units).toLocaleString()}`;
+      floatingBar.classList.toggle("visible", cart.size > 0);
+    }
+
+    function toggleCart(entry) {
+      if (cart.has(entry.key)) cart.delete(entry.key);
+      else cart.set(entry.key, entry);
+      updateSummaryBar();
+      renderSuites();
+      renderChapters();
+    }
+
+    function buildSummaryText() {
+      const entries = Array.from(cart.values());
+      const lines = [
+        `MAISON SÉJOUR — BATH SELECTION (${units} Bathroom${units > 1 ? "s" : ""})`,
+        "----------------------------------------",
+        ...entries.map(e => `• [${e.id}] ${e.name} — EGP ${e.price.toLocaleString()} × ${units} = EGP ${(e.price * units).toLocaleString()}`),
+        "----------------------------------------",
+        `ESTIMATED TOTAL: EGP ${(entries.reduce((a, b) => a + b.price, 0) * units).toLocaleString()}`
+      ];
+      return lines.join("\n");
+    }
+
+    function renderSuites() {
+      suitesGrid.innerHTML = "";
+      SUITES.forEach(kit => {
+        const key = "suite:" + kit.id;
+        const added = cart.has(key);
+        const isMatched = activeMatch === kit.id;
+        const isDimmed = activeMatch !== "all" && !isMatched;
+
+        const card = document.createElement("article");
+        card.className = `suite-card${isMatched ? " matched" : ""}${isDimmed ? " dimmed" : ""}`;
+
+        const chipsHtml = kit.sku_ids.map(id => {
+          const obj = byId[id];
+          return obj ? `<button class="piece-chip" data-sku="${obj.id}" type="button" title="Inspect ${obj.name}">${obj.name.split(" ").slice(0, 3).join(" ")}</button>` : "";
+        }).join("");
+
+        card.innerHTML = `
+          <div class="suite-photo">
+            <img src="${kit.hero_image}" alt="${kit.name}" />
+            <span class="suite-tag">${kit.roman}</span>
+            <span class="suite-match-badge">Recommended Match</span>
+            <span class="suite-save">Save EGP ${kit.savings.toLocaleString()}</span>
+          </div>
+          <div class="suite-body">
+            <div class="suite-pos">${kit.positioning}</div>
+            <h3>${kit.name}</h3>
+            <p>${kit.description}</p>
+            <div class="suite-pieces">${chipsHtml}</div>
+            <div class="suite-foot">
+              <div class="suite-pricing">
+                <span class="strike">EGP ${kit.a_la_carte.toLocaleString()}</span>
+                <span class="bundle-amt">${kit.bundle_price.toLocaleString()}</span>
+                <span class="egp">EGP / BATH</span>
+              </div>
+              <button class="suite-btn ${added ? "in-cart" : ""}" type="button">
+                ${added ? "✓ Added" : "+ Add Suite"}
+              </button>
+            </div>
+          </div>
+        `;
+
+        card.querySelectorAll(".piece-chip").forEach(chip => {
+          chip.onclick = () => {
+            const obj = byId[chip.dataset.sku];
+            if (obj) openLightbox(obj);
+          };
+        });
+
+        card.querySelector(".suite-btn").onclick = () => toggleCart({
+          key, type: "Suite", id: kit.roman, name: kit.name, price: kit.bundle_price,
+        });
+        suitesGrid.appendChild(card);
+      });
+    }
+
+    function openLightbox(obj) {
+      const key = "sku:" + obj.id;
+      const added = cart.has(key);
+      detailBody.innerHTML = `
+        <div class="eyebrow">${obj.id} · ${obj.material}</div>
+        <h2 style="margin:0 0 12px;font-size:28px;line-height:1.1;">${obj.name}</h2>
+        <img src="${obj.image}" alt="${obj.name}" style="width:100%;max-height:360px;object-fit:cover;border-radius:12px;border:1px solid var(--stone);margin-bottom:14px;" />
+        <p style="font-size:14px;line-height:1.7;color:var(--taupe);margin:0 0 16px;">${obj.tagline}</p>
+        <div style="display:flex;justify-content:space-between;align-items:center;padding-top:14px;border-top:1px solid var(--stone);gap:12px;">
+          <div>
+            <span style="font-size:10px;letter-spacing:0.1em;text-transform:uppercase;color:var(--taupe);display:block;">${obj.pieces} · Host Price</span>
+            <strong class="serif" style="font-size:28px;">EGP ${obj.price.toLocaleString()}</strong>
+          </div>
+          <button id="lbAddBtn" class="suite-btn ${added ? "in-cart" : ""}" type="button">${added ? "✓ Added" : "+ Add to Selection"}</button>
+        </div>
+      `;
+      detailBody.querySelector("#lbAddBtn").onclick = () => {
+        toggleCart({ key, type: "Object", id: obj.id, name: obj.name, price: obj.price });
+        openLightbox(obj);
+      };
+      detailModal.classList.add("open");
+    }
+
+    function renderCategoryTabs() {
+      categoryTabs.innerHTML = "";
+      CHAPTERS.forEach(ch => {
+        const count = SKUS.filter(s => s.collection === ch.id).length;
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = `cat-tab${activeCategory === ch.id ? " active" : ""}`;
+        btn.textContent = `${ch.short} (${count})`;
+        btn.onclick = () => {
+          activeCategory = ch.id;
+          renderCategoryTabs();
+          renderChapters();
+        };
+        categoryTabs.appendChild(btn);
+      });
+    }
+
+    function renderChapters() {
+      const q = searchInput.value.trim().toLowerCase();
+      chaptersRoot.innerHTML = "";
+
+      const chaptersToRender = q ? CHAPTERS : CHAPTERS.filter(ch => ch.id === activeCategory);
+
+      chaptersToRender.forEach(ch => {
+        const list = SKUS.filter(s => {
+          if (s.collection !== ch.id) return false;
+          if (!q) return true;
+          return `${s.id} ${s.name} ${s.tagline} ${s.material} ${s.pieces}`.toLowerCase().includes(q);
+        });
+        if (!list.length) return;
+
+        const sec = document.createElement("section");
+        sec.className = "chapter";
+        sec.id = ch.id;
+
+        const hero = document.createElement("div");
+        hero.className = ch.banner ? "chapter-hero" : "chapter-hero text-only";
+        hero.innerHTML = `
+          ${ch.banner ? `<div class="chapter-img"><img src="${ch.banner}" alt="${ch.title}" /></div>` : ""}
+          <div class="chapter-copy">
+            <div class="eyebrow">${ch.roman} · ${list.length} CURATED OBJECTS</div>
+            <h2>${ch.title}</h2>
+            <p>${ch.subtitle}</p>
+          </div>
+        `;
+        sec.appendChild(hero);
+
+        const grid = document.createElement("div");
+        grid.className = "obj-grid";
+        list.forEach(obj => {
+          const key = "sku:" + obj.id;
+          const added = cart.has(key);
+          const card = document.createElement("article");
+          card.className = "obj-card";
+          card.innerHTML = `
+            <div class="obj-media">
+              <img src="${obj.image}" alt="${obj.name}" loading="lazy" />
+              <span class="sku-pill">${obj.id}</span>
+            </div>
+            <div class="obj-body">
+              <div class="obj-mat">${obj.material} · ${obj.pieces}</div>
+              <h3 class="obj-title">${obj.name}</h3>
+              <p class="obj-desc">${obj.tagline}</p>
+              <div class="obj-foot">
+                <div class="obj-price"><strong>${obj.price.toLocaleString()}</strong><span>EGP</span></div>
+                <button class="add-btn ${added ? "added" : ""}" type="button">${added ? "✓ Added" : "+ Add"}</button>
+              </div>
+            </div>
+          `;
+          card.querySelector(".obj-media").onclick = () => openLightbox(obj);
+          card.querySelector(".add-btn").onclick = () => toggleCart({
+            key, type: "Object", id: obj.id, name: obj.name, price: obj.price
+          });
+          grid.appendChild(card);
+        });
+        sec.appendChild(grid);
+        chaptersRoot.appendChild(sec);
+      });
+    }
+
+    function renderCart() {
+      unitDisplay.textContent = units;
+      const entries = Array.from(cart.values());
+      if (!entries.length) {
+        cartItems.innerHTML = `<p style="color:var(--taupe);font-size:13.5px;">Your selection is empty. Add a Turnkey Suite or individual objects to estimate your unit investment.</p>`;
+        cartGrandTotal.textContent = "EGP 0";
+        waShareBtn.href = buildWaUrl("Hi Maison Séjour — I'd like to inquire about The Bath Edition suites.");
+        return;
+      }
+      let perUnit = 0;
+      cartItems.innerHTML = "";
+      entries.forEach(e => {
+        perUnit += e.price;
+        const row = document.createElement("div");
+        row.className = "cart-row";
+        row.innerHTML = `
+          <div>
+            <div style="font-size:10px;letter-spacing:0.1em;text-transform:uppercase;color:var(--brass-deep);font-weight:700;">${e.type} · ${e.id}</div>
+            <div style="font-size:13.5px;font-weight:600;">${e.name}</div>
+          </div>
+          <div style="display:flex;align-items:center;gap:10px;">
+            <strong style="white-space:nowrap;">EGP ${(e.price * units).toLocaleString()}</strong>
+            <button class="rm-btn" type="button">&times;</button>
+          </div>
+        `;
+        row.querySelector(".rm-btn").onclick = () => {
+          cart.delete(e.key);
+          updateSummaryBar();
+          renderCart();
+          renderSuites();
+          renderChapters();
+        };
+        cartItems.appendChild(row);
+      });
+      const grand = perUnit * units;
+      cartGrandTotal.textContent = `EGP ${grand.toLocaleString()}`;
+      waShareBtn.href = buildWaUrl(buildSummaryText());
+    }
+
+    copyQuoteBtn.onclick = () => {
+      if (!cart.size) return;
+      navigator.clipboard.writeText(buildSummaryText()).then(() => {
+        copyQuoteBtn.textContent = "Copied ✓";
+        setTimeout(() => copyQuoteBtn.textContent = "Copy Summary for Later", 2000);
+      });
+    };
+
+    searchInput.addEventListener("input", renderChapters);
+    renderSuites();
+    renderCategoryTabs();
+    renderChapters();
+    updateSummaryBar();
+  </script>
+</body>
+</html>
