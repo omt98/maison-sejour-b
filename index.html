@@ -363,8 +363,26 @@
       border-radius: 10px;
       padding: 9px 14px;
       display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
     }
-    .matcher-note.visible { display: block; }
+    .matcher-note.visible { display: flex; }
+    .matcher-reset {
+      background: transparent;
+      border: none;
+      color: var(--espresso);
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 600;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      cursor: pointer;
+      padding: 0;
+      white-space: nowrap;
+    }
+    .matcher-reset:hover { color: var(--brass-deep); }
 
     /* Mobile Snap-Carousel for Turnkey Suites */
     .suites-grid {
@@ -376,6 +394,9 @@
       scrollbar-width: none;
     }
     .suites-grid::-webkit-scrollbar { display: none; }
+    .suites-grid.single-filtered {
+      overflow-x: visible;
+    }
     .suite-card {
       flex: 0 0 86vw;
       max-width: 390px;
@@ -388,6 +409,33 @@
       flex-direction: column;
       transition: opacity 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
     }
+    .suites-grid.single-filtered .suite-card {
+      flex: 1 1 100%;
+      max-width: 100%;
+    }
+    .suite-dots {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 8px;
+      padding: 4px 0 8px;
+    }
+    .suite-dots.hidden { display: none; }
+    .suite-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      border: 1px solid var(--taupe);
+      background: transparent;
+      padding: 0;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .suite-dot.active {
+      width: 18px;
+      background: var(--espresso);
+      border-color: var(--espresso);
+    }
     .suite-card.matched {
       border-color: var(--brass);
       box-shadow: 0 10px 28px rgba(158, 120, 82, 0.14);
@@ -399,6 +447,7 @@
       position: relative;
       height: 220px;
       background: var(--travertine);
+      cursor: pointer;
     }
     .suite-photo img {
       width: 100%;
@@ -471,25 +520,56 @@
     }
     .suite-pieces {
       display: flex;
-      flex-wrap: wrap;
-      gap: 5px;
+      flex-direction: column;
+      gap: 8px;
       margin-bottom: 16px;
     }
-    .piece-chip {
-      font-family: inherit;
-      font-size: 10.5px;
-      background: var(--alabaster);
+    .suite-thumbs {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      padding: 2px 0;
+    }
+    .suite-thumbs::-webkit-scrollbar { display: none; }
+    .suite-thumb-btn {
+      flex: 0 0 auto;
+      width: 48px;
+      height: 48px;
+      padding: 0;
+      border-radius: 10px;
       border: 1px solid var(--stone);
-      color: var(--ink);
-      padding: 4px 10px;
-      border-radius: 999px;
-      cursor: pointer;
-      transition: border-color 0.15s ease, background 0.15s ease;
-    }
-    .piece-chip:hover {
-      border-color: var(--brass);
+      overflow: hidden;
       background: var(--travertine);
+      cursor: pointer;
+      transition: border-color 0.15s ease, transform 0.15s ease;
     }
+    .suite-thumb-btn:hover {
+      border-color: var(--brass);
+      transform: translateY(-1px);
+    }
+    .suite-thumb-btn img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .suite-inspect-link {
+      align-self: flex-start;
+      background: transparent;
+      border: none;
+      padding: 2px 0;
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      color: var(--brass-deep);
+      cursor: pointer;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+    .suite-inspect-link:hover { color: var(--espresso); }
     .suite-foot {
       margin-top: auto;
       padding-top: 14px;
@@ -599,6 +679,52 @@
       background: var(--espresso);
       color: #fff;
       border-color: var(--espresso);
+    }
+
+    /* Search Result Status Bar */
+    .search-status {
+      display: none;
+      margin: 0 18px 16px;
+      padding: 10px 14px;
+      background: var(--travertine);
+      border: 1px solid var(--stone);
+      border-radius: 10px;
+      font-size: 12.5px;
+      color: var(--ink);
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .search-status.visible { display: flex; }
+    .search-clear-btn {
+      background: transparent;
+      border: none;
+      color: var(--brass-deep);
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 600;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      cursor: pointer;
+      padding: 0;
+    }
+    .search-clear-btn:hover { color: var(--espresso); }
+
+    /* Included in Suite Muted Pill */
+    .included-suite-pill {
+      display: inline-flex;
+      align-items: center;
+      align-self: flex-start;
+      gap: 5px;
+      font-size: 10.5px;
+      font-weight: 600;
+      color: var(--sage);
+      background: rgba(72, 94, 87, 0.1);
+      border: 1px solid rgba(72, 94, 87, 0.25);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-top: 2px;
     }
 
     /* Chapters & Objects */
@@ -778,6 +904,100 @@
       border-radius: 999px;
       margin: 0 auto 14px;
     }
+    .modal.suite-breakdown {
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      height: 88vh;
+      max-height: 88vh;
+    }
+    .modal.suite-breakdown #detailBody {
+      display: flex;
+      flex-direction: column;
+      flex: 1 1 auto;
+      min-height: 0;
+      overflow: hidden;
+    }
+    .suite-modal-head {
+      padding: 20px 56px 16px 20px;
+      border-bottom: 1px solid var(--stone);
+      background: var(--alabaster);
+      position: relative;
+      flex-shrink: 0;
+    }
+    .suite-modal-head .sheet-handle {
+      margin: 0 auto 12px;
+      position: relative;
+      left: 18px;
+    }
+    .suite-modal-list {
+      padding: 16px 20px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      flex: 1 1 auto;
+      min-height: 0;
+    }
+    .suite-modal-item {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      background: #fff;
+      border: 1px solid var(--stone);
+      border-radius: 12px;
+      padding: 10px 12px;
+    }
+    .suite-modal-item img {
+      width: 64px;
+      height: 64px;
+      border-radius: 10px;
+      object-fit: cover;
+      border: 1px solid var(--stone);
+      flex-shrink: 0;
+    }
+    .suite-modal-item-info {
+      flex: 1;
+      min-width: 0;
+    }
+    .suite-modal-item-meta {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--brass-deep);
+    }
+    .suite-modal-item-name {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 19px;
+      font-weight: 600;
+      line-height: 1.15;
+      color: var(--espresso);
+      margin: 2px 0;
+    }
+    .suite-modal-item-spec {
+      font-size: 11.5px;
+      color: var(--taupe);
+    }
+    .suite-modal-item-price {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 20px;
+      font-weight: 600;
+      white-space: nowrap;
+      color: var(--espresso);
+    }
+    .suite-modal-foot {
+      padding: 14px 20px calc(18px + var(--safe-bottom));
+      border-top: 1px solid var(--stone);
+      background: var(--travertine);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      flex-shrink: 0;
+    }
     .close-btn {
       position: absolute;
       top: 16px;
@@ -904,8 +1124,19 @@
       .hero-sublink { align-self: auto; }
       .obj-grid { grid-template-columns: repeat(2, 1fr); gap: 20px; }
       .suites-grid { display: grid; grid-template-columns: repeat(2, 1fr); overflow: visible; padding: 0 28px; }
+      .suites-grid.single-filtered { grid-template-columns: 1fr; }
+      .suites-grid.single-filtered .suite-card {
+        display: grid;
+        grid-template-columns: 1.02fr 1fr;
+      }
+      .suites-grid.single-filtered .suite-photo {
+        height: 100%;
+        min-height: 360px;
+      }
+      .suite-dots { display: none !important; }
       .suite-card { flex: none; max-width: none; }
       .section-head, .chapter, .matcher-bar, .category-tabs { padding-left: 28px; padding-right: 28px; }
+      .search-status { margin-left: 28px; margin-right: 28px; }
       .concierge-strip {
         margin-left: 28px;
         margin-right: 28px;
@@ -948,9 +1179,16 @@
       .manifesto { padding: 68px 28px 20px; }
       .manifesto h2 { font-size: 42px; }
       .section-head, .chapter, .matcher-bar, .category-tabs { padding-left: 40px; padding-right: 40px; }
+      .search-status { margin-left: 40px; margin-right: 40px; }
       .concierge-strip { margin-left: 40px; margin-right: 40px; padding: 24px 30px; }
       .suites-grid { padding: 0 40px; gap: 28px; }
+      .suites-grid.single-filtered .suite-photo { min-height: 410px; }
+      .suites-grid.single-filtered .suite-body { padding: 28px 32px; }
       .suite-photo { height: 300px; }
+      .modal.suite-breakdown { max-width: 780px; max-height: 88vh; }
+      .suite-modal-head { padding: 24px 64px 18px 28px; }
+      .suite-modal-list { padding: 18px 28px; }
+      .suite-modal-foot { padding: 16px 28px; }
       .chapter-hero { display: grid; grid-template-columns: 1fr 1.2fr; }
       .chapter-hero.text-only { grid-template-columns: 1fr; }
       .chapter-img img { height: 100%; max-height: 290px; }
@@ -1030,7 +1268,7 @@
       <div class="section-head">
         <div class="eyebrow">Swipe or Tap · Room-in-a-Box Collections</div>
         <h2>Turnkey Bathroom Suites</h2>
-        <p>Complete 7-item sets ready to style — tap any piece chip inside a suite to inspect it up close.</p>
+        <p>Complete 7-item sets ready to style — tap any thumbnail or inspect the full breakdown.</p>
       </div>
 
       <div class="matcher-bar">
@@ -1046,6 +1284,7 @@
       </div>
 
       <div id="suitesGrid" class="suites-grid"></div>
+      <div id="suiteDots" class="suite-dots" aria-label="Suite carousel pagination"></div>
 
       <div id="concierge" class="concierge-strip">
         <div>
@@ -1064,6 +1303,7 @@
         <p>Browse by category to add single pieces or customize a Turnkey Suite.</p>
       </div>
       <div id="categoryTabs" class="category-tabs"></div>
+      <div id="searchStatus" class="search-status"></div>
       <div id="chaptersRoot"></div>
     </section>
   </main>
@@ -1138,8 +1378,10 @@
     let activeCategory = "vanity";
 
     const suitesGrid = document.getElementById("suitesGrid");
+    const suiteDots = document.getElementById("suiteDots");
     const chaptersRoot = document.getElementById("chaptersRoot");
     const categoryTabs = document.getElementById("categoryTabs");
+    const searchStatus = document.getElementById("searchStatus");
     const matcherPills = document.getElementById("matcherPills");
     const matcherNote = document.getElementById("matcherNote");
     const searchInput = document.getElementById("searchInput");
@@ -1150,7 +1392,9 @@
     const fbCount = document.getElementById("fbCount");
     const fbTotal = document.getElementById("fbTotal");
     const detailModal = document.getElementById("detailModal");
+    const detailModalBox = detailModal.querySelector(".modal");
     const detailBody = document.getElementById("detailBody");
+    const closeDetailBtn = document.getElementById("closeDetail");
     const estimatorModal = document.getElementById("estimatorModal");
     const cartItems = document.getElementById("cartItems");
     const unitDisplay = document.getElementById("unitDisplay");
@@ -1158,8 +1402,41 @@
     const copyQuoteBtn = document.getElementById("copyQuoteBtn");
     const waShareBtn = document.getElementById("waShareBtn");
     const conciergeWaBtn = document.getElementById("conciergeWaBtn");
+    const headerWrap = document.querySelector(".header-wrap");
 
     conciergeWaBtn.href = buildWaUrl("Hi Maison Séjour — I'd love a suite recommendation for my bathroom. Sending a photo now:");
+
+    function smoothScrollToSection(selector) {
+      const target = document.querySelector(selector);
+      if (!target) return;
+      const offset = (headerWrap ? headerWrap.getBoundingClientRect().height : 0) + 10;
+      const top = target.getBoundingClientRect().top + window.scrollY - offset;
+      window.scrollTo({ top: Math.max(0, top), behavior: "smooth" });
+    }
+
+    function getSuiteShortName(suite) {
+      const words = suite.name.replace(/^The\s+/i, "").split(" ");
+      return `${words[0]} Suite`;
+    }
+
+    function getIncludedSuiteForSku(skuId) {
+      for (const kit of SUITES) {
+        if (cart.has("suite:" + kit.id) && kit.sku_ids.includes(skuId)) {
+          return kit;
+        }
+      }
+      return null;
+    }
+
+    function resetFinishFilter() {
+      activeMatch = "all";
+      matcherPills.querySelectorAll(".match-pill").forEach(b => {
+        b.classList.toggle("active", b.dataset.match === "all");
+      });
+      matcherNote.classList.remove("visible");
+      matcherNote.innerHTML = "";
+      renderSuites();
+    }
 
     toggleSearch.onclick = () => {
       searchDrawer.classList.toggle("open");
@@ -1180,10 +1457,12 @@
         btn.classList.add("active");
         if (activeMatch === "all") {
           matcherNote.classList.remove("visible");
+          matcherNote.innerHTML = "";
         } else {
           const matchedSuite = SUITES.find(s => s.id === activeMatch);
           if (matchedSuite) {
-            matcherNote.textContent = matchedSuite.matchNote;
+            matcherNote.innerHTML = `<span>${matchedSuite.matchNote}</span><button class="matcher-reset" type="button">Show all 4 suites</button>`;
+            matcherNote.querySelector(".matcher-reset").onclick = resetFinishFilter;
             matcherNote.classList.add("visible");
           }
         }
@@ -1191,7 +1470,7 @@
       });
     });
 
-    document.getElementById("closeDetail").onclick = () => detailModal.classList.remove("open");
+    closeDetailBtn.onclick = () => detailModal.classList.remove("open");
     detailModal.onclick = e => { if (e.target === detailModal) detailModal.classList.remove("open"); };
     document.getElementById("closeEstimator").onclick = () => estimatorModal.classList.remove("open");
     estimatorModal.onclick = e => { if (e.target === estimatorModal) estimatorModal.classList.remove("open"); };
@@ -1230,24 +1509,94 @@
       return lines.join("\n");
     }
 
+    let suiteObserver = null;
+
+    function updateActiveDot(idx) {
+      suiteDots.querySelectorAll(".suite-dot").forEach((dot, i) => {
+        dot.classList.toggle("active", i === idx);
+      });
+    }
+
+    function renderSuiteDots(count) {
+      suiteDots.innerHTML = "";
+      if (count <= 1) {
+        suiteDots.classList.add("hidden");
+        return;
+      }
+      suiteDots.classList.remove("hidden");
+      for (let i = 0; i < count; i++) {
+        const dot = document.createElement("button");
+        dot.type = "button";
+        dot.className = `suite-dot${i === 0 ? " active" : ""}`;
+        dot.setAttribute("aria-label", `View suite ${i + 1}`);
+        dot.onclick = () => {
+          const cards = suitesGrid.querySelectorAll(".suite-card");
+          if (cards[i]) {
+            cards[i].scrollIntoView({ behavior: "smooth", inline: "start", block: "nearest" });
+            updateActiveDot(i);
+          }
+        };
+        suiteDots.appendChild(dot);
+      }
+
+      if (suiteObserver) suiteObserver.disconnect();
+      const cards = Array.from(suitesGrid.querySelectorAll(".suite-card"));
+      if ("IntersectionObserver" in window && cards.length > 1) {
+        suiteObserver = new IntersectionObserver(entries => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting && entry.intersectionRatio >= 0.6) {
+              const idx = cards.indexOf(entry.target);
+              if (idx >= 0) updateActiveDot(idx);
+            }
+          });
+        }, { root: suitesGrid, threshold: 0.6 });
+        cards.forEach(c => suiteObserver.observe(c));
+      }
+    }
+
+    suitesGrid.addEventListener("scroll", () => {
+      if (activeMatch !== "all") return;
+      const cards = Array.from(suitesGrid.querySelectorAll(".suite-card"));
+      if (cards.length <= 1) return;
+      let bestIdx = 0;
+      let bestDist = Infinity;
+      const gridLeft = suitesGrid.getBoundingClientRect().left;
+      cards.forEach((c, i) => {
+        const dist = Math.abs(c.getBoundingClientRect().left - gridLeft);
+        if (dist < bestDist) {
+          bestDist = dist;
+          bestIdx = i;
+        }
+      });
+      updateActiveDot(bestIdx);
+    }, { passive: true });
+
     function renderSuites() {
       suitesGrid.innerHTML = "";
-      SUITES.forEach(kit => {
+      const visibleSuites = activeMatch === "all"
+        ? SUITES
+        : SUITES.filter(kit => kit.id === activeMatch);
+
+      suitesGrid.classList.toggle("single-filtered", visibleSuites.length === 1);
+      if (visibleSuites.length === 1) suitesGrid.scrollLeft = 0;
+
+      visibleSuites.forEach(kit => {
         const key = "suite:" + kit.id;
         const added = cart.has(key);
         const isMatched = activeMatch === kit.id;
-        const isDimmed = activeMatch !== "all" && !isMatched;
 
         const card = document.createElement("article");
-        card.className = `suite-card${isMatched ? " matched" : ""}${isDimmed ? " dimmed" : ""}`;
+        card.className = `suite-card${isMatched ? " matched" : ""}`;
 
-        const chipsHtml = kit.sku_ids.map(id => {
+        const thumbsHtml = kit.sku_ids.map(id => {
           const obj = byId[id];
-          return obj ? `<button class="piece-chip" data-sku="${obj.id}" type="button" title="Inspect ${obj.name}">${obj.name.split(" ").slice(0, 3).join(" ")}</button>` : "";
+          return obj
+            ? `<button class="suite-thumb-btn" type="button" title="${obj.name}"><img src="${obj.image}" alt="${obj.name}" loading="lazy" /></button>`
+            : "";
         }).join("");
 
         card.innerHTML = `
-          <div class="suite-photo">
+          <div class="suite-photo" role="button" tabindex="0" aria-label="Inspect ${kit.name}">
             <img src="${kit.hero_image}" alt="${kit.name}" />
             <span class="suite-tag">${kit.roman}</span>
             <span class="suite-match-badge">Recommended Match</span>
@@ -1257,7 +1606,10 @@
             <div class="suite-pos">${kit.positioning}</div>
             <h3>${kit.name}</h3>
             <p>${kit.description}</p>
-            <div class="suite-pieces">${chipsHtml}</div>
+            <div class="suite-pieces">
+              <div class="suite-thumbs">${thumbsHtml}</div>
+              <button class="suite-inspect-link" type="button">Inspect all ${kit.sku_ids.length} pieces &rarr;</button>
+            </div>
             <div class="suite-foot">
               <div class="suite-pricing">
                 <span class="strike">EGP ${kit.a_la_carte.toLocaleString()}</span>
@@ -1271,26 +1623,85 @@
           </div>
         `;
 
-        card.querySelectorAll(".piece-chip").forEach(chip => {
-          chip.onclick = () => {
-            const obj = byId[chip.dataset.sku];
-            if (obj) openLightbox(obj);
-          };
+        card.querySelector(".suite-photo").onclick = () => openSuiteBreakdown(kit);
+        card.querySelectorAll(".suite-thumb-btn").forEach(btn => {
+          btn.onclick = () => openSuiteBreakdown(kit);
         });
+        card.querySelector(".suite-inspect-link").onclick = () => openSuiteBreakdown(kit);
 
         card.querySelector(".suite-btn").onclick = () => toggleCart({
           key, type: "Suite", id: kit.roman, name: kit.name, price: kit.bundle_price,
         });
         suitesGrid.appendChild(card);
       });
+
+      renderSuiteDots(visibleSuites.length);
+    }
+
+    function openSuiteBreakdown(kit) {
+      const key = "suite:" + kit.id;
+      const added = cart.has(key);
+      detailModalBox.classList.add("suite-breakdown");
+      closeDetailBtn.style.display = "none";
+
+      const itemsHtml = kit.sku_ids.map(id => {
+        const obj = byId[id];
+        if (!obj) return "";
+        return `
+          <div class="suite-modal-item">
+            <img src="${obj.image}" alt="${obj.name}" />
+            <div class="suite-modal-item-info">
+              <div class="suite-modal-item-meta">${obj.id} · ${obj.pieces}</div>
+              <div class="suite-modal-item-name">${obj.name}</div>
+              <div class="suite-modal-item-spec">${obj.material}</div>
+            </div>
+            <div class="suite-modal-item-price">EGP ${obj.price.toLocaleString()}</div>
+          </div>
+        `;
+      }).join("");
+
+      detailBody.innerHTML = `
+        <div class="suite-modal-head">
+          <div class="sheet-handle"></div>
+          <button id="suiteModalClose" class="close-btn" type="button">&times;</button>
+          <div class="eyebrow" style="margin-bottom:4px;">${kit.roman} · ${kit.sku_ids.length}-Piece Breakdown</div>
+          <h2 style="margin:0 0 4px;font-size:26px;line-height:1.1;">${kit.name}</h2>
+          <div style="font-size:11px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:var(--brass-deep);margin-bottom:6px;">${kit.positioning}</div>
+          <p style="margin:0;font-size:12.5px;color:var(--taupe);line-height:1.5;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${kit.description}</p>
+        </div>
+        <div class="suite-modal-list">${itemsHtml}</div>
+        <div class="suite-modal-foot">
+          <div class="suite-pricing">
+            <span class="strike">EGP ${kit.a_la_carte.toLocaleString()}</span>
+            <span class="bundle-amt">${kit.bundle_price.toLocaleString()}</span>
+            <span class="egp">EGP / BATH</span>
+            <span style="display:inline-block;margin-left:8px;background:var(--sage);color:#fff;padding:3px 9px;border-radius:999px;font-size:10.5px;font-weight:600;">Save EGP ${kit.savings.toLocaleString()}</span>
+          </div>
+          <button id="suiteModalAddBtn" class="suite-btn ${added ? "in-cart" : ""}" type="button">
+            ${added ? "✓ Added" : "+ Add Complete Suite"}
+          </button>
+        </div>
+      `;
+
+      detailBody.querySelector("#suiteModalClose").onclick = () => detailModal.classList.remove("open");
+      detailBody.querySelector("#suiteModalAddBtn").onclick = () => {
+        toggleCart({ key, type: "Suite", id: kit.roman, name: kit.name, price: kit.bundle_price });
+        openSuiteBreakdown(kit);
+      };
+      detailModal.classList.add("open");
     }
 
     function openLightbox(obj) {
       const key = "sku:" + obj.id;
       const added = cart.has(key);
+      const includedSuite = getIncludedSuiteForSku(obj.id);
+      detailModalBox.classList.remove("suite-breakdown");
+      closeDetailBtn.style.display = "";
+
       detailBody.innerHTML = `
         <div class="eyebrow">${obj.id} · ${obj.material}</div>
-        <h2 style="margin:0 0 12px;font-size:28px;line-height:1.1;">${obj.name}</h2>
+        <h2 style="margin:0 0 10px;font-size:28px;line-height:1.1;">${obj.name}</h2>
+        ${includedSuite ? `<div class="included-suite-pill" style="margin-bottom:12px;">✓ Included in your ${getSuiteShortName(includedSuite)}</div>` : ""}
         <img src="${obj.image}" alt="${obj.name}" style="width:100%;max-height:360px;object-fit:cover;border-radius:12px;border:1px solid var(--stone);margin-bottom:14px;" />
         <p style="font-size:14px;line-height:1.7;color:var(--taupe);margin:0 0 16px;">${obj.tagline}</p>
         <div style="display:flex;justify-content:space-between;align-items:center;padding-top:14px;border-top:1px solid var(--stone);gap:12px;">
@@ -1325,11 +1736,18 @@
       });
     }
 
+    function clearSearch() {
+      searchInput.value = "";
+      renderCategoryTabs();
+      renderChapters();
+    }
+
     function renderChapters() {
       const q = searchInput.value.trim().toLowerCase();
       chaptersRoot.innerHTML = "";
 
       const chaptersToRender = q ? CHAPTERS : CHAPTERS.filter(ch => ch.id === activeCategory);
+      let totalMatches = 0;
 
       chaptersToRender.forEach(ch => {
         const list = SKUS.filter(s => {
@@ -1338,6 +1756,7 @@
           return `${s.id} ${s.name} ${s.tagline} ${s.material} ${s.pieces}`.toLowerCase().includes(q);
         });
         if (!list.length) return;
+        totalMatches += list.length;
 
         const sec = document.createElement("section");
         sec.className = "chapter";
@@ -1360,6 +1779,7 @@
         list.forEach(obj => {
           const key = "sku:" + obj.id;
           const added = cart.has(key);
+          const includedSuite = getIncludedSuiteForSku(obj.id);
           const card = document.createElement("article");
           card.className = "obj-card";
           card.innerHTML = `
@@ -1370,6 +1790,7 @@
             <div class="obj-body">
               <div class="obj-mat">${obj.material} · ${obj.pieces}</div>
               <h3 class="obj-title">${obj.name}</h3>
+              ${includedSuite ? `<div class="included-suite-pill">✓ Included in your ${getSuiteShortName(includedSuite)}</div>` : ""}
               <p class="obj-desc">${obj.tagline}</p>
               <div class="obj-foot">
                 <div class="obj-price"><strong>${obj.price.toLocaleString()}</strong><span>EGP</span></div>
@@ -1386,13 +1807,29 @@
         sec.appendChild(grid);
         chaptersRoot.appendChild(sec);
       });
+
+      if (q) {
+        searchStatus.innerHTML = `<span>Showing <strong>${totalMatches}</strong> matching object${totalMatches === 1 ? "" : "s"} across all categories</span><button class="search-clear-btn" type="button">Clear search</button>`;
+        searchStatus.querySelector(".search-clear-btn").onclick = clearSearch;
+        searchStatus.classList.add("visible");
+      } else {
+        searchStatus.classList.remove("visible");
+        searchStatus.innerHTML = "";
+      }
     }
 
     function renderCart() {
       unitDisplay.textContent = units;
       const entries = Array.from(cart.values());
       if (!entries.length) {
-        cartItems.innerHTML = `<p style="color:var(--taupe);font-size:13.5px;">Your selection is empty. Add a Turnkey Suite or individual objects to estimate your unit investment.</p>`;
+        cartItems.innerHTML = `
+          <p style="color:var(--taupe);font-size:13.5px;margin:0 0 12px;">Your selection is empty. Add a Turnkey Suite or individual objects to estimate your unit investment.</p>
+          <button id="emptyExploreBtn" class="suite-btn" type="button" style="width:100%;background:transparent;color:var(--espresso);margin-bottom:8px;">Explore Turnkey Suites</button>
+        `;
+        cartItems.querySelector("#emptyExploreBtn").onclick = () => {
+          estimatorModal.classList.remove("open");
+          smoothScrollToSection("#suites");
+        };
         cartGrandTotal.textContent = "EGP 0";
         waShareBtn.href = buildWaUrl("Hi Maison Séjour — I'd like to inquire about The Bath Edition suites.");
         return;
@@ -1435,7 +1872,24 @@
       });
     };
 
-    searchInput.addEventListener("input", renderChapters);
+    let searchScrollTimer = null;
+    searchInput.addEventListener("input", () => {
+      renderChapters();
+      const q = searchInput.value.trim();
+      clearTimeout(searchScrollTimer);
+      if (q) {
+        searchScrollTimer = setTimeout(() => {
+          const objEl = document.getElementById("objects");
+          if (!objEl) return;
+          const headerH = headerWrap ? headerWrap.getBoundingClientRect().height : 0;
+          const rect = objEl.getBoundingClientRect();
+          if (rect.top > window.innerHeight * 0.65 || rect.top < headerH - 40) {
+            smoothScrollToSection("#objects");
+          }
+        }, 200);
+      }
+    });
+
     renderSuites();
     renderCategoryTabs();
     renderChapters();
