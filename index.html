@@ -1197,6 +1197,428 @@
       .obj-grid { grid-template-columns: repeat(3, 1fr); gap: 24px; }
       .floating-bar { display: none !important; }
     }
+
+    /* === Variant B UX Upgrades === */
+    .objects-toolbar {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding: 0 18px 16px;
+    }
+    .objects-toolbar .category-tabs {
+      padding: 0;
+    }
+    .sort-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 8px;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--taupe);
+    }
+    .sort-select {
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--espresso);
+      background: #fff;
+      border: 1px solid var(--stone);
+      border-radius: 999px;
+      padding: 7px 14px;
+      cursor: pointer;
+    }
+    .sort-select:focus { outline: 2px solid var(--brass); outline-offset: 1px; }
+
+    .obj-card {
+      cursor: pointer;
+      transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .obj-card:hover {
+      border-color: var(--brass);
+      transform: translateY(-2px);
+      box-shadow: 0 10px 24px rgba(28, 25, 23, 0.06);
+    }
+
+    .obj-actions-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 4px;
+    }
+    .add-btn.locked {
+      background: var(--travertine);
+      border-color: var(--stone);
+      color: var(--sage);
+      cursor: default;
+    }
+    .add-extra-link {
+      background: transparent;
+      border: none;
+      padding: 2px 4px;
+      font-family: inherit;
+      font-size: 10.5px;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--brass-deep);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      cursor: pointer;
+    }
+    .add-extra-link:hover { color: var(--espresso); }
+
+    .qty-mini {
+      display: inline-flex;
+      align-items: center;
+      border: 1px solid var(--espresso);
+      border-radius: 999px;
+      background: var(--espresso);
+      color: #fff;
+      height: 40px;
+      overflow: hidden;
+    }
+    .qty-mini button {
+      width: 34px;
+      height: 100%;
+      border: none;
+      background: transparent;
+      color: #fff;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .qty-mini button:hover { background: rgba(255, 255, 255, 0.14); }
+    .qty-mini .qty-val {
+      min-width: 24px;
+      text-align: center;
+      font-size: 12.5px;
+      font-weight: 700;
+    }
+    .qty-mini.light {
+      background: #fff;
+      color: var(--espresso);
+      border-color: var(--stone);
+      height: 34px;
+    }
+    .qty-mini.light button { color: var(--espresso); width: 28px; font-size: 15px; }
+    .qty-mini.light button:hover { background: var(--travertine); }
+    .qty-mini.light .qty-val { font-size: 12px; min-width: 20px; }
+
+    .suite-modal-item {
+      cursor: pointer;
+      transition: border-color 0.18s ease, background 0.18s ease;
+    }
+    .suite-modal-item:hover {
+      border-color: var(--brass);
+      background: var(--alabaster);
+    }
+    .suite-modal-item-hint {
+      font-size: 10.5px;
+      color: var(--brass-deep);
+      font-weight: 600;
+      margin-top: 2px;
+    }
+    .back-to-suite-btn {
+      background: transparent;
+      border: none;
+      color: var(--brass-deep);
+      font-family: inherit;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      cursor: pointer;
+      padding: 0 0 10px;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .back-to-suite-btn:hover { color: var(--espresso); }
+
+    /* Cart Slide-Over Drawer (desktop) / Bottom Sheet (mobile) */
+    .cart-backdrop.open {
+      display: flex;
+      justify-content: center;
+      align-items: flex-end;
+    }
+    .modal.cart-drawer {
+      display: flex;
+      flex-direction: column;
+      padding: 0;
+      overflow: hidden;
+      max-height: 90vh;
+    }
+    .cart-head {
+      padding: 18px 56px 14px 20px;
+      border-bottom: 1px solid var(--stone);
+      background: var(--alabaster);
+      position: relative;
+      flex-shrink: 0;
+    }
+    .cart-head .sheet-handle {
+      position: relative;
+      left: 18px;
+      margin: 0 auto 12px;
+    }
+    .cart-head-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 4px;
+    }
+    .cart-clear-btn {
+      background: transparent;
+      border: none;
+      color: var(--taupe);
+      font-family: inherit;
+      font-size: 11px;
+      font-weight: 600;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      cursor: pointer;
+      padding: 0;
+    }
+    .cart-clear-btn:hover { color: var(--espresso); }
+
+    .multiplier-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin: 12px 20px 4px;
+      padding: 10px 12px;
+      background: var(--travertine);
+      border: 1px solid var(--stone);
+      border-radius: 12px;
+      flex-shrink: 0;
+      flex-wrap: wrap;
+    }
+    .multiplier-copy strong {
+      display: block;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--espresso);
+    }
+    .multiplier-copy span {
+      font-size: 11px;
+      color: var(--taupe);
+    }
+    .multiplier-controls {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .apply-mult-btn {
+      height: 34px;
+      padding: 0 12px;
+      border-radius: 999px;
+      border: 1px solid var(--espresso);
+      background: var(--espresso);
+      color: #fff;
+      font-family: inherit;
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      cursor: pointer;
+    }
+    .apply-mult-btn:hover { opacity: 0.9; }
+
+    .cart-scroll {
+      padding: 12px 20px 16px;
+      overflow-y: auto;
+      flex: 1 1 auto;
+      min-height: 0;
+    }
+    .cart-row {
+      align-items: flex-start;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .cart-row-top {
+      display: flex;
+      width: 100%;
+      align-items: flex-start;
+      gap: 12px;
+    }
+    .cart-row-thumb {
+      width: 54px;
+      height: 54px;
+      border-radius: 10px;
+      object-fit: cover;
+      border: 1px solid var(--stone);
+      flex-shrink: 0;
+      background: var(--travertine);
+    }
+    .cart-row-info {
+      flex: 1;
+      min-width: 0;
+    }
+    .cart-row-bottom {
+      display: flex;
+      width: 100%;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-top: 8px;
+      border-top: 1px solid var(--travertine);
+    }
+    .cart-foot {
+      padding: 14px 20px calc(18px + var(--safe-bottom));
+      border-top: 1px solid var(--stone);
+      background: var(--travertine);
+      flex-shrink: 0;
+    }
+    .checkout-btn {
+      background: var(--espresso);
+      color: #fff;
+      border: none;
+      border-radius: 999px;
+      min-height: 48px;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      width: 100%;
+      cursor: pointer;
+    }
+    .checkout-btn:hover { background: #2e2925; }
+    .checkout-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .checkout-confirm {
+      background: #fff;
+      border: 1px solid rgba(72, 94, 87, 0.35);
+      border-radius: 14px;
+      padding: 20px 18px;
+      text-align: center;
+    }
+    .checkout-confirm-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: rgba(72, 94, 87, 0.14);
+      color: var(--sage);
+      font-size: 20px;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+    .checkout-confirm h3 {
+      margin: 0 0 6px;
+      font-size: 26px;
+    }
+    .checkout-confirm p {
+      margin: 0 0 14px;
+      font-size: 13px;
+      color: var(--taupe);
+      line-height: 1.55;
+    }
+    .checkout-ref {
+      display: inline-block;
+      background: var(--travertine);
+      border: 1px solid var(--stone);
+      border-radius: 999px;
+      padding: 5px 14px;
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      margin-bottom: 16px;
+      color: var(--espresso);
+    }
+
+    /* Subtle Toast */
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: calc(82px + var(--safe-bottom));
+      transform: translate(-50%, 16px);
+      background: var(--espresso);
+      color: var(--alabaster);
+      border-radius: 999px;
+      padding: 10px 16px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 12.5px;
+      font-weight: 500;
+      box-shadow: 0 12px 28px rgba(28, 25, 23, 0.28);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.22s ease, transform 0.22s ease;
+      z-index: 95;
+      max-width: calc(100vw - 28px);
+      white-space: nowrap;
+    }
+    .toast.visible {
+      opacity: 1;
+      transform: translate(-50%, 0);
+      pointer-events: auto;
+    }
+    .toast-text {
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .toast-action {
+      background: transparent;
+      border: none;
+      color: var(--brass);
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      cursor: pointer;
+      padding: 0;
+      flex-shrink: 0;
+    }
+
+    .nav-desktop-links a.active {
+      color: var(--espresso);
+      box-shadow: inset 0 -1.5px 0 var(--brass);
+      padding-bottom: 4px;
+    }
+
+    @media (min-width: 640px) {
+      .objects-toolbar {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0 28px 18px;
+      }
+      .cart-backdrop.open {
+        padding: 0;
+        justify-content: flex-end;
+        align-items: stretch;
+      }
+      .modal.cart-drawer {
+        width: 100%;
+        max-width: 440px;
+        height: 100vh;
+        max-height: 100vh;
+        border-radius: 0;
+        border-top: none;
+        border-left: 1px solid var(--stone);
+      }
+      .cart-head { padding: 22px 60px 16px 24px; }
+      .multiplier-bar { margin: 14px 24px 4px; }
+      .cart-scroll { padding: 12px 24px 16px; }
+      .cart-foot { padding: 16px 24px 22px; }
+      .toast { bottom: 26px; }
+    }
+    @media (min-width: 980px) {
+      .objects-toolbar { padding: 0 40px 20px; }
+    }
   </style>
 </head>
 <body>
@@ -1216,7 +1638,7 @@
           <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
         </button>
         <button id="openEstimator" class="trade-btn" type="button">
-          Selection <span id="cartBadge" class="trade-badge">0</span>
+          Cart <span id="cartBadge" class="trade-badge">0</span>
         </button>
       </div>
     </header>
@@ -1302,7 +1724,17 @@
         <h2>Individual Objects &amp; Add-Ons</h2>
         <p>Browse by category to add single pieces or customize a Turnkey Suite.</p>
       </div>
-      <div id="categoryTabs" class="category-tabs"></div>
+      <div class="objects-toolbar">
+        <div id="categoryTabs" class="category-tabs"></div>
+        <label class="sort-wrap" for="sortSelect">
+          <span>Sort</span>
+          <select id="sortSelect" class="sort-select" aria-label="Sort objects">
+            <option value="curated">Curated</option>
+            <option value="price-asc">Price: Low to High</option>
+            <option value="price-desc">Price: High to Low</option>
+          </select>
+        </label>
+      </div>
       <div id="searchStatus" class="search-status"></div>
       <div id="chaptersRoot"></div>
     </section>
@@ -1310,44 +1742,64 @@
 
   <div id="floatingBar" class="floating-bar">
     <div>
-      <div class="fb-meta"><span id="fbCount">0</span> Selected</div>
+      <div class="fb-meta"><span id="fbCount">0 items</span> in Cart</div>
       <div id="fbTotal" class="fb-total">EGP 0</div>
     </div>
-    <button id="fbOpenBtn" class="fb-btn" type="button">View Selection &rarr;</button>
+    <button id="fbOpenBtn" class="fb-btn" type="button">View Cart &rarr;</button>
   </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
   <div id="detailModal" class="backdrop">
     <div class="modal">
       <div class="sheet-handle"></div>
-      <button id="closeDetail" class="close-btn">&times;</button>
+      <button id="closeDetail" class="close-btn" aria-label="Close">&times;</button>
       <div id="detailBody"></div>
     </div>
   </div>
 
-  <div id="estimatorModal" class="backdrop">
-    <div class="modal">
-      <div class="sheet-handle"></div>
-      <button id="closeEstimator" class="close-btn">&times;</button>
-      <div class="eyebrow">Maison Séjour · Order Estimate</div>
-      <h2 style="margin:0 0 6px;font-size:30px;">Your Bath Selection</h2>
-      <p style="margin:0;font-size:13px;color:var(--taupe);">Scale your selected Turnkey Suites and objects across your active units.</p>
-      <div class="unit-bar">
-        <span style="font-size:12px;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;">Bathrooms / Units</span>
-        <div class="stepper">
-          <button id="decUnit" class="step-btn" type="button">&minus;</button>
-          <strong id="unitDisplay" style="min-width:26px;text-align:center;font-size:16px;">1</strong>
-          <button id="incUnit" class="step-btn" type="button">+</button>
+  <div id="estimatorModal" class="backdrop cart-backdrop">
+    <div class="modal cart-drawer" role="dialog" aria-modal="true" aria-label="Your Cart">
+      <div class="cart-head">
+        <div class="sheet-handle"></div>
+        <button id="closeEstimator" class="close-btn" type="button" aria-label="Close cart">&times;</button>
+        <div class="eyebrow" style="margin-bottom:4px;">Maison Séjour · Order Bag</div>
+        <h2 style="margin:0;font-size:28px;line-height:1.1;">Your Cart</h2>
+        <div class="cart-head-meta">
+          <span id="cartItemCountLabel" style="font-size:12.5px;color:var(--taupe);">0 items</span>
+          <button id="clearCartBtn" class="cart-clear-btn" type="button" style="display:none;">Clear cart</button>
         </div>
       </div>
-      <div id="cartItems"></div>
-      <div style="padding-top:14px;border-top:1px solid var(--stone);display:flex;justify-content:space-between;align-items:baseline;">
-        <span style="font-size:11px;letter-spacing:0.1em;text-transform:uppercase;color:var(--taupe);">Estimated Total</span>
-        <span id="cartGrandTotal" class="serif" style="font-size:30px;font-weight:600;">EGP 0</span>
+
+      <div id="multiplierBar" class="multiplier-bar" style="display:none;">
+        <div class="multiplier-copy">
+          <strong>Scale for multiple bathrooms</strong>
+          <span>Multiply every item qty in one tap</span>
+        </div>
+        <div class="multiplier-controls">
+          <div class="qty-mini light">
+            <button id="decMult" type="button" aria-label="Decrease multiplier">&minus;</button>
+            <span id="multDisplay" class="qty-val">2</span>
+            <button id="incMult" type="button" aria-label="Increase multiplier">+</button>
+          </div>
+          <button id="applyMultBtn" class="apply-mult-btn" type="button">Multiply</button>
+        </div>
       </div>
-      <p class="reassurance-line">Cairo, North Coast &amp; El Gouna delivery · No minimum order · Stock confirmed on WhatsApp</p>
-      <div class="action-stack">
-        <a id="waShareBtn" class="wa-btn" href="#" target="_blank" rel="noopener">Confirm Availability on WhatsApp</a>
-        <button id="copyQuoteBtn" class="copy-link-btn" type="button">Copy Summary for Later</button>
+
+      <div class="cart-scroll">
+        <div id="cartItems"></div>
+      </div>
+
+      <div id="cartFooter" class="cart-foot">
+        <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:6px;">
+          <span style="font-size:11px;letter-spacing:0.1em;text-transform:uppercase;color:var(--taupe);">Subtotal</span>
+          <span id="cartGrandTotal" class="serif" style="font-size:30px;font-weight:600;">EGP 0</span>
+        </div>
+        <p class="reassurance-line" style="margin:4px 0 12px;">Cairo, North Coast &amp; El Gouna delivery · No minimum order</p>
+        <div class="action-stack" style="margin-top:0;">
+          <button id="checkoutBtn" class="checkout-btn" type="button">Proceed to Checkout (Demo)</button>
+          <button id="copyQuoteBtn" class="copy-link-btn" type="button">Copy Cart Summary</button>
+        </div>
       </div>
     </div>
   </div>
@@ -1372,15 +1824,49 @@
     const CHAPTERS = [{"id": "vanity", "roman": "CHAPTER I", "short": "Vanity", "title": "Sculptural Vanity Suites & Dispensers", "subtitle": "Carved honed marble, sandstone-textured porcelain, and fluted bamboo architectural ensembles that establish quiet luxury at the very first wash.", "banner": "assets/suites/vanity_suite.jpg"}, {"id": "vessels", "roman": "CHAPTER II", "short": "Vessels & Trays", "title": "Countertop Vessels, Trays & Hardwood Objects", "subtitle": "Heirloom oiled oak tissue covers, mouth-blown amber glass canisters, woven French cane trays, and brushed-brass vanity mirrors.", "banner": ""}, {"id": "scent", "roman": "CHAPTER III", "short": "Scent & Botanicals", "title": "Signature Scent, Candlelight & Botanicals", "subtitle": "Curated boutique fragrance coffrets, wood-wick frosted candles, raw travertine stoneware taper holders, and maintenance-free greenery.", "banner": "assets/suites/scent_botanical.jpg"}, {"id": "storage", "roman": "CHAPTER IV", "short": "Storage & Spa", "title": "Woven Storage, Spa Textiles & Shower Architecture", "subtitle": "Hand-braided seagrass hampers, linen-lined bamboo storage boxes, plush oatmeal cotton robes, and zero-drill matte metal shower caddies.", "banner": "assets/suites/spa_sanctuary.jpg"}];
 
     const byId = Object.fromEntries(SKUS.map(s => [s.id, s]));
+    const CART_STORAGE_KEY = "ms_b_cart_v2";
     const cart = new Map();
-    let units = 1;
+    let multiplierValue = 2;
+    let checkoutDoneRef = null;
+    let checkoutSnapshot = null;
     let activeMatch = "all";
-    let activeCategory = "vanity";
+    let activeCategory = "all";
+    let activeSort = "curated";
+    let toastTimer = null;
+
+    function loadCart() {
+      try {
+        const raw = localStorage.getItem(CART_STORAGE_KEY);
+        if (!raw) return;
+        const parsed = JSON.parse(raw);
+        if (!Array.isArray(parsed)) return;
+        parsed.forEach(item => {
+          if (item && item.key && Number(item.qty) > 0 && Number.isFinite(Number(item.price))) {
+            cart.set(item.key, {
+              key: item.key,
+              type: item.type,
+              id: item.id,
+              name: item.name,
+              price: Number(item.price),
+              image: item.image || "",
+              qty: Math.max(1, Math.min(999, Math.round(Number(item.qty))))
+            });
+          }
+        });
+      } catch (_) {}
+    }
+
+    function saveCart() {
+      try {
+        localStorage.setItem(CART_STORAGE_KEY, JSON.stringify(Array.from(cart.values())));
+      } catch (_) {}
+    }
 
     const suitesGrid = document.getElementById("suitesGrid");
     const suiteDots = document.getElementById("suiteDots");
     const chaptersRoot = document.getElementById("chaptersRoot");
     const categoryTabs = document.getElementById("categoryTabs");
+    const sortSelect = document.getElementById("sortSelect");
     const searchStatus = document.getElementById("searchStatus");
     const matcherPills = document.getElementById("matcherPills");
     const matcherNote = document.getElementById("matcherNote");
@@ -1391,16 +1877,21 @@
     const floatingBar = document.getElementById("floatingBar");
     const fbCount = document.getElementById("fbCount");
     const fbTotal = document.getElementById("fbTotal");
+    const toastEl = document.getElementById("toast");
     const detailModal = document.getElementById("detailModal");
     const detailModalBox = detailModal.querySelector(".modal");
     const detailBody = document.getElementById("detailBody");
     const closeDetailBtn = document.getElementById("closeDetail");
     const estimatorModal = document.getElementById("estimatorModal");
     const cartItems = document.getElementById("cartItems");
-    const unitDisplay = document.getElementById("unitDisplay");
+    const cartItemCountLabel = document.getElementById("cartItemCountLabel");
+    const clearCartBtn = document.getElementById("clearCartBtn");
+    const multiplierBar = document.getElementById("multiplierBar");
+    const multDisplay = document.getElementById("multDisplay");
+    const cartFooter = document.getElementById("cartFooter");
     const cartGrandTotal = document.getElementById("cartGrandTotal");
+    const checkoutBtn = document.getElementById("checkoutBtn");
     const copyQuoteBtn = document.getElementById("copyQuoteBtn");
-    const waShareBtn = document.getElementById("waShareBtn");
     const conciergeWaBtn = document.getElementById("conciergeWaBtn");
     const headerWrap = document.querySelector(".header-wrap");
 
@@ -1412,6 +1903,25 @@
       const offset = (headerWrap ? headerWrap.getBoundingClientRect().height : 0) + 10;
       const top = target.getBoundingClientRect().top + window.scrollY - offset;
       window.scrollTo({ top: Math.max(0, top), behavior: "smooth" });
+    }
+
+    function openCartDrawer() {
+      renderCart();
+      estimatorModal.classList.add("open");
+    }
+
+    function showToast(message, actionLabel, onAction) {
+      if (!toastEl) return;
+      clearTimeout(toastTimer);
+      toastEl.innerHTML = `<span class="toast-text">${message}</span>${actionLabel ? `<button type="button" class="toast-action">${actionLabel}</button>` : ""}`;
+      if (actionLabel && onAction) {
+        toastEl.querySelector(".toast-action").onclick = () => {
+          toastEl.classList.remove("visible");
+          onAction();
+        };
+      }
+      toastEl.classList.add("visible");
+      toastTimer = setTimeout(() => toastEl.classList.remove("visible"), 3000);
     }
 
     function getSuiteShortName(suite) {
@@ -1426,6 +1936,18 @@
         }
       }
       return null;
+    }
+
+    function getTotalItemCount() {
+      let total = 0;
+      cart.forEach(item => { total += item.qty; });
+      return total;
+    }
+
+    function getCartSubtotal() {
+      let sum = 0;
+      cart.forEach(item => { sum += item.price * item.qty; });
+      return sum;
     }
 
     function resetFinishFilter() {
@@ -1443,11 +1965,47 @@
       if (searchDrawer.classList.contains("open")) searchInput.focus();
     };
 
-    document.querySelectorAll(".nav-pill").forEach(p => {
-      p.addEventListener("click", () => {
-        document.querySelectorAll(".nav-pill").forEach(x => x.classList.remove("active"));
-        p.classList.add("active");
+    // Smooth scroll with header offset for nav links, pills, and hero CTAs
+    document.querySelectorAll('.nav-desktop-links a[href^="#"], .nav-pill[href^="#"], .hero-cta-row a[href^="#"]').forEach(link => {
+      link.addEventListener("click", e => {
+        const href = link.getAttribute("href");
+        if (!href || href === "#") return;
+        const target = document.querySelector(href);
+        if (!target) return;
+        e.preventDefault();
+        smoothScrollToSection(href);
       });
+    });
+
+    // Scrollspy for sticky header links & mobile pills
+    const spySections = ["#suites", "#objects", "#concierge"]
+      .map(sel => document.querySelector(sel))
+      .filter(Boolean);
+
+    function updateScrollSpy() {
+      const offset = (headerWrap ? headerWrap.getBoundingClientRect().height : 0) + 90;
+      let currentId = "suites";
+      for (const sec of spySections) {
+        const rect = sec.getBoundingClientRect();
+        if (rect.top <= offset) currentId = sec.id;
+      }
+      document.querySelectorAll(".nav-pill, .nav-desktop-links a").forEach(el => {
+        el.classList.toggle("active", el.getAttribute("href") === `#${currentId}`);
+      });
+    }
+    window.addEventListener("scroll", updateScrollSpy, { passive: true });
+    updateScrollSpy();
+
+    // Escape key closes modals, cart drawer, and search drawer
+    document.addEventListener("keydown", e => {
+      if (e.key !== "Escape") return;
+      if (detailModal.classList.contains("open")) {
+        detailModal.classList.remove("open");
+      } else if (estimatorModal.classList.contains("open")) {
+        estimatorModal.classList.remove("open");
+      } else if (searchDrawer.classList.contains("open")) {
+        searchDrawer.classList.remove("open");
+      }
     });
 
     matcherPills.querySelectorAll(".match-pill").forEach(btn => {
@@ -1470,41 +2028,117 @@
       });
     });
 
+    sortSelect.addEventListener("change", () => {
+      activeSort = sortSelect.value;
+      renderChapters();
+    });
+
     closeDetailBtn.onclick = () => detailModal.classList.remove("open");
     detailModal.onclick = e => { if (e.target === detailModal) detailModal.classList.remove("open"); };
     document.getElementById("closeEstimator").onclick = () => estimatorModal.classList.remove("open");
     estimatorModal.onclick = e => { if (e.target === estimatorModal) estimatorModal.classList.remove("open"); };
-    document.getElementById("openEstimator").onclick = () => { renderCart(); estimatorModal.classList.add("open"); };
-    document.getElementById("fbOpenBtn").onclick = () => { renderCart(); estimatorModal.classList.add("open"); };
+    document.getElementById("openEstimator").onclick = openCartDrawer;
+    document.getElementById("fbOpenBtn").onclick = openCartDrawer;
 
-    document.getElementById("decUnit").onclick = () => { if (units > 1) { units--; renderCart(); updateSummaryBar(); } };
-    document.getElementById("incUnit").onclick = () => { if (units < 100) { units++; renderCart(); updateSummaryBar(); } };
-
-    function updateSummaryBar() {
-      const entries = Array.from(cart.values());
-      const perUnit = entries.reduce((a, b) => a + b.price, 0);
-      cartBadge.textContent = cart.size;
-      fbCount.textContent = `${cart.size} item${cart.size === 1 ? "" : "s"}`;
-      fbTotal.textContent = `EGP ${(perUnit * units).toLocaleString()}`;
-      floatingBar.classList.toggle("visible", cart.size > 0);
-    }
-
-    function toggleCart(entry) {
-      if (cart.has(entry.key)) cart.delete(entry.key);
-      else cart.set(entry.key, entry);
+    document.getElementById("decMult").onclick = () => {
+      if (multiplierValue > 2) {
+        multiplierValue--;
+        multDisplay.textContent = multiplierValue;
+      }
+    };
+    document.getElementById("incMult").onclick = () => {
+      if (multiplierValue < 50) {
+        multiplierValue++;
+        multDisplay.textContent = multiplierValue;
+      }
+    };
+    document.getElementById("applyMultBtn").onclick = () => {
+      if (!cart.size) return;
+      checkoutDoneRef = null;
+      cart.forEach(item => {
+        item.qty = Math.min(999, item.qty * multiplierValue);
+      });
+      saveCart();
       updateSummaryBar();
       renderSuites();
       renderChapters();
+      renderCart();
+      showToast(`Scaled cart ×${multiplierValue} bathrooms`);
+    };
+
+    clearCartBtn.onclick = () => {
+      cart.clear();
+      checkoutDoneRef = null;
+      checkoutSnapshot = null;
+      saveCart();
+      updateSummaryBar();
+      renderSuites();
+      renderChapters();
+      renderCart();
+    };
+
+    checkoutBtn.onclick = () => {
+      if (!cart.size) return;
+      const totalItems = getTotalItemCount();
+      const totalAmount = getCartSubtotal();
+      checkoutDoneRef = `MS-${Math.floor(1000 + Math.random() * 9000)}`;
+      checkoutSnapshot = { totalItems, totalAmount };
+      cart.clear();
+      saveCart();
+      updateSummaryBar();
+      renderSuites();
+      renderChapters();
+      renderCart();
+    };
+
+    function updateSummaryBar() {
+      const count = getTotalItemCount();
+      const subtotal = getCartSubtotal();
+      cartBadge.textContent = count;
+      fbCount.textContent = `${count} item${count === 1 ? "" : "s"}`;
+      fbTotal.textContent = `EGP ${subtotal.toLocaleString()}`;
+      floatingBar.classList.toggle("visible", count > 0);
+    }
+
+    function syncAfterCartChange() {
+      saveCart();
+      updateSummaryBar();
+      renderSuites();
+      renderChapters();
+      if (estimatorModal.classList.contains("open")) renderCart();
+    }
+
+    function addToCart(entry, delta = 1) {
+      checkoutDoneRef = null;
+      checkoutSnapshot = null;
+      const existing = cart.get(entry.key);
+      if (existing) {
+        existing.qty = Math.min(999, existing.qty + delta);
+      } else {
+        cart.set(entry.key, { ...entry, qty: Math.max(1, delta) });
+      }
+      syncAfterCartChange();
+      if (!existing && delta > 0) {
+        showToast(`Added ${entry.name}`, "View Cart", openCartDrawer);
+      }
+    }
+
+    function setCartQty(key, nextQty) {
+      checkoutDoneRef = null;
+      checkoutSnapshot = null;
+      if (nextQty <= 0) cart.delete(key);
+      else if (cart.has(key)) cart.get(key).qty = Math.min(999, nextQty);
+      syncAfterCartChange();
     }
 
     function buildSummaryText() {
       const entries = Array.from(cart.values());
       const lines = [
-        `MAISON SÉJOUR — BATH SELECTION (${units} Bathroom${units > 1 ? "s" : ""})`,
+        `MAISON SÉJOUR — CART SUMMARY (${getTotalItemCount()} item${getTotalItemCount() === 1 ? "" : "s"})`,
         "----------------------------------------",
-        ...entries.map(e => `• [${e.id}] ${e.name} — EGP ${e.price.toLocaleString()} × ${units} = EGP ${(e.price * units).toLocaleString()}`),
+        ...entries.map(e => `• [${e.id}] ${e.name} — EGP ${e.price.toLocaleString()} × ${e.qty} = EGP ${(e.price * e.qty).toLocaleString()}`),
         "----------------------------------------",
-        `ESTIMATED TOTAL: EGP ${(entries.reduce((a, b) => a + b.price, 0) * units).toLocaleString()}`
+        `SUBTOTAL: EGP ${getCartSubtotal().toLocaleString()}`
       ];
       return lines.join("\n");
     }
@@ -1571,6 +2205,25 @@
       updateActiveDot(bestIdx);
     }, { passive: true });
 
+    function createQtyStepper(qty, onChange, light = false) {
+      const wrap = document.createElement("div");
+      wrap.className = `qty-mini${light ? " light" : ""}`;
+      wrap.innerHTML = `
+        <button type="button" class="q-dec" aria-label="Decrease quantity">&minus;</button>
+        <span class="qty-val">${qty}</span>
+        <button type="button" class="q-inc" aria-label="Increase quantity">+</button>
+      `;
+      wrap.querySelector(".q-dec").onclick = e => {
+        e.stopPropagation();
+        onChange(qty - 1);
+      };
+      wrap.querySelector(".q-inc").onclick = e => {
+        e.stopPropagation();
+        onChange(qty + 1);
+      };
+      return wrap;
+    }
+
     function renderSuites() {
       suitesGrid.innerHTML = "";
       const visibleSuites = activeMatch === "all"
@@ -1582,7 +2235,7 @@
 
       visibleSuites.forEach(kit => {
         const key = "suite:" + kit.id;
-        const added = cart.has(key);
+        const inCart = cart.get(key);
         const isMatched = activeMatch === kit.id;
 
         const card = document.createElement("article");
@@ -1616,12 +2269,24 @@
                 <span class="bundle-amt">${kit.bundle_price.toLocaleString()}</span>
                 <span class="egp">EGP / BATH</span>
               </div>
-              <button class="suite-btn ${added ? "in-cart" : ""}" type="button">
-                ${added ? "✓ Added" : "+ Add Suite"}
-              </button>
+              <div class="suite-cta-slot"></div>
             </div>
           </div>
         `;
+
+        const ctaSlot = card.querySelector(".suite-cta-slot");
+        if (inCart) {
+          ctaSlot.appendChild(createQtyStepper(inCart.qty, q => setCartQty(key, q)));
+        } else {
+          const btn = document.createElement("button");
+          btn.className = "suite-btn";
+          btn.type = "button";
+          btn.textContent = "+ Add to Cart";
+          btn.onclick = () => addToCart({
+            key, type: "Suite", id: kit.roman, name: kit.name, price: kit.bundle_price, image: kit.hero_image
+          }, 1);
+          ctaSlot.appendChild(btn);
+        }
 
         card.querySelector(".suite-photo").onclick = () => openSuiteBreakdown(kit);
         card.querySelectorAll(".suite-thumb-btn").forEach(btn => {
@@ -1629,9 +2294,6 @@
         });
         card.querySelector(".suite-inspect-link").onclick = () => openSuiteBreakdown(kit);
 
-        card.querySelector(".suite-btn").onclick = () => toggleCart({
-          key, type: "Suite", id: kit.roman, name: kit.name, price: kit.bundle_price,
-        });
         suitesGrid.appendChild(card);
       });
 
@@ -1640,7 +2302,7 @@
 
     function openSuiteBreakdown(kit) {
       const key = "suite:" + kit.id;
-      const added = cart.has(key);
+      const inCart = cart.get(key);
       detailModalBox.classList.add("suite-breakdown");
       closeDetailBtn.style.display = "none";
 
@@ -1648,12 +2310,13 @@
         const obj = byId[id];
         if (!obj) return "";
         return `
-          <div class="suite-modal-item">
+          <div class="suite-modal-item" data-sku="${obj.id}" role="button" tabindex="0">
             <img src="${obj.image}" alt="${obj.name}" />
             <div class="suite-modal-item-info">
               <div class="suite-modal-item-meta">${obj.id} · ${obj.pieces}</div>
               <div class="suite-modal-item-name">${obj.name}</div>
               <div class="suite-modal-item-spec">${obj.material}</div>
+              <div class="suite-modal-item-hint">View details &rarr;</div>
             </div>
             <div class="suite-modal-item-price">EGP ${obj.price.toLocaleString()}</div>
           </div>
@@ -1663,11 +2326,11 @@
       detailBody.innerHTML = `
         <div class="suite-modal-head">
           <div class="sheet-handle"></div>
-          <button id="suiteModalClose" class="close-btn" type="button">&times;</button>
+          <button id="suiteModalClose" class="close-btn" type="button" aria-label="Close">&times;</button>
           <div class="eyebrow" style="margin-bottom:4px;">${kit.roman} · ${kit.sku_ids.length}-Piece Breakdown</div>
           <h2 style="margin:0 0 4px;font-size:26px;line-height:1.1;">${kit.name}</h2>
           <div style="font-size:11px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:var(--brass-deep);margin-bottom:6px;">${kit.positioning}</div>
-          <p style="margin:0;font-size:12.5px;color:var(--taupe);line-height:1.5;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${kit.description}</p>
+          <p style="margin:0;font-size:12.5px;color:var(--taupe);line-height:1.5;">${kit.description}</p>
         </div>
         <div class="suite-modal-list">${itemsHtml}</div>
         <div class="suite-modal-foot">
@@ -1677,31 +2340,52 @@
             <span class="egp">EGP / BATH</span>
             <span style="display:inline-block;margin-left:8px;background:var(--sage);color:#fff;padding:3px 9px;border-radius:999px;font-size:10.5px;font-weight:600;">Save EGP ${kit.savings.toLocaleString()}</span>
           </div>
-          <button id="suiteModalAddBtn" class="suite-btn ${added ? "in-cart" : ""}" type="button">
-            ${added ? "✓ Added" : "+ Add Complete Suite"}
-          </button>
+          <div id="suiteModalCtaSlot"></div>
         </div>
       `;
 
+      const ctaSlot = detailBody.querySelector("#suiteModalCtaSlot");
+      if (inCart) {
+        ctaSlot.appendChild(createQtyStepper(inCart.qty, q => {
+          setCartQty(key, q);
+          openSuiteBreakdown(kit);
+        }));
+      } else {
+        const btn = document.createElement("button");
+        btn.className = "suite-btn";
+        btn.type = "button";
+        btn.textContent = "+ Add Complete Suite";
+        btn.onclick = () => {
+          addToCart({
+            key, type: "Suite", id: kit.roman, name: kit.name, price: kit.bundle_price, image: kit.hero_image
+          }, 1);
+          openSuiteBreakdown(kit);
+        };
+        ctaSlot.appendChild(btn);
+      }
+
+      detailBody.querySelectorAll(".suite-modal-item").forEach(row => {
+        const obj = byId[row.dataset.sku];
+        if (!obj) return;
+        row.onclick = () => openLightbox(obj, kit);
+      });
+
       detailBody.querySelector("#suiteModalClose").onclick = () => detailModal.classList.remove("open");
-      detailBody.querySelector("#suiteModalAddBtn").onclick = () => {
-        toggleCart({ key, type: "Suite", id: kit.roman, name: kit.name, price: kit.bundle_price });
-        openSuiteBreakdown(kit);
-      };
       detailModal.classList.add("open");
     }
 
-    function openLightbox(obj) {
+    function openLightbox(obj, parentSuite = null) {
       const key = "sku:" + obj.id;
-      const added = cart.has(key);
+      const inCart = cart.get(key);
       const includedSuite = getIncludedSuiteForSku(obj.id);
       detailModalBox.classList.remove("suite-breakdown");
       closeDetailBtn.style.display = "";
 
       detailBody.innerHTML = `
+        ${parentSuite ? `<button id="backToSuiteBtn" class="back-to-suite-btn" type="button">&larr; Back to ${getSuiteShortName(parentSuite)}</button>` : ""}
         <div class="eyebrow">${obj.id} · ${obj.material}</div>
         <h2 style="margin:0 0 10px;font-size:28px;line-height:1.1;">${obj.name}</h2>
-        ${includedSuite ? `<div class="included-suite-pill" style="margin-bottom:12px;">✓ Included in your ${getSuiteShortName(includedSuite)}</div>` : ""}
+        ${includedSuite ? `<div class="included-suite-pill" style="margin-bottom:12px;">✓ Included in your ${getSuiteShortName(includedSuite)}${inCart ? ` (+${inCart.qty} extra)` : ""}</div>` : ""}
         <img src="${obj.image}" alt="${obj.name}" style="width:100%;max-height:360px;object-fit:cover;border-radius:12px;border:1px solid var(--stone);margin-bottom:14px;" />
         <p style="font-size:14px;line-height:1.7;color:var(--taupe);margin:0 0 16px;">${obj.tagline}</p>
         <div style="display:flex;justify-content:space-between;align-items:center;padding-top:14px;border-top:1px solid var(--stone);gap:12px;">
@@ -1709,18 +2393,65 @@
             <span style="font-size:10px;letter-spacing:0.1em;text-transform:uppercase;color:var(--taupe);display:block;">${obj.pieces} · Host Price</span>
             <strong class="serif" style="font-size:28px;">EGP ${obj.price.toLocaleString()}</strong>
           </div>
-          <button id="lbAddBtn" class="suite-btn ${added ? "in-cart" : ""}" type="button">${added ? "✓ Added" : "+ Add to Selection"}</button>
+          <div id="lbCtaSlot" class="obj-actions-wrap"></div>
         </div>
       `;
-      detailBody.querySelector("#lbAddBtn").onclick = () => {
-        toggleCart({ key, type: "Object", id: obj.id, name: obj.name, price: obj.price });
-        openLightbox(obj);
-      };
+
+      if (parentSuite) {
+        detailBody.querySelector("#backToSuiteBtn").onclick = () => openSuiteBreakdown(parentSuite);
+      }
+
+      const ctaSlot = detailBody.querySelector("#lbCtaSlot");
+      if (inCart) {
+        ctaSlot.appendChild(createQtyStepper(inCart.qty, q => {
+          setCartQty(key, q);
+          openLightbox(obj, parentSuite);
+        }));
+      } else if (includedSuite) {
+        const locked = document.createElement("button");
+        locked.className = "add-btn locked";
+        locked.type = "button";
+        locked.disabled = true;
+        locked.textContent = "✓ Included";
+        const extra = document.createElement("button");
+        extra.className = "add-extra-link";
+        extra.type = "button";
+        extra.textContent = "Add an extra";
+        extra.onclick = () => {
+          addToCart({ key, type: "Object", id: obj.id, name: obj.name, price: obj.price, image: obj.image }, 1);
+          openLightbox(obj, parentSuite);
+        };
+        ctaSlot.appendChild(locked);
+        ctaSlot.appendChild(extra);
+      } else {
+        const btn = document.createElement("button");
+        btn.className = "suite-btn";
+        btn.type = "button";
+        btn.textContent = "+ Add to Cart";
+        btn.onclick = () => {
+          addToCart({ key, type: "Object", id: obj.id, name: obj.name, price: obj.price, image: obj.image }, 1);
+          openLightbox(obj, parentSuite);
+        };
+        ctaSlot.appendChild(btn);
+      }
+
       detailModal.classList.add("open");
     }
 
     function renderCategoryTabs() {
       categoryTabs.innerHTML = "";
+
+      const allBtn = document.createElement("button");
+      allBtn.type = "button";
+      allBtn.className = `cat-tab${activeCategory === "all" ? " active" : ""}`;
+      allBtn.textContent = `All Objects (${SKUS.length})`;
+      allBtn.onclick = () => {
+        activeCategory = "all";
+        renderCategoryTabs();
+        renderChapters();
+      };
+      categoryTabs.appendChild(allBtn);
+
       CHAPTERS.forEach(ch => {
         const count = SKUS.filter(s => s.collection === ch.id).length;
         const btn = document.createElement("button");
@@ -1742,74 +2473,136 @@
       renderChapters();
     }
 
+    function sortSkus(list) {
+      const copy = [...list];
+      if (activeSort === "price-asc") copy.sort((a, b) => a.price - b.price);
+      else if (activeSort === "price-desc") copy.sort((a, b) => b.price - a.price);
+      return copy;
+    }
+
+    function buildObjectCard(obj) {
+      const key = "sku:" + obj.id;
+      const inCart = cart.get(key);
+      const includedSuite = getIncludedSuiteForSku(obj.id);
+      const card = document.createElement("article");
+      card.className = "obj-card";
+      card.innerHTML = `
+        <div class="obj-media">
+          <img src="${obj.image}" alt="${obj.name}" loading="lazy" />
+          <span class="sku-pill">${obj.id}</span>
+        </div>
+        <div class="obj-body">
+          <div class="obj-mat">${obj.material} · ${obj.pieces}</div>
+          <h3 class="obj-title">${obj.name}</h3>
+          ${includedSuite ? `<div class="included-suite-pill">✓ Included in your ${getSuiteShortName(includedSuite)}${inCart ? ` (+${inCart.qty} extra)` : ""}</div>` : ""}
+          <p class="obj-desc">${obj.tagline}</p>
+          <div class="obj-foot">
+            <div class="obj-price"><strong>${obj.price.toLocaleString()}</strong><span>EGP</span></div>
+            <div class="obj-actions-wrap"></div>
+          </div>
+        </div>
+      `;
+
+      const slot = card.querySelector(".obj-actions-wrap");
+      if (inCart) {
+        slot.appendChild(createQtyStepper(inCart.qty, q => setCartQty(key, q)));
+      } else if (includedSuite) {
+        const locked = document.createElement("button");
+        locked.className = "add-btn locked";
+        locked.type = "button";
+        locked.disabled = true;
+        locked.textContent = "✓ Included";
+        locked.onclick = e => e.stopPropagation();
+
+        const extra = document.createElement("button");
+        extra.className = "add-extra-link";
+        extra.type = "button";
+        extra.textContent = "Add an extra";
+        extra.onclick = e => {
+          e.stopPropagation();
+          addToCart({ key, type: "Object", id: obj.id, name: obj.name, price: obj.price, image: obj.image }, 1);
+        };
+        slot.appendChild(locked);
+        slot.appendChild(extra);
+      } else {
+        const btn = document.createElement("button");
+        btn.className = "add-btn";
+        btn.type = "button";
+        btn.textContent = "+ Add";
+        btn.onclick = e => {
+          e.stopPropagation();
+          addToCart({ key, type: "Object", id: obj.id, name: obj.name, price: obj.price, image: obj.image }, 1);
+        };
+        slot.appendChild(btn);
+      }
+
+      card.onclick = () => openLightbox(obj);
+      return card;
+    }
+
     function renderChapters() {
       const q = searchInput.value.trim().toLowerCase();
       chaptersRoot.innerHTML = "";
 
-      const chaptersToRender = q ? CHAPTERS : CHAPTERS.filter(ch => ch.id === activeCategory);
+      const matchesQuery = s => {
+        if (!q) return true;
+        return `${s.id} ${s.name} ${s.tagline} ${s.material} ${s.pieces}`.toLowerCase().includes(q);
+      };
+
       let totalMatches = 0;
 
-      chaptersToRender.forEach(ch => {
-        const list = SKUS.filter(s => {
-          if (s.collection !== ch.id) return false;
-          if (!q) return true;
-          return `${s.id} ${s.name} ${s.tagline} ${s.material} ${s.pieces}`.toLowerCase().includes(q);
-        });
-        if (!list.length) return;
-        totalMatches += list.length;
-
+      // Flat sorted grid when viewing "All Objects" with a price sort
+      if (!q && activeCategory === "all" && activeSort !== "curated") {
+        const list = sortSkus(SKUS);
+        totalMatches = list.length;
         const sec = document.createElement("section");
         sec.className = "chapter";
-        sec.id = ch.id;
-
-        const hero = document.createElement("div");
-        hero.className = ch.banner ? "chapter-hero" : "chapter-hero text-only";
-        hero.innerHTML = `
-          ${ch.banner ? `<div class="chapter-img"><img src="${ch.banner}" alt="${ch.title}" /></div>` : ""}
-          <div class="chapter-copy">
-            <div class="eyebrow">${ch.roman} · ${list.length} CURATED OBJECTS</div>
-            <h2>${ch.title}</h2>
-            <p>${ch.subtitle}</p>
-          </div>
-        `;
-        sec.appendChild(hero);
-
         const grid = document.createElement("div");
         grid.className = "obj-grid";
-        list.forEach(obj => {
-          const key = "sku:" + obj.id;
-          const added = cart.has(key);
-          const includedSuite = getIncludedSuiteForSku(obj.id);
-          const card = document.createElement("article");
-          card.className = "obj-card";
-          card.innerHTML = `
-            <div class="obj-media">
-              <img src="${obj.image}" alt="${obj.name}" loading="lazy" />
-              <span class="sku-pill">${obj.id}</span>
-            </div>
-            <div class="obj-body">
-              <div class="obj-mat">${obj.material} · ${obj.pieces}</div>
-              <h3 class="obj-title">${obj.name}</h3>
-              ${includedSuite ? `<div class="included-suite-pill">✓ Included in your ${getSuiteShortName(includedSuite)}</div>` : ""}
-              <p class="obj-desc">${obj.tagline}</p>
-              <div class="obj-foot">
-                <div class="obj-price"><strong>${obj.price.toLocaleString()}</strong><span>EGP</span></div>
-                <button class="add-btn ${added ? "added" : ""}" type="button">${added ? "✓ Added" : "+ Add"}</button>
-              </div>
-            </div>
-          `;
-          card.querySelector(".obj-media").onclick = () => openLightbox(obj);
-          card.querySelector(".add-btn").onclick = () => toggleCart({
-            key, type: "Object", id: obj.id, name: obj.name, price: obj.price
-          });
-          grid.appendChild(card);
-        });
+        list.forEach(obj => grid.appendChild(buildObjectCard(obj)));
         sec.appendChild(grid);
         chaptersRoot.appendChild(sec);
-      });
+      } else {
+        const chaptersToRender = (q || activeCategory === "all")
+          ? CHAPTERS
+          : CHAPTERS.filter(ch => ch.id === activeCategory);
+
+        chaptersToRender.forEach(ch => {
+          const list = sortSkus(SKUS.filter(s => s.collection === ch.id && matchesQuery(s)));
+          if (!list.length) return;
+          totalMatches += list.length;
+
+          const sec = document.createElement("section");
+          sec.className = "chapter";
+          sec.id = ch.id;
+          sec.style.marginBottom = "34px";
+
+          const hero = document.createElement("div");
+          hero.className = ch.banner ? "chapter-hero" : "chapter-hero text-only";
+          hero.innerHTML = `
+            ${ch.banner ? `<div class="chapter-img"><img src="${ch.banner}" alt="${ch.title}" /></div>` : ""}
+            <div class="chapter-copy">
+              <div class="eyebrow">${ch.roman} · ${list.length} CURATED OBJECTS</div>
+              <h2>${ch.title}</h2>
+              <p>${ch.subtitle}</p>
+            </div>
+          `;
+          sec.appendChild(hero);
+
+          const grid = document.createElement("div");
+          grid.className = "obj-grid";
+          list.forEach(obj => grid.appendChild(buildObjectCard(obj)));
+          sec.appendChild(grid);
+          chaptersRoot.appendChild(sec);
+        });
+      }
 
       if (q) {
         searchStatus.innerHTML = `<span>Showing <strong>${totalMatches}</strong> matching object${totalMatches === 1 ? "" : "s"} across all categories</span><button class="search-clear-btn" type="button">Clear search</button>`;
+        searchStatus.querySelector(".search-clear-btn").onclick = clearSearch;
+        searchStatus.classList.add("visible");
+      } else if (totalMatches === 0) {
+        searchStatus.innerHTML = `<span>No matching objects found.</span><button class="search-clear-btn" type="button">Reset</button>`;
         searchStatus.querySelector(".search-clear-btn").onclick = clearSearch;
         searchStatus.classList.add("visible");
       } else {
@@ -1819,56 +2612,91 @@
     }
 
     function renderCart() {
-      unitDisplay.textContent = units;
       const entries = Array.from(cart.values());
+      const count = getTotalItemCount();
+      cartItemCountLabel.textContent = `${count} item${count === 1 ? "" : "s"}`;
+      clearCartBtn.style.display = entries.length ? "inline" : "none";
+      multiplierBar.style.display = entries.length ? "flex" : "none";
+      multDisplay.textContent = multiplierValue;
+
+      if (checkoutDoneRef && checkoutSnapshot) {
+        cartFooter.style.display = "none";
+        cartItems.innerHTML = `
+          <div class="checkout-confirm">
+            <div class="checkout-confirm-badge">✓</div>
+            <h3>Demo Order Received</h3>
+            <div class="checkout-ref">Ref ${checkoutDoneRef}</div>
+            <p>
+              <strong>${checkoutSnapshot.totalItems} item${checkoutSnapshot.totalItems === 1 ? "" : "s"}</strong> ·
+              <strong>EGP ${checkoutSnapshot.totalAmount.toLocaleString()}</strong><br />
+              This is a preview checkout flow while we finalize browsing and cart UX. No payment was charged.
+            </p>
+            <button id="continueAfterDemoBtn" class="suite-btn" type="button" style="width:100%;">Continue Browsing</button>
+          </div>
+        `;
+        cartItems.querySelector("#continueAfterDemoBtn").onclick = () => {
+          checkoutDoneRef = null;
+          checkoutSnapshot = null;
+          estimatorModal.classList.remove("open");
+        };
+        return;
+      }
+
+      cartFooter.style.display = entries.length ? "block" : "none";
+
       if (!entries.length) {
         cartItems.innerHTML = `
-          <p style="color:var(--taupe);font-size:13.5px;margin:0 0 12px;">Your selection is empty. Add a Turnkey Suite or individual objects to estimate your unit investment.</p>
-          <button id="emptyExploreBtn" class="suite-btn" type="button" style="width:100%;background:transparent;color:var(--espresso);margin-bottom:8px;">Explore Turnkey Suites</button>
+          <div style="text-align:center;padding:28px 10px;">
+            <p style="color:var(--taupe);font-size:13.5px;margin:0 0 16px;line-height:1.6;">
+              Your cart is empty. Add a Turnkey Suite or individual objects to build your order.
+            </p>
+            <button id="emptyExploreBtn" class="suite-btn" type="button" style="width:100%;background:transparent;color:var(--espresso);margin-bottom:8px;">Explore Turnkey Suites</button>
+          </div>
         `;
         cartItems.querySelector("#emptyExploreBtn").onclick = () => {
           estimatorModal.classList.remove("open");
           smoothScrollToSection("#suites");
         };
         cartGrandTotal.textContent = "EGP 0";
-        waShareBtn.href = buildWaUrl("Hi Maison Séjour — I'd like to inquire about The Bath Edition suites.");
         return;
       }
-      let perUnit = 0;
+
       cartItems.innerHTML = "";
       entries.forEach(e => {
-        perUnit += e.price;
+        const lineTotal = e.price * e.qty;
         const row = document.createElement("div");
         row.className = "cart-row";
         row.innerHTML = `
-          <div>
-            <div style="font-size:10px;letter-spacing:0.1em;text-transform:uppercase;color:var(--brass-deep);font-weight:700;">${e.type} · ${e.id}</div>
-            <div style="font-size:13.5px;font-weight:600;">${e.name}</div>
+          <div class="cart-row-top">
+            ${e.image ? `<img class="cart-row-thumb" src="${e.image}" alt="${e.name}" />` : ""}
+            <div class="cart-row-info">
+              <div style="font-size:10px;letter-spacing:0.1em;text-transform:uppercase;color:var(--brass-deep);font-weight:700;">${e.type} · ${e.id}</div>
+              <div style="font-size:13.5px;font-weight:600;line-height:1.3;">${e.name}</div>
+              <div style="font-size:11.5px;color:var(--taupe);margin-top:2px;">EGP ${e.price.toLocaleString()} each</div>
+            </div>
+            <button class="rm-btn" type="button" aria-label="Remove ${e.name}">&times;</button>
           </div>
-          <div style="display:flex;align-items:center;gap:10px;">
-            <strong style="white-space:nowrap;">EGP ${(e.price * units).toLocaleString()}</strong>
-            <button class="rm-btn" type="button">&times;</button>
+          <div class="cart-row-bottom">
+            <div class="cart-qty-slot"></div>
+            <strong class="serif" style="font-size:21px;white-space:nowrap;">EGP ${lineTotal.toLocaleString()}</strong>
           </div>
         `;
-        row.querySelector(".rm-btn").onclick = () => {
-          cart.delete(e.key);
-          updateSummaryBar();
-          renderCart();
-          renderSuites();
-          renderChapters();
-        };
+        row.querySelector(".cart-qty-slot").appendChild(
+          createQtyStepper(e.qty, q => setCartQty(e.key, q), true)
+        );
+        row.querySelector(".rm-btn").onclick = () => setCartQty(e.key, 0);
         cartItems.appendChild(row);
       });
-      const grand = perUnit * units;
-      cartGrandTotal.textContent = `EGP ${grand.toLocaleString()}`;
-      waShareBtn.href = buildWaUrl(buildSummaryText());
+
+      cartGrandTotal.textContent = `EGP ${getCartSubtotal().toLocaleString()}`;
+      checkoutBtn.disabled = false;
     }
 
     copyQuoteBtn.onclick = () => {
       if (!cart.size) return;
       navigator.clipboard.writeText(buildSummaryText()).then(() => {
         copyQuoteBtn.textContent = "Copied ✓";
-        setTimeout(() => copyQuoteBtn.textContent = "Copy Summary for Later", 2000);
+        setTimeout(() => copyQuoteBtn.textContent = "Copy Cart Summary", 2000);
       });
     };
 
@@ -1890,6 +2718,7 @@
       }
     });
 
+    loadCart();
     renderSuites();
     renderCategoryTabs();
     renderChapters();
