@@ -110,6 +110,10 @@
         categoryTabs.querySelectorAll(".cat-tab").forEach(btn => {
           btn.onclick = () => {
             activeCategory = btn.dataset.cat;
+            if (activeQuery) {
+              activeQuery = "";
+              if (globalInput) { globalInput.value = ""; MS.syncGlobalSearchUi(); }
+            }
             writeUrlParams(true);
             renderTabs();
             renderChapters();
@@ -250,7 +254,44 @@
           });
         }
 
-        if (q) {
+        if (q && total === 0) {
+          searchStatus.classList.remove("visible");
+          searchStatus.innerHTML = "";
+          const suggestions = ["marble", "oak", "bamboo", "diffuser", "candle", "hamper"];
+          const empty = document.createElement("div");
+          empty.className = "container";
+          empty.innerHTML = `
+            <div class="empty-search-card">
+              <div class="eyebrow">No Exact Match</div>
+              <h2>We couldn't find “${escHtml(activeQuery)}”</h2>
+              <p>Try a broader material or object type below, or clear your search to browse all 32 curated pieces.</p>
+              <div class="empty-chips">
+                ${suggestions.map(term => `<button type="button" class="empty-chip" data-suggest="${term}">${term}</button>`).join("")}
+              </div>
+              <div class="empty-actions">
+                <button type="button" class="btn-primary empty-clear-btn">Clear Search</button>
+                <a class="btn-outline" href="suites.html">Explore Turnkey Suites</a>
+              </div>
+            </div>
+          `;
+          empty.querySelector(".empty-clear-btn").onclick = () => {
+            activeQuery = "";
+            if (globalInput) { globalInput.value = ""; MS.syncGlobalSearchUi(); }
+            writeUrlParams(true);
+            renderTabs();
+            renderChapters();
+          };
+          empty.querySelectorAll(".empty-chip").forEach(chip => {
+            chip.onclick = () => {
+              activeQuery = chip.dataset.suggest;
+              if (globalInput) { globalInput.value = activeQuery; MS.syncGlobalSearchUi(); }
+              writeUrlParams(true);
+              renderTabs();
+              renderChapters();
+            };
+          });
+          chaptersRoot.appendChild(empty);
+        } else if (q) {
           const suffix = activeCategory === "all" ? "" : ` (searching all ${SKUS.length} objects)`;
           searchStatus.innerHTML = `<span>Showing <strong>${total}</strong> matching object${total === 1 ? "" : "s"} for “${escHtml(activeQuery)}”${suffix}</span><button class="search-clear-btn" type="button">Clear search</button>`;
           searchStatus.querySelector(".search-clear-btn").onclick = () => {

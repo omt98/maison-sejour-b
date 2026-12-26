@@ -95,7 +95,7 @@
         }).join("");
 
         return `
-          <section id="${kit.id}" class="suite-showcase ${isDark ? "is-dark" : "is-warm"}" data-suite-id="${kit.id}" style="scroll-margin-top: 150px;">
+          <section id="${kit.id}" class="suite-showcase ${isDark ? "is-dark" : "is-warm"}" data-suite-id="${kit.id}">
             <div class="container">
               <div class="suite-showcase-grid">
                 <div class="suite-showcase-media img-shell${isDark ? " dark-shell" : ""}">
@@ -145,21 +145,38 @@
       MS.onCartChange(syncAllSuiteButtons);
       wireLoadedImages(root);
 
+      // Align hash anchor cleanly below sticky header + jump strip
+      function alignToHash() {
+        if (!window.location.hash) return;
+        const target = document.getElementById(window.location.hash.slice(1));
+        if (!target) return;
+        const headerH = document.querySelector(".header-wrap")?.getBoundingClientRect().height || 0;
+        const jumpH = jumpStrip.getBoundingClientRect().height || 0;
+        const top = target.getBoundingClientRect().top + window.scrollY - headerH - jumpH + 1;
+        window.scrollTo({ top: Math.max(0, top), behavior: "instant" });
+      }
+      requestAnimationFrame(alignToHash);
+      window.addEventListener("load", () => setTimeout(alignToHash, 50));
+
       // Update active jump pill on scroll
       const pills = Array.from(jumpStrip.querySelectorAll(".jump-pill"));
       const sections = SUITES.map(s => document.getElementById(s.id)).filter(Boolean);
       let raf = 0;
+      function updateActiveJumpPill() {
+        const headerH = document.querySelector(".header-wrap")?.getBoundingClientRect().height || 0;
+        const jumpH = jumpStrip.getBoundingClientRect().height || 0;
+        const threshold = headerH + jumpH + 40;
+        let active = sections[0]?.id;
+        for (const sec of sections) {
+          if (sec.getBoundingClientRect().top <= threshold) active = sec.id;
+        }
+        pills.forEach(p => p.classList.toggle("active", p.getAttribute("href") === `#${active}`));
+      }
       window.addEventListener("scroll", () => {
         if (raf) return;
-        raf = requestAnimationFrame(() => {
-          raf = 0;
-          let active = sections[0]?.id;
-          for (const sec of sections) {
-            if (sec.getBoundingClientRect().top <= 200) active = sec.id;
-          }
-          pills.forEach(p => p.classList.toggle("active", p.getAttribute("href") === `#${active}`));
-        });
+        raf = requestAnimationFrame(() => { raf = 0; updateActiveJumpPill(); });
       }, { passive: true });
+      setTimeout(updateActiveJumpPill, 80);
     })();
   </script>
 </body>

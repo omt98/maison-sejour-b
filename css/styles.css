@@ -130,11 +130,15 @@ img.fade-img.is-loaded { opacity: 1; }
 /* =====================================================================
    PERSISTENT SITE HEADER (Calm 4-link nav + Search + Cart)
    ===================================================================== */
-.header-wrap {
+#siteHeader {
   position: sticky;
   top: 0;
   z-index: 50;
-  background: rgba(250, 247, 242, 0.96);
+  width: 100%;
+}
+.header-wrap {
+  position: relative;
+  background: rgba(250, 247, 242, 0.97);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
   border-bottom: 1px solid var(--stone);
@@ -281,9 +285,9 @@ img.fade-img.is-loaded { opacity: 1; }
 /* Mobile Horizontal Nav Strip (4 short links) */
 .pill-strip {
   display: flex;
-  gap: 6px;
+  gap: 5px;
   overflow-x: auto;
-  padding: 2px 16px 10px;
+  padding: 2px 12px 10px;
   scrollbar-width: none;
   max-width: 1380px;
   margin: 0 auto;
@@ -293,15 +297,15 @@ img.fade-img.is-loaded { opacity: 1; }
   flex: 1 0 auto;
   text-align: center;
   text-decoration: none;
-  font-size: 10.5px;
+  font-size: 10px;
   font-weight: 600;
-  letter-spacing: 0.1em;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--taupe);
   background: transparent;
   border: 1px solid var(--stone);
-  min-height: 34px;
-  padding: 0 12px;
+  min-height: 36px;
+  padding: 0 9px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -981,6 +985,7 @@ img.fade-img.is-loaded { opacity: 1; }
 .suite-showcase {
   padding: 48px 0 56px;
   border-bottom: 1px solid var(--stone-deep);
+  scroll-margin-top: calc(var(--header-h, 96px) + 64px);
 }
 .suite-showcase.is-dark {
   background: var(--espresso);
@@ -2136,11 +2141,64 @@ body.modal-open .toast { opacity: 0 !important; pointer-events: none !important;
   color: var(--brass-light);
   margin: 0 0 12px;
 }
-.footer-col ul { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 8px; }
+/* Empty Search State */
+.empty-search-card {
+  margin: 12px auto 36px;
+  padding: 48px 24px;
+  text-align: center;
+  background: #fff;
+  border: 1px solid var(--stone);
+  border-radius: 10px;
+  max-width: 640px;
+}
+.empty-search-card h2 {
+  font-size: 28px;
+  margin: 0 0 8px;
+}
+.empty-search-card p {
+  font-size: 13.5px;
+  color: var(--taupe);
+  margin: 0 0 20px;
+  line-height: 1.6;
+}
+.empty-chips {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin-bottom: 24px;
+}
+.empty-chip {
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 0 14px;
+  min-height: 36px;
+  border-radius: 999px;
+  border: 1px solid var(--stone);
+  background: var(--alabaster);
+  color: var(--espresso);
+  cursor: pointer;
+}
+.empty-chip:hover { border-color: var(--brass); background: var(--travertine); }
+.empty-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: center;
+}
+
+.footer-col ul { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 2px; }
 .footer-col a {
   text-decoration: none;
   font-size: 13px;
   color: #d6d3d1;
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  padding: 2px 0;
 }
 .footer-col a:hover { color: #fff; }
 .footer-bottom {

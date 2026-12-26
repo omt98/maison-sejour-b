@@ -20,7 +20,33 @@
       const parsed = JSON.parse(raw);
       if (!Array.isArray(parsed)) return;
       parsed.forEach(item => {
-        if (item && item.key && Number(item.qty) > 0 && Number.isFinite(Number(item.price))) {
+        if (!item || !item.key || !(Number(item.qty) > 0)) return;
+        const qty = Math.max(1, Math.min(999, Math.round(Number(item.qty))));
+        if (item.key.startsWith("sku:")) {
+          const sku = MS_BY_ID[item.key.slice(4)];
+          if (!sku) return;
+          cart.set(item.key, {
+            key: item.key,
+            type: "Object",
+            id: sku.id,
+            name: sku.name,
+            price: sku.price,
+            image: sku.image,
+            qty,
+          });
+        } else if (item.key.startsWith("suite:")) {
+          const kit = MS_SUITE_BY_ID[item.key.slice(6)];
+          if (!kit) return;
+          cart.set(item.key, {
+            key: item.key,
+            type: "Suite",
+            id: kit.roman,
+            name: kit.name,
+            price: kit.bundle_price,
+            image: kit.hero_image,
+            qty,
+          });
+        } else if (Number.isFinite(Number(item.price))) {
           cart.set(item.key, {
             key: item.key,
             type: item.type,
@@ -28,7 +54,7 @@
             name: item.name,
             price: Number(item.price),
             image: item.image || "",
-            qty: Math.max(1, Math.min(999, Math.round(Number(item.qty)))),
+            qty,
           });
         }
       });
