@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#faf7f2" />
+  <title>Objects &amp; Add-Ons — MAISON SÉJOUR | 32 Curated Bath Pieces</title>
+  <meta name="description" content="Browse all 32 individual marble, porcelain, oak, bamboo, glass, and seagrass bathroom objects across 4 curated chapters." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" onload="this.onload=null;this.rel='stylesheet'" />
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" /></noscript>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body data-page="objects">
+  <a class="skip-link" href="#mainContent">Skip to content</a>
+  <div id="siteHeader"></div>
+
+  <main id="mainContent">
+    <section class="page-hero">
+      <div class="container">
+        <div class="eyebrow">À La Carte · 4 Chapters · 32 Curated Pieces</div>
+        <h1>Individual Objects &amp; Add-Ons</h1>
+        <p>Filter by material chapter, sort by price, or search across the full Bath Edition. Items already inside a Turnkey Suite in your cart are marked automatically.</p>
+      </div>
+    </section>
+
+    <div class="objects-toolbar-wrap">
+      <div class="objects-toolbar">
+        <div id="categoryTabs" class="category-tabs"></div>
+        <label class="sort-wrap" for="sortSelect">
+          <span>Sort</span>
+          <select id="sortSelect" class="sort-select" aria-label="Sort objects">
+            <option value="curated">Curated</option>
+            <option value="price-asc">Price: Low to High</option>
+            <option value="price-desc">Price: High to Low</option>
+          </select>
+        </label>
+      </div>
+    </div>
+
+    <div class="container">
+      <div id="searchStatus" class="search-status"></div>
+    </div>
+
+    <div id="chaptersRoot" style="padding-bottom: 48px;"></div>
+  </main>
+
+  <div id="siteFooter"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+  <script>
+    (function initObjects() {
+      const categoryTabs = document.getElementById("categoryTabs");
+      const sortSelect = document.getElementById("sortSelect");
+      const searchStatus = document.getElementById("searchStatus");
+      const chaptersRoot = document.getElementById("chaptersRoot");
+      const globalInput = document.getElementById("globalSearchInput");
+
+      let activeCategory = "all";
+      let activeSort = "curated";
+      let activeQuery = "";
+
+      function readUrlParams() {
+        const params = new URLSearchParams(window.location.search);
+        const cat = params.get("category") || "all";
+        activeCategory = (cat === "all" || MS_CHAPTER_BY_ID[cat]) ? cat : "all";
+        const sort = params.get("sort") || "curated";
+        activeSort = ["curated", "price-asc", "price-desc"].includes(sort) ? sort : "curated";
+        activeQuery = (params.get("q") || "").trim();
+        sortSelect.value = activeSort;
+        if (globalInput) {
+          globalInput.value = activeQuery;
+          MS.syncGlobalSearchUi();
+          if (activeQuery) MS.openSearchDrawer();
+        }
+      }
+
+      function writeUrlParams(push = false) {
+        const params = new URLSearchParams();
+        if (activeCategory !== "all") params.set("category", activeCategory);
+        if (activeSort !== "curated") params.set("sort", activeSort);
+        if (activeQuery) params.set("q", activeQuery);
+        const qs = params.toString();
+        const url = qs ? `objects.html?${qs}` : "objects.html";
+        if (push) history.pushState(null, "", url);
+        else history.replaceState(null, "", url);
+      }
+
+      function sortSkus(list) {
+        const copy = [...list];
+        if (activeSort === "price-asc") copy.sort((a, b) => a.price - b.price);
+        else if (activeSort === "price-desc") copy.sort((a, b) => b.price - a.price);
+        return copy;
+      }
+
+      function renderTabs() {
+        const hasQ = activeQuery.length > 0;
+        const buttons = [
+          { id: "all", label: `All Objects (${SKUS.length})` },
+          ...CHAPTERS.map(ch => ({
+            id: ch.id,
+            label: `${ch.short} (${SKUS.filter(s => s.collection === ch.id).length})`,
+          })),
+        ];
+        categoryTabs.innerHTML = buttons.map(b =>
+          `<button type="button" class="cat-tab${activeCategory === b.id ? " active" : ""}${hasQ ? " search-muted" : ""}" data-cat="${b.id}">${escHtml(b.label)}</button>`
+        ).join("");
+        categoryTabs.querySelectorAll(".cat-tab").forEach(btn => {
+          btn.onclick = () => {
+            activeCategory = btn.dataset.cat;
+            writeUrlParams(true);
+            renderTabs();
+            renderChapters();
+            window.scrollTo({ top: 0, behavior: "smooth" });
+          };
+        });
+      }
+
+      function populateCardCartState(card, obj) {
+        const key = "sku:" + obj.id;
+        const inCart = MS.cart.get(key);
+        const includedSuite = MS.getIncludedSuiteForSku(obj.id);
+        const pillSlot = card.querySelector(".obj-included-slot");
+        if (pillSlot) {
+          pillSlot.innerHTML = includedSuite
+            ? `<div class="included-suite-pill">✓ Included in your ${MS.getSuiteShortName(includedSuite)}${inCart ? ` (+${inCart.qty} extra)` : ""}</div>`
+            : "";
+        }
+        const slot = card.querySelector(".obj-actions-wrap");
+        if (!slot) return;
+        slot.innerHTML = "";
+        if (inCart) {
+          slot.appendChild(MS.createQtyStepper(inCart.qty, q => MS.setCartQty(key, q)));
+        } else if (includedSuite) {
+          const locked = document.createElement("button");
+          locked.className = "add-btn locked";
+          locked.type = "button";
+          locked.disabled = true;
+          locked.textContent = "✓ Included";
+          locked.onclick = e => e.stopPropagation();
+          const extra = document.createElement("button");
+          extra.className = "add-extra-link";
+          extra.type = "button";
+          extra.textContent = "Add an extra";
+          extra.onclick = e => {
+            e.stopPropagation();
+            MS.addToCart({ key, type: "Object", id: obj.id, name: obj.name, price: obj.price, image: obj.image }, 1);
+          };
+          slot.appendChild(locked);
+          slot.appendChild(extra);
+        } else {
+          const btn = document.createElement("button");
+          btn.className = "add-btn";
+          btn.type = "button";
+          btn.textContent = "+ Add";
+          btn.onclick = e => {
+            e.stopPropagation();
+            MS.addToCart({ key, type: "Object", id: obj.id, name: obj.name, price: obj.price, image: obj.image }, 1);
+          };
+          slot.appendChild(btn);
+        }
+      }
+
+      function buildCard(obj) {
+        const card = document.createElement("article");
+        card.className = "obj-card";
+        card.dataset.skuId = obj.id;
+        card.tabIndex = 0;
+        card.setAttribute("role", "button");
+        card.setAttribute("aria-label", `Inspect ${obj.name}, EGP ${obj.price.toLocaleString()}`);
+        card.innerHTML = `
+          <div class="obj-media img-shell">
+            ${pictureHtml(obj.image, obj.name, { width: 800, height: 600, lazy: true })}
+            <span class="sku-pill">${obj.id}</span>
+          </div>
+          <div class="obj-body">
+            <div class="obj-mat">${escHtml(obj.material)} · ${escHtml(obj.pieces)}</div>
+            <h3 class="obj-title">${escHtml(obj.name)}</h3>
+            <div class="obj-included-slot"></div>
+            <p class="obj-desc">${escHtml(obj.tagline)}</p>
+            <div class="obj-foot">
+              <div class="obj-price"><strong>${obj.price.toLocaleString()}</strong><span>EGP</span></div>
+              <div class="obj-actions-wrap"></div>
+            </div>
+          </div>
+        `;
+        populateCardCartState(card, obj);
+        card.onclick = () => MS.openLightbox(obj);
+        card.addEventListener("keydown", e => {
+          if (e.target !== card) return;
+          if (e.key === "Enter" || e.key === " ") { e.preventDefault(); MS.openLightbox(obj); }
+        });
+        return card;
+      }
+
+      function renderChapters() {
+        const q = activeQuery.trim().toLowerCase();
+        chaptersRoot.innerHTML = "";
+        const matches = s => !q || `${s.id} ${s.name} ${s.tagline} ${s.material} ${s.pieces}`.toLowerCase().includes(q);
+        let total = 0;
+
+        if (!q && activeCategory === "all" && activeSort !== "curated") {
+          const list = sortSkus(SKUS);
+          total = list.length;
+          const wrap = document.createElement("div");
+          wrap.className = "container";
+          wrap.style.paddingTop = "28px";
+          const grid = document.createElement("div");
+          grid.className = "obj-grid";
+          list.forEach(obj => grid.appendChild(buildCard(obj)));
+          wrap.appendChild(grid);
+          chaptersRoot.appendChild(wrap);
+        } else {
+          const targets = (q || activeCategory === "all") ? CHAPTERS : CHAPTERS.filter(c => c.id === activeCategory);
+          targets.forEach((ch, idx) => {
+            const list = sortSkus(SKUS.filter(s => s.collection === ch.id && matches(s)));
+            if (!list.length) return;
+            total += list.length;
+
+            const sec = document.createElement("section");
+            sec.className = "chapter-section";
+            sec.id = ch.id;
+
+            const opener = document.createElement("div");
+            opener.className = "chapter-opener";
+            opener.dataset.tone = ch.tone;
+            opener.innerHTML = `
+              <div class="chapter-opener-media img-shell${ch.tone === "umber" ? " dark-shell" : ""}">
+                ${pictureHtml(ch.banner, ch.title, { width: ch.banner_w, height: ch.banner_h, lazy: idx > 0 })}
+              </div>
+              <div class="chapter-opener-copy">
+                <span class="chapter-numeral-bg" aria-hidden="true">${ch.numeral}</span>
+                <div class="eyebrow">${escHtml(ch.roman)} · ${list.length} Object${list.length === 1 ? "" : "s"}</div>
+                <h2>${escHtml(ch.title)}</h2>
+                <p>${escHtml(ch.subtitle)}</p>
+              </div>
+            `;
+            sec.appendChild(opener);
+
+            const wrap = document.createElement("div");
+            wrap.className = "container";
+            const grid = document.createElement("div");
+            grid.className = "obj-grid";
+            list.forEach(obj => grid.appendChild(buildCard(obj)));
+            wrap.appendChild(grid);
+            sec.appendChild(wrap);
+            chaptersRoot.appendChild(sec);
+          });
+        }
+
+        if (q) {
+          const suffix = activeCategory === "all" ? "" : ` (searching all ${SKUS.length} objects)`;
+          searchStatus.innerHTML = `<span>Showing <strong>${total}</strong> matching object${total === 1 ? "" : "s"} for “${escHtml(activeQuery)}”${suffix}</span><button class="search-clear-btn" type="button">Clear search</button>`;
+          searchStatus.querySelector(".search-clear-btn").onclick = () => {
+            activeQuery = "";
+            if (globalInput) { globalInput.value = ""; MS.syncGlobalSearchUi(); }
+            writeUrlParams(true);
+            renderTabs();
+            renderChapters();
+          };
+          searchStatus.classList.add("visible");
+        } else {
+          searchStatus.classList.remove("visible");
+          searchStatus.innerHTML = "";
+        }
+
+        wireLoadedImages(chaptersRoot);
+      }
+
+      function syncCardCartStates() {
+        chaptersRoot.querySelectorAll(".obj-card[data-sku-id]").forEach(card => {
+          const obj = MS_BY_ID[card.dataset.skuId];
+          if (obj) populateCardCartState(card, obj);
+        });
+      }
+
+      sortSelect.onchange = () => {
+        activeSort = sortSelect.value;
+        writeUrlParams(true);
+        renderChapters();
+      };
+
+      let searchTimer = null;
+      window.__msOnSearchInput = val => {
+        activeQuery = val.trim();
+        writeUrlParams(false);
+        renderTabs();
+        renderChapters();
+      };
+      if (globalInput) {
+        globalInput.addEventListener("input", () => {
+          clearTimeout(searchTimer);
+          searchTimer = setTimeout(() => {
+            activeQuery = globalInput.value.trim();
+            writeUrlParams(false);
+            renderTabs();
+            renderChapters();
+          }, 120);
+        });
+      }
+
+      window.addEventListener("popstate", () => {
+        readUrlParams();
+        renderTabs();
+        renderChapters();
+      });
+
+      readUrlParams();
+      renderTabs();
+      renderChapters();
+      MS.onCartChange(syncCardCartStates);
+    })();
+  </script>
+</body>
+</html>

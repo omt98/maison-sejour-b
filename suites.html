@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#1c1917" />
+  <title>Turnkey Suites — MAISON SÉJOUR | Room-in-a-Box Bath Collections</title>
+  <meta name="description" content="Complete 7-piece luxury bathroom suites for Airbnb hosts and boutique stays. Save up to EGP 1,610 per bathroom." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" onload="this.onload=null;this.rel='stylesheet'" />
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" /></noscript>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body data-page="suites">
+  <a class="skip-link" href="#mainContent">Skip to content</a>
+  <div id="siteHeader"></div>
+
+  <main id="mainContent">
+    <section class="page-hero dark">
+      <div class="container">
+        <div class="eyebrow light">Room-in-a-Box · 4 Complete 7-Piece Editions</div>
+        <h1>Turnkey Bathroom Suites</h1>
+        <p>Every suite pairs seven harmonized objects — matte porcelain, honed marble, oiled oak, bamboo, glass, and seagrass — priced as a single ready-to-style bathroom bundle.</p>
+      </div>
+    </section>
+
+    <nav class="jump-strip" aria-label="Jump to suite">
+      <div id="suiteJumpStrip" class="jump-strip-inner"></div>
+    </nav>
+
+    <div id="suitesShowcaseRoot"></div>
+
+    <section class="match-callout">
+      <div class="container">
+        <div class="match-callout-inner">
+          <div>
+            <div class="eyebrow light" style="opacity:0.85;">Need Help Choosing?</div>
+            <h2>Match a suite to your tiles in two steps.</h2>
+            <p>Tell us your tile palette and stay profile to see the recommended suite side-by-side with its closest alternative.</p>
+          </div>
+          <a class="btn-light" href="match.html">Open Finish Match &rarr;</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="siteFooter"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+  <script>
+    (function initSuites() {
+      const jumpStrip = document.getElementById("suiteJumpStrip");
+      const root = document.getElementById("suitesShowcaseRoot");
+
+      jumpStrip.innerHTML = SUITES.map((s, idx) =>
+        `<a class="jump-pill${idx === 0 ? " active" : ""}" href="#${s.id}">${s.numeral} · ${escHtml(MS.getSuiteShortName(s).replace(" Suite", ""))}</a>`
+      ).join("");
+
+      function renderSuiteActions(slot, kit, isDark) {
+        const key = "suite:" + kit.id;
+        const inCart = MS.cart.get(key);
+        slot.innerHTML = "";
+        if (inCart) {
+          slot.appendChild(MS.createQtyStepper(inCart.qty, q => MS.setCartQty(key, q), isDark ? "on-dark" : ""));
+        } else {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = isDark ? "btn-light" : "btn-primary";
+          btn.textContent = "+ Add Complete Suite";
+          btn.onclick = () => MS.addToCart({
+            key, type: "Suite", id: kit.roman, name: kit.name, price: kit.bundle_price, image: kit.hero_image,
+          }, 1);
+          slot.appendChild(btn);
+        }
+      }
+
+      root.innerHTML = SUITES.map((kit, idx) => {
+        const isDark = idx % 2 === 0;
+        const piecesHtml = kit.sku_ids.map(id => {
+          const obj = MS_BY_ID[id];
+          if (!obj) return "";
+          return `
+            <button type="button" class="piece-row" data-sku="${obj.id}">
+              ${thumbPictureHtml(obj.image, obj.name, 56)}
+              <div class="piece-row-info">
+                <div class="piece-row-sku">${obj.id} · ${escHtml(obj.pieces)}</div>
+                <div class="piece-row-name">${escHtml(obj.name)}</div>
+                <div class="piece-row-mat">${escHtml(obj.material)}</div>
+              </div>
+              <div class="piece-row-price">EGP ${obj.price.toLocaleString()}</div>
+            </button>
+          `;
+        }).join("");
+
+        return `
+          <section id="${kit.id}" class="suite-showcase ${isDark ? "is-dark" : "is-warm"}" data-suite-id="${kit.id}" style="scroll-margin-top: 150px;">
+            <div class="container">
+              <div class="suite-showcase-grid">
+                <div class="suite-showcase-media img-shell${isDark ? " dark-shell" : ""}">
+                  ${pictureHtml(kit.hero_image, kit.name, { width: kit.img_w, height: kit.img_h, lazy: idx > 0 })}
+                  <span class="suite-roman-badge">${escHtml(kit.roman)}</span>
+                </div>
+                <div class="suite-showcase-info">
+                  <div class="eyebrow${isDark ? " light" : ""}">${escHtml(kit.positioning)}</div>
+                  <h2>${escHtml(kit.name)}</h2>
+                  <p class="suite-desc">${escHtml(kit.description)}</p>
+                  <div class="suite-match-note">${escHtml(kit.matchNote)}</div>
+                  <div class="suite-showcase-actions">
+                    <div class="suite-showcase-price">
+                      <span class="strike">À la carte EGP ${kit.a_la_carte.toLocaleString()}</span>
+                      <span class="amt">${kit.bundle_price.toLocaleString()}</span>
+                      <span class="meta">EGP / Bath</span>
+                      <span class="suite-inline-save">Save EGP ${kit.savings.toLocaleString()}</span>
+                    </div>
+                    <div class="suite-cta-slot"></div>
+                  </div>
+                </div>
+              </div>
+              <div class="suite-breakdown-block">
+                <div class="suite-breakdown-title">Included in ${escHtml(kit.roman)} — ${kit.sku_ids.length} Curated Pieces (Tap any piece to inspect)</div>
+                <div class="suite-pieces-grid">${piecesHtml}</div>
+              </div>
+            </div>
+          </section>
+        `;
+      }).join("");
+
+      function syncAllSuiteButtons() {
+        SUITES.forEach((kit, idx) => {
+          const sec = document.getElementById(kit.id);
+          if (sec) renderSuiteActions(sec.querySelector(".suite-cta-slot"), kit, idx % 2 === 0);
+        });
+      }
+
+      root.querySelectorAll(".piece-row").forEach(btn => {
+        btn.onclick = () => {
+          const obj = MS_BY_ID[btn.dataset.sku];
+          if (obj) MS.openLightbox(obj);
+        };
+      });
+
+      syncAllSuiteButtons();
+      MS.onCartChange(syncAllSuiteButtons);
+      wireLoadedImages(root);
+
+      // Update active jump pill on scroll
+      const pills = Array.from(jumpStrip.querySelectorAll(".jump-pill"));
+      const sections = SUITES.map(s => document.getElementById(s.id)).filter(Boolean);
+      let raf = 0;
+      window.addEventListener("scroll", () => {
+        if (raf) return;
+        raf = requestAnimationFrame(() => {
+          raf = 0;
+          let active = sections[0]?.id;
+          for (const sec of sections) {
+            if (sec.getBoundingClientRect().top <= 200) active = sec.id;
+          }
+          pills.forEach(p => p.classList.toggle("active", p.getAttribute("href") === `#${active}`));
+        });
+      }, { passive: true });
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,662 @@
+// Shared shell, cart state (localStorage: ms_b_cart_v2), modals, and page renderers
+(function () {
+  "use strict";
+
+  const CART_STORAGE_KEY = "ms_b_cart_v2";
+  const cart = new Map();
+  let multiplierValue = 2;
+  let checkoutDoneRef = null;
+  let checkoutSnapshot = null;
+  let toastTimer = null;
+  let lastFocusedEl = null;
+  let lastBadgeCount = -1;
+
+  const pageId = document.body.dataset.page || "home";
+
+  function loadCart() {
+    try {
+      const raw = localStorage.getItem(CART_STORAGE_KEY);
+      if (!raw) return;
+      const parsed = JSON.parse(raw);
+      if (!Array.isArray(parsed)) return;
+      parsed.forEach(item => {
+        if (item && item.key && Number(item.qty) > 0 && Number.isFinite(Number(item.price))) {
+          cart.set(item.key, {
+            key: item.key,
+            type: item.type,
+            id: item.id,
+            name: item.name,
+            price: Number(item.price),
+            image: item.image || "",
+            qty: Math.max(1, Math.min(999, Math.round(Number(item.qty)))),
+          });
+        }
+      });
+    } catch (_) {}
+  }
+
+  function saveCart() {
+    try {
+      localStorage.setItem(CART_STORAGE_KEY, JSON.stringify(Array.from(cart.values())));
+    } catch (_) {}
+  }
+
+  function getTotalItemCount() {
+    let total = 0;
+    cart.forEach(item => { total += item.qty; });
+    return total;
+  }
+
+  function getCartSubtotal() {
+    let sum = 0;
+    cart.forEach(item => { sum += item.price * item.qty; });
+    return sum;
+  }
+
+  function getCartSavings() {
+    let savings = 0;
+    cart.forEach(item => {
+      if (item.type === "Suite") {
+        const kit = SUITES.find(s => s.roman === item.id || ("suite:" + s.id) === item.key);
+        if (kit) savings += kit.savings * item.qty;
+      }
+    });
+    return savings;
+  }
+
+  function getSuiteShortName(suite) {
+    const words = suite.name.replace(/^The\s+/i, "").split(" ");
+    return `${words[0]} Suite`;
+  }
+
+  function getIncludedSuiteForSku(skuId) {
+    for (const kit of SUITES) {
+      if (cart.has("suite:" + kit.id) && kit.sku_ids.includes(skuId)) return kit;
+    }
+    return null;
+  }
+
+  // ---------- Inject Shared Shell ----------
+  function injectShell() {
+    const headerMount = document.getElementById("siteHeader");
+    if (headerMount) {
+      const desktopLinks = [
+        ["suites", "suites.html", "Turnkey Suites"],
+        ["objects", "objects.html", "Objects"],
+        ["match", "match.html", "Bathroom Match"],
+        ["trade", "trade.html", "Trade"],
+      ];
+      const mobileLinks = [
+        ["home", "index.html", "Home"],
+        ["suites", "suites.html", "Suites"],
+        ["objects", "objects.html", "Objects"],
+        ["match", "match.html", "Match"],
+        ["trade", "trade.html", "Trade"],
+      ];
+      headerMount.innerHTML = `
+        <div class="header-wrap">
+          <header class="nav">
+            <a class="wordmark" href="index.html">
+              <span class="main">Maison Séjour</span>
+              <span class="sub">Objects of Quiet Hospitality</span>
+            </a>
+            <nav class="nav-desktop-links" aria-label="Primary navigation">
+              ${desktopLinks.map(([id, href, label]) => `<a href="${href}"${pageId === id ? ' class="active" aria-current="page"' : ""}>${label}</a>`).join("")}
+            </nav>
+            <div class="nav-actions">
+              <button id="toggleSearch" class="icon-btn" type="button" aria-label="Search" aria-expanded="false" aria-controls="searchDrawer">
+                <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+              </button>
+              <button id="openEstimator" class="trade-btn" type="button" aria-label="Open cart">
+                Cart <span id="cartBadge" class="trade-badge">0</span>
+              </button>
+            </div>
+          </header>
+          <div id="searchDrawer" class="search-drawer">
+            <form id="globalSearchForm" class="search-field-wrap" role="search">
+              <input id="globalSearchInput" class="search-input" type="search" placeholder="Search marble, oak, bamboo, reed diffuser..." aria-label="Search objects" />
+              <button id="globalSearchClear" class="search-x-btn" type="button" aria-label="Clear search">&times;</button>
+            </form>
+          </div>
+          <nav class="pill-strip" aria-label="Quick navigation">
+            ${mobileLinks.map(([id, href, label]) => `<a class="nav-pill${pageId === id ? " active" : ""}" href="${href}"${pageId === id ? ' aria-current="page"' : ""}>${label}</a>`).join("")}
+          </nav>
+        </div>
+      `;
+    }
+
+    const footerMount = document.getElementById("siteFooter");
+    if (footerMount) {
+      footerMount.innerHTML = `
+        <footer class="site-footer">
+          <div class="container">
+            <div class="footer-grid">
+              <div>
+                <div class="f-brand">Maison Séjour</div>
+                <p>Curated zero-plastic stone, porcelain, oak, bamboo, amber glass, and handwoven seagrass collections for five-star Airbnb hosts and boutique property managers.</p>
+              </div>
+              <div class="footer-col">
+                <h4>Explore</h4>
+                <ul>
+                  <li><a href="index.html">Home</a></li>
+                  <li><a href="suites.html">Turnkey Suites</a></li>
+                  <li><a href="objects.html">All 32 Objects</a></li>
+                  <li><a href="match.html">Bathroom Finish Match</a></li>
+                  <li><a href="trade.html">Trade &amp; Standards</a></li>
+                </ul>
+              </div>
+              <div class="footer-col">
+                <h4>Chapters</h4>
+                <ul>
+                  ${CHAPTERS.map(c => `<li><a href="objects.html?category=${c.id}">${c.numeral}. ${escHtml(c.short)}</a></li>`).join("")}
+                </ul>
+              </div>
+            </div>
+            <div class="footer-bottom">
+              <span>Objects of Quiet Hospitality · Cairo · North Coast · El Gouna</span>
+              <span>The Bath Edition · Host &amp; Trade Lookbook · Prices in EGP</span>
+            </div>
+          </div>
+        </footer>
+      `;
+    }
+
+    if (!document.getElementById("estimatorModal")) {
+      const overlayRoot = document.createElement("div");
+      overlayRoot.innerHTML = `
+        <div id="floatingBar" class="floating-bar">
+          <div>
+            <div class="fb-meta"><span id="fbCount">0 items</span> in Cart</div>
+            <div id="fbTotal" class="fb-total">EGP 0</div>
+          </div>
+          <button id="fbOpenBtn" class="fb-btn" type="button">View Cart &rarr;</button>
+        </div>
+        <div id="toast" class="toast" role="status" aria-live="polite"></div>
+        <div id="detailModal" class="backdrop" role="dialog" aria-modal="true" aria-label="Item details">
+          <div class="modal">
+            <div class="sheet-handle"></div>
+            <button id="closeDetail" class="close-btn" type="button" aria-label="Close">&times;</button>
+            <div id="detailBody"></div>
+          </div>
+        </div>
+        <div id="estimatorModal" class="backdrop cart-backdrop">
+          <div class="modal cart-drawer" role="dialog" aria-modal="true" aria-label="Your Cart">
+            <div class="cart-head">
+              <div class="sheet-handle"></div>
+              <button id="closeEstimator" class="close-btn" type="button" aria-label="Close cart">&times;</button>
+              <div class="eyebrow" style="margin-bottom:4px;">Maison Séjour · Order Bag</div>
+              <h2 style="margin:0;font-size:28px;line-height:1.1;">Your Cart</h2>
+              <div class="cart-head-meta">
+                <span id="cartItemCountLabel" style="font-size:12.5px;color:var(--taupe);">0 items</span>
+                <button id="clearCartBtn" class="cart-clear-btn" type="button" style="display:none;">Clear cart</button>
+              </div>
+            </div>
+            <div id="multiplierBar" class="multiplier-bar" style="display:none;">
+              <div class="multiplier-copy">
+                <strong>Scale for multiple bathrooms</strong>
+                <span>Multiply every item qty in one tap</span>
+              </div>
+              <div class="multiplier-controls">
+                <div class="qty-mini light">
+                  <button id="decMult" type="button" aria-label="Decrease multiplier">&minus;</button>
+                  <span id="multDisplay" class="qty-val">2</span>
+                  <button id="incMult" type="button" aria-label="Increase multiplier">+</button>
+                </div>
+                <button id="applyMultBtn" class="apply-mult-btn" type="button">Multiply</button>
+              </div>
+            </div>
+            <div class="cart-scroll">
+              <div id="cartItems"></div>
+            </div>
+            <div id="cartFooter" class="cart-foot">
+              <div id="cartSavingsRow" class="cart-savings-row">
+                <span>Turnkey Suite Savings</span>
+                <span id="cartSavingsAmt">&minus;EGP 0</span>
+              </div>
+              <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:6px;">
+                <span style="font-size:11px;letter-spacing:0.1em;text-transform:uppercase;color:var(--taupe);">Subtotal</span>
+                <span id="cartGrandTotal" class="serif" style="font-size:30px;font-weight:600;">EGP 0</span>
+              </div>
+              <p class="reassurance-line">Cairo, North Coast &amp; El Gouna delivery · No minimum order</p>
+              <div class="action-stack">
+                <button id="checkoutBtn" class="checkout-btn" type="button">Proceed to Checkout (Demo)</button>
+                <button id="copyQuoteBtn" class="copy-link-btn" type="button">Copy Cart Summary</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+      document.body.appendChild(overlayRoot);
+    }
+  }
+
+  // ---------- Wire Shared Controls ----------
+  loadCart();
+  injectShell();
+
+  const headerWrap = document.querySelector(".header-wrap");
+  const toggleSearch = document.getElementById("toggleSearch");
+  const searchDrawer = document.getElementById("searchDrawer");
+  const globalSearchForm = document.getElementById("globalSearchForm");
+  const globalSearchInput = document.getElementById("globalSearchInput");
+  const globalSearchClear = document.getElementById("globalSearchClear");
+  const cartBadge = document.getElementById("cartBadge");
+  const floatingBar = document.getElementById("floatingBar");
+  const fbCount = document.getElementById("fbCount");
+  const fbTotal = document.getElementById("fbTotal");
+  const toastEl = document.getElementById("toast");
+  const detailModal = document.getElementById("detailModal");
+  const detailBody = document.getElementById("detailBody");
+  const estimatorModal = document.getElementById("estimatorModal");
+  const cartItems = document.getElementById("cartItems");
+  const cartItemCountLabel = document.getElementById("cartItemCountLabel");
+  const clearCartBtn = document.getElementById("clearCartBtn");
+  const multiplierBar = document.getElementById("multiplierBar");
+  const multDisplay = document.getElementById("multDisplay");
+  const cartFooter = document.getElementById("cartFooter");
+  const cartGrandTotal = document.getElementById("cartGrandTotal");
+  const cartSavingsRow = document.getElementById("cartSavingsRow");
+  const cartSavingsAmt = document.getElementById("cartSavingsAmt");
+  const checkoutBtn = document.getElementById("checkoutBtn");
+  const copyQuoteBtn = document.getElementById("copyQuoteBtn");
+
+  function updateHeaderHeightVar() {
+    if (!headerWrap) return;
+    document.documentElement.style.setProperty("--header-h", `${Math.round(headerWrap.getBoundingClientRect().height)}px`);
+  }
+  updateHeaderHeightVar();
+  window.addEventListener("resize", updateHeaderHeightVar, { passive: true });
+
+  function dismissToast() {
+    clearTimeout(toastTimer);
+    if (toastEl) toastEl.classList.remove("visible");
+  }
+
+  function syncBodyModalLock() {
+    const anyOpen = detailModal.classList.contains("open") || estimatorModal.classList.contains("open");
+    if (anyOpen) {
+      dismissToast();
+      if (!document.body.classList.contains("modal-open")) {
+        const sbWidth = Math.max(0, window.innerWidth - document.documentElement.clientWidth);
+        document.documentElement.style.setProperty("--sb-comp", `${sbWidth}px`);
+        document.body.classList.add("modal-open");
+      }
+    } else {
+      document.body.classList.remove("modal-open");
+      document.documentElement.style.setProperty("--sb-comp", "0px");
+      if (lastFocusedEl && typeof lastFocusedEl.focus === "function") {
+        try { lastFocusedEl.focus({ preventScroll: true }); } catch (_) {}
+        lastFocusedEl = null;
+      }
+    }
+  }
+
+  function openModal(el) {
+    if (!lastFocusedEl && document.activeElement instanceof HTMLElement) lastFocusedEl = document.activeElement;
+    el.classList.add("open");
+    syncBodyModalLock();
+  }
+
+  function closeModal(el) {
+    el.classList.remove("open");
+    syncBodyModalLock();
+  }
+
+  function showToast(message, actionLabel, onAction) {
+    if (!toastEl || document.body.classList.contains("modal-open")) return;
+    clearTimeout(toastTimer);
+    const isMobile = window.innerWidth < 980;
+    const effLabel = (isMobile && actionLabel === "View Cart" && floatingBar.classList.contains("visible")) ? "" : actionLabel;
+    toastEl.innerHTML = `<span class="toast-text">${escHtml(message)}</span>${effLabel ? `<button type="button" class="toast-action">${escHtml(effLabel)}</button>` : ""}`;
+    if (effLabel && onAction) {
+      toastEl.querySelector(".toast-action").onclick = () => {
+        dismissToast();
+        onAction();
+      };
+    }
+    toastEl.classList.add("visible");
+    toastTimer = setTimeout(dismissToast, 3200);
+  }
+
+  function openCartDrawer() {
+    renderCart();
+    openModal(estimatorModal);
+  }
+
+  function updateSummaryBar() {
+    const count = getTotalItemCount();
+    const subtotal = getCartSubtotal();
+    cartBadge.textContent = count;
+    if (lastBadgeCount >= 0 && count !== lastBadgeCount) {
+      cartBadge.classList.remove("pop");
+      void cartBadge.offsetWidth;
+      cartBadge.classList.add("pop");
+    }
+    lastBadgeCount = count;
+    fbCount.textContent = `${count} item${count === 1 ? "" : "s"}`;
+    fbTotal.textContent = `EGP ${subtotal.toLocaleString()}`;
+    const showFb = count > 0;
+    floatingBar.classList.toggle("visible", showFb);
+    document.body.classList.toggle("has-floating-bar", showFb);
+  }
+
+  const cartListeners = [];
+  function onCartChange(fn) { cartListeners.push(fn); }
+
+  function notifyCartChange() {
+    saveCart();
+    updateSummaryBar();
+    cartListeners.forEach(fn => fn());
+    if (estimatorModal.classList.contains("open")) renderCart();
+  }
+
+  function addToCart(entry, delta = 1) {
+    checkoutDoneRef = null;
+    checkoutSnapshot = null;
+    const existing = cart.get(entry.key);
+    if (existing) existing.qty = Math.min(999, existing.qty + delta);
+    else cart.set(entry.key, { ...entry, qty: Math.max(1, delta) });
+    notifyCartChange();
+    if (!existing && delta > 0) showToast(`Added ${entry.name}`, "View Cart", openCartDrawer);
+  }
+
+  function setCartQty(key, nextQty) {
+    checkoutDoneRef = null;
+    checkoutSnapshot = null;
+    const prev = cart.get(key) ? { ...cart.get(key) } : null;
+    if (nextQty <= 0) cart.delete(key);
+    else if (cart.has(key)) cart.get(key).qty = Math.min(999, nextQty);
+    notifyCartChange();
+    if (nextQty <= 0 && prev && !estimatorModal.classList.contains("open")) {
+      showToast(`Removed ${prev.name}`, "Undo", () => {
+        cart.set(key, prev);
+        notifyCartChange();
+      });
+    }
+  }
+
+  function createQtyStepper(qty, onChange, cls = "") {
+    const wrap = document.createElement("div");
+    wrap.className = `qty-mini${cls ? " " + cls : ""}`;
+    wrap.innerHTML = `
+      <button type="button" class="q-dec" aria-label="Decrease quantity">&minus;</button>
+      <span class="qty-val">${qty}</span>
+      <button type="button" class="q-inc" aria-label="Increase quantity">+</button>
+    `;
+    wrap.querySelector(".q-dec").onclick = e => { e.stopPropagation(); onChange(qty - 1); };
+    wrap.querySelector(".q-inc").onclick = e => { e.stopPropagation(); onChange(qty + 1); };
+    return wrap;
+  }
+
+  function openLightbox(obj) {
+    const key = "sku:" + obj.id;
+    const inCart = cart.get(key);
+    const includedSuite = getIncludedSuiteForSku(obj.id);
+    detailBody.innerHTML = `
+      <div class="eyebrow">${obj.id} · ${escHtml(obj.material)}</div>
+      <h2 style="margin:0 0 10px;font-size:28px;line-height:1.1;">${escHtml(obj.name)}</h2>
+      ${includedSuite ? `<div class="included-suite-pill" style="margin-bottom:12px;">✓ Included in your ${getSuiteShortName(includedSuite)}${inCart ? ` (+${inCart.qty} extra)` : ""}</div>` : ""}
+      ${pictureHtml(obj.image, obj.name, { width: 800, height: 600, lazy: false, pictureClass: "lb-media-pic" })}
+      <p style="font-size:14px;line-height:1.7;color:var(--taupe);margin:0 0 16px;">${escHtml(obj.tagline)}</p>
+      <div style="display:flex;justify-content:space-between;align-items:center;padding-top:14px;border-top:1px solid var(--stone);gap:12px;">
+        <div>
+          <span style="font-size:10px;letter-spacing:0.1em;text-transform:uppercase;color:var(--taupe);display:block;">${escHtml(obj.pieces)} · Host Price</span>
+          <strong class="serif" style="font-size:28px;">EGP ${obj.price.toLocaleString()}</strong>
+        </div>
+        <div id="lbCtaSlot" class="obj-actions-wrap"></div>
+      </div>
+    `;
+    const slot = detailBody.querySelector("#lbCtaSlot");
+    if (inCart) {
+      slot.appendChild(createQtyStepper(inCart.qty, q => { setCartQty(key, q); openLightbox(obj); }));
+    } else if (includedSuite) {
+      const locked = document.createElement("button");
+      locked.className = "add-btn locked";
+      locked.type = "button";
+      locked.disabled = true;
+      locked.textContent = "✓ Included";
+      const extra = document.createElement("button");
+      extra.className = "add-extra-link";
+      extra.type = "button";
+      extra.textContent = "Add an extra";
+      extra.onclick = () => {
+        addToCart({ key, type: "Object", id: obj.id, name: obj.name, price: obj.price, image: obj.image }, 1);
+        openLightbox(obj);
+      };
+      slot.appendChild(locked);
+      slot.appendChild(extra);
+    } else {
+      const btn = document.createElement("button");
+      btn.className = "btn-primary";
+      btn.type = "button";
+      btn.style.minHeight = "42px";
+      btn.textContent = "+ Add to Cart";
+      btn.onclick = () => {
+        addToCart({ key, type: "Object", id: obj.id, name: obj.name, price: obj.price, image: obj.image }, 1);
+        openLightbox(obj);
+      };
+      slot.appendChild(btn);
+    }
+    wireLoadedImages(detailBody);
+    openModal(detailModal);
+  }
+
+  function renderCart() {
+    const entries = Array.from(cart.values());
+    const count = getTotalItemCount();
+    cartItemCountLabel.textContent = `${count} item${count === 1 ? "" : "s"}`;
+    clearCartBtn.style.display = entries.length ? "inline" : "none";
+    multiplierBar.style.display = entries.length ? "flex" : "none";
+    multDisplay.textContent = multiplierValue;
+
+    if (checkoutDoneRef && checkoutSnapshot) {
+      cartFooter.style.display = "none";
+      cartItems.innerHTML = `
+        <div class="checkout-confirm">
+          <div class="checkout-confirm-badge">✓</div>
+          <h3 style="margin:0 0 6px;font-size:26px;">Demo Order Received</h3>
+          <div class="checkout-ref">Ref ${checkoutDoneRef}</div>
+          <p style="font-size:13px;color:var(--taupe);line-height:1.55;margin:0 0 16px;">
+            <strong>${checkoutSnapshot.totalItems} item${checkoutSnapshot.totalItems === 1 ? "" : "s"}</strong> ·
+            <strong>EGP ${checkoutSnapshot.totalAmount.toLocaleString()}</strong><br />
+            Preview checkout flow — no payment was charged.
+          </p>
+          <button id="continueAfterDemoBtn" class="btn-primary" type="button" style="width:100%;">Continue Browsing</button>
+        </div>
+      `;
+      cartItems.querySelector("#continueAfterDemoBtn").onclick = () => {
+        checkoutDoneRef = null;
+        checkoutSnapshot = null;
+        closeModal(estimatorModal);
+      };
+      return;
+    }
+
+    cartFooter.style.display = entries.length ? "block" : "none";
+    if (!entries.length) {
+      cartItems.innerHTML = `
+        <div style="text-align:center;padding:28px 10px;">
+          <p style="color:var(--taupe);font-size:13.5px;margin:0 0 16px;line-height:1.6;">
+            Your cart is empty. Explore a Turnkey Suite or browse individual objects to build your order.
+          </p>
+          <a href="suites.html" class="btn-primary" style="width:100%;margin-bottom:10px;">Explore Turnkey Suites</a>
+          <a href="objects.html" class="btn-outline" style="width:100%;">Browse 32 Objects</a>
+        </div>
+      `;
+      cartGrandTotal.textContent = "EGP 0";
+      cartSavingsRow.classList.remove("visible");
+      return;
+    }
+
+    cartItems.innerHTML = "";
+    entries.forEach(e => {
+      const row = document.createElement("div");
+      row.className = "cart-row";
+      row.innerHTML = `
+        <div class="cart-row-top">
+          ${e.image ? thumbPictureHtml(e.image, e.name, 54, "cart-row-thumb") : ""}
+          <div class="cart-row-info">
+            <div style="font-size:9.5px;letter-spacing:0.1em;text-transform:uppercase;color:var(--brass-deep);font-weight:700;">${escHtml(e.type)} · ${escHtml(e.id)}</div>
+            <div style="font-size:13.5px;font-weight:600;line-height:1.3;">${escHtml(e.name)}</div>
+            <div style="font-size:11.5px;color:var(--taupe);margin-top:2px;">EGP ${e.price.toLocaleString()} each</div>
+          </div>
+          <button class="rm-btn" type="button" aria-label="Remove ${escAttr(e.name)}">&times;</button>
+        </div>
+        <div class="cart-row-bottom">
+          <div class="cart-qty-slot"></div>
+          <strong class="serif" style="font-size:21px;white-space:nowrap;">EGP ${(e.price * e.qty).toLocaleString()}</strong>
+        </div>
+      `;
+      row.querySelector(".cart-qty-slot").appendChild(createQtyStepper(e.qty, q => setCartQty(e.key, q), "light"));
+      row.querySelector(".rm-btn").onclick = () => setCartQty(e.key, 0);
+      cartItems.appendChild(row);
+    });
+
+    cartGrandTotal.textContent = `EGP ${getCartSubtotal().toLocaleString()}`;
+    const savings = getCartSavings();
+    cartSavingsAmt.textContent = `−EGP ${savings.toLocaleString()}`;
+    cartSavingsRow.classList.toggle("visible", savings > 0);
+    wireLoadedImages(cartItems);
+  }
+
+  function buildSummaryText() {
+    const entries = Array.from(cart.values());
+    const savings = getCartSavings();
+    return [
+      `MAISON SÉJOUR — CART SUMMARY (${getTotalItemCount()} item${getTotalItemCount() === 1 ? "" : "s"})`,
+      "----------------------------------------",
+      ...entries.map(e => `• [${e.id}] ${e.name} — EGP ${e.price.toLocaleString()} × ${e.qty} = EGP ${(e.price * e.qty).toLocaleString()}`),
+      "----------------------------------------",
+      ...(savings > 0 ? [`SUITE SAVINGS: −EGP ${savings.toLocaleString()}`] : []),
+      `SUBTOTAL: EGP ${getCartSubtotal().toLocaleString()}`,
+    ].join("\n");
+  }
+
+  function fallbackCopyText(text) {
+    const ta = document.createElement("textarea");
+    ta.value = text;
+    ta.setAttribute("readonly", "");
+    ta.style.position = "fixed";
+    ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.select();
+    let ok = false;
+    try { ok = document.execCommand("copy"); } catch (_) {}
+    document.body.removeChild(ta);
+    return ok;
+  }
+
+  // Event wiring
+  document.getElementById("openEstimator").onclick = openCartDrawer;
+  document.getElementById("fbOpenBtn").onclick = openCartDrawer;
+  document.getElementById("closeDetail").onclick = () => closeModal(detailModal);
+  detailModal.onclick = e => { if (e.target === detailModal) closeModal(detailModal); };
+  document.getElementById("closeEstimator").onclick = () => closeModal(estimatorModal);
+  estimatorModal.onclick = e => { if (e.target === estimatorModal) closeModal(estimatorModal); };
+
+  document.getElementById("decMult").onclick = () => {
+    if (multiplierValue > 2) { multiplierValue--; multDisplay.textContent = multiplierValue; }
+  };
+  document.getElementById("incMult").onclick = () => {
+    if (multiplierValue < 50) { multiplierValue++; multDisplay.textContent = multiplierValue; }
+  };
+  document.getElementById("applyMultBtn").onclick = () => {
+    if (!cart.size) return;
+    checkoutDoneRef = null;
+    cart.forEach(item => { item.qty = Math.min(999, item.qty * multiplierValue); });
+    notifyCartChange();
+    showToast(`Scaled cart ×${multiplierValue} bathrooms`);
+  };
+  clearCartBtn.onclick = () => {
+    if (!cart.size) return;
+    const backup = Array.from(cart.entries()).map(([k, v]) => [k, { ...v }]);
+    cart.clear();
+    checkoutDoneRef = null;
+    checkoutSnapshot = null;
+    notifyCartChange();
+    if (!estimatorModal.classList.contains("open")) {
+      showToast("Cart cleared", "Undo", () => {
+        backup.forEach(([k, v]) => cart.set(k, v));
+        notifyCartChange();
+      });
+    }
+  };
+  checkoutBtn.onclick = () => {
+    if (!cart.size) return;
+    checkoutDoneRef = `MS-${Math.floor(1000 + Math.random() * 9000)}`;
+    checkoutSnapshot = { totalItems: getTotalItemCount(), totalAmount: getCartSubtotal() };
+    cart.clear();
+    notifyCartChange();
+  };
+  copyQuoteBtn.onclick = () => {
+    if (!cart.size) return;
+    const text = buildSummaryText();
+    const ok = () => { copyQuoteBtn.textContent = "Copied ✓"; setTimeout(() => copyQuoteBtn.textContent = "Copy Cart Summary", 2000); };
+    const fail = () => { if (fallbackCopyText(text)) ok(); };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(ok, fail);
+    else fail();
+  };
+
+  // Header search: live filter on objects.html, redirect elsewhere
+  toggleSearch.onclick = () => {
+    const isOpen = searchDrawer.classList.toggle("open");
+    toggleSearch.setAttribute("aria-expanded", String(isOpen));
+    updateHeaderHeightVar();
+    if (isOpen) globalSearchInput.focus();
+  };
+  function syncGlobalSearchUi() {
+    const hasQ = globalSearchInput.value.trim().length > 0;
+    toggleSearch.classList.toggle("has-query", hasQ);
+    globalSearchClear.classList.toggle("visible", hasQ);
+  }
+  globalSearchInput.addEventListener("input", syncGlobalSearchUi);
+  globalSearchClear.onclick = () => {
+    globalSearchInput.value = "";
+    syncGlobalSearchUi();
+    if (pageId === "objects" && window.__msOnSearchInput) window.__msOnSearchInput("");
+    globalSearchInput.focus();
+  };
+  globalSearchForm.addEventListener("submit", e => {
+    e.preventDefault();
+    const q = globalSearchInput.value.trim();
+    if (pageId === "objects" && window.__msOnSearchInput) {
+      window.__msOnSearchInput(q);
+    } else if (q) {
+      window.location.href = `objects.html?q=${encodeURIComponent(q)}`;
+    } else {
+      window.location.href = "objects.html";
+    }
+  });
+
+  document.addEventListener("keydown", e => {
+    if (e.key !== "Escape") return;
+    if (detailModal.classList.contains("open")) closeModal(detailModal);
+    else if (estimatorModal.classList.contains("open")) closeModal(estimatorModal);
+    else if (searchDrawer.classList.contains("open")) {
+      searchDrawer.classList.remove("open");
+      toggleSearch.setAttribute("aria-expanded", "false");
+      updateHeaderHeightVar();
+    }
+  });
+
+  // Expose minimal shared API for page renderers
+  window.MS = {
+    cart,
+    addToCart,
+    setCartQty,
+    createQtyStepper,
+    openLightbox,
+    onCartChange,
+    getIncludedSuiteForSku,
+    getSuiteShortName,
+    syncGlobalSearchUi,
+    openSearchDrawer: () => {
+      searchDrawer.classList.add("open");
+      toggleSearch.setAttribute("aria-expanded", "true");
+      updateHeaderHeightVar();
+    },
+  };
+
+  updateSummaryBar();
+  wireLoadedImages(document);
+})();
