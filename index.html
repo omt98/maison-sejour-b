@@ -8,7 +8,9 @@
   <meta name="description" content="Curated zero-plastic travertine, marble, porcelain, oak, and bamboo bath collections for Airbnb hosts and boutique property managers." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="preload" as="image" type="image/webp" href="assets/suites/cover_hero.webp" imagesrcset="assets/suites/cover_hero-640.webp 640w, assets/suites/cover_hero.webp 864w" imagesizes="(max-width: 979px) 100vw, 52vw" fetchpriority="high" />
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" onload="this.onload=null;this.rel='stylesheet'" />
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" /></noscript>
   <style>
     :root {
       --alabaster: #faf7f2;
@@ -730,6 +732,8 @@
     /* Chapters & Objects */
     .chapter {
       padding: 0 18px;
+      content-visibility: auto;
+      contain-intrinsic-size: auto 1200px;
     }
     .chapter-hero {
       background: var(--travertine);
@@ -1619,6 +1623,70 @@
     @media (min-width: 980px) {
       .objects-toolbar { padding: 0 40px 20px; }
     }
+
+    /* === Performance & Smooth Image Loading === */
+    .hero-visual picture,
+    .suite-photo picture,
+    .suite-thumb-btn picture,
+    .chapter-img picture,
+    .obj-media picture {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+    .suite-modal-item picture {
+      display: block;
+      width: 64px;
+      height: 64px;
+      flex-shrink: 0;
+    }
+    .cart-row-top picture {
+      display: block;
+      width: 54px;
+      height: 54px;
+      flex-shrink: 0;
+    }
+    .obj-included-slot:empty {
+      display: none;
+    }
+    .lb-media-pic {
+      display: block;
+      width: 100%;
+      margin-bottom: 14px;
+    }
+    .lb-media-pic img {
+      display: block;
+      width: 100%;
+      max-height: 360px;
+      object-fit: cover;
+      border-radius: 12px;
+      border: 1px solid var(--stone);
+      background: var(--travertine);
+    }
+    @keyframes imgShimmer {
+      0% { background-position: 200% 0; }
+      100% { background-position: -200% 0; }
+    }
+    .img-shell {
+      background: linear-gradient(100deg, var(--travertine) 30%, #f7f3ec 50%, var(--travertine) 70%);
+      background-size: 200% 100%;
+      animation: imgShimmer 1.6s ease-in-out infinite;
+    }
+    .img-shell.img-ready {
+      animation: none;
+      background: var(--travertine);
+    }
+    img.fade-img {
+      opacity: 0;
+      transition: opacity 0.24s ease;
+    }
+    img.fade-img.is-loaded {
+      opacity: 1;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .img-shell { animation: none; }
+      img.fade-img { opacity: 1; transition: none; }
+    }
   </style>
 </head>
 <body>
@@ -1654,7 +1722,10 @@
 
   <section class="hero">
     <div class="hero-visual">
-      <img src="assets/suites/cover_hero.jpg" alt="Maison Séjour Travertine Bath Sanctuary" />
+      <picture>
+        <source type="image/webp" srcset="assets/suites/cover_hero-640.webp 640w, assets/suites/cover_hero.webp 864w" sizes="(max-width: 979px) 100vw, 52vw" />
+        <img src="assets/suites/cover_hero.jpg" alt="Maison Séjour Travertine Bath Sanctuary" width="864" height="1152" fetchpriority="high" decoding="sync" />
+      </picture>
     </div>
     <div class="hero-copy">
       <div class="eyebrow">The Bath Edition · Host &amp; Trade Lookbook</div>
@@ -1824,6 +1895,60 @@
     const CHAPTERS = [{"id": "vanity", "roman": "CHAPTER I", "short": "Vanity", "title": "Sculptural Vanity Suites & Dispensers", "subtitle": "Carved honed marble, sandstone-textured porcelain, and fluted bamboo architectural ensembles that establish quiet luxury at the very first wash.", "banner": "assets/suites/vanity_suite.jpg"}, {"id": "vessels", "roman": "CHAPTER II", "short": "Vessels & Trays", "title": "Countertop Vessels, Trays & Hardwood Objects", "subtitle": "Heirloom oiled oak tissue covers, mouth-blown amber glass canisters, woven French cane trays, and brushed-brass vanity mirrors.", "banner": ""}, {"id": "scent", "roman": "CHAPTER III", "short": "Scent & Botanicals", "title": "Signature Scent, Candlelight & Botanicals", "subtitle": "Curated boutique fragrance coffrets, wood-wick frosted candles, raw travertine stoneware taper holders, and maintenance-free greenery.", "banner": "assets/suites/scent_botanical.jpg"}, {"id": "storage", "roman": "CHAPTER IV", "short": "Storage & Spa", "title": "Woven Storage, Spa Textiles & Shower Architecture", "subtitle": "Hand-braided seagrass hampers, linen-lined bamboo storage boxes, plush oatmeal cotton robes, and zero-drill matte metal shower caddies.", "banner": "assets/suites/spa_sanctuary.jpg"}];
 
     const byId = Object.fromEntries(SKUS.map(s => [s.id, s]));
+    const suiteById = Object.fromEntries(SUITES.map(s => [s.id, s]));
+
+    function escAttr(str) {
+      return String(str || "").replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+    }
+
+    function toWebp(imgPath) {
+      return String(imgPath || "").replace(/\.jpe?g$/i, ".webp");
+    }
+
+    function toThumbWebp(imgPath) {
+      return String(imgPath || "").replace(/\/([^/]+)\.jpe?g$/i, "/thumbs/$1.webp");
+    }
+
+    window.markImgReady = function markImgReady(img) {
+      if (!img) return;
+      img.classList.add("is-loaded");
+      const shell = img.closest(".img-shell");
+      if (shell) shell.classList.add("img-ready");
+    };
+
+    function wireLoadedImages(root) {
+      if (!root) return;
+      root.querySelectorAll("img.fade-img").forEach(img => {
+        if (img.complete && img.naturalWidth > 0) window.markImgReady(img);
+      });
+    }
+
+    function pictureHtml(jpgPath, alt, opts = {}) {
+      const {
+        width = 800,
+        height = 600,
+        lazy = true,
+        imgClass = "",
+        pictureClass = "",
+        sizes = "",
+      } = opts;
+      const webp = toWebp(jpgPath);
+      const isHero = jpgPath.endsWith("/cover_hero.jpg");
+      const srcset = isHero
+        ? `assets/suites/cover_hero-640.webp 640w, ${webp} 864w`
+        : webp;
+      const sizesAttr = isHero ? ` sizes="${sizes || "(max-width: 979px) 100vw, 52vw"}"` : "";
+      const picClassAttr = pictureClass ? ` class="${pictureClass}"` : "";
+      const classes = [imgClass, "fade-img"].filter(Boolean).join(" ");
+      const loadAttr = lazy ? ' loading="lazy"' : "";
+      return `<picture${picClassAttr}><source type="image/webp" srcset="${srcset}"${sizesAttr} /><img src="${jpgPath}" alt="${escAttr(alt)}" width="${width}" height="${height}"${loadAttr} decoding="async" class="${classes}" onload="markImgReady(this)" onerror="markImgReady(this)" /></picture>`;
+    }
+
+    function thumbPictureHtml(jpgPath, alt, size, imgClass = "") {
+      const thumbWebp = toThumbWebp(jpgPath);
+      const classes = [imgClass, "fade-img"].filter(Boolean).join(" ");
+      return `<picture><source type="image/webp" srcset="${thumbWebp}" /><img src="${jpgPath}" alt="${escAttr(alt)}" width="${size}" height="${size}" loading="lazy" decoding="async" class="${classes}" onload="markImgReady(this)" onerror="markImgReady(this)" /></picture>`;
+    }
     const CART_STORAGE_KEY = "ms_b_cart_v2";
     const cart = new Map();
     let multiplierValue = 2;
@@ -1993,7 +2118,15 @@
         el.classList.toggle("active", el.getAttribute("href") === `#${currentId}`);
       });
     }
-    window.addEventListener("scroll", updateScrollSpy, { passive: true });
+    let scrollSpyRaf = 0;
+    function scheduleScrollSpy() {
+      if (scrollSpyRaf) return;
+      scrollSpyRaf = requestAnimationFrame(() => {
+        scrollSpyRaf = 0;
+        updateScrollSpy();
+      });
+    }
+    window.addEventListener("scroll", scheduleScrollSpy, { passive: true });
     updateScrollSpy();
 
     // Escape key closes modals, cart drawer, and search drawer
@@ -2060,8 +2193,7 @@
       });
       saveCart();
       updateSummaryBar();
-      renderSuites();
-      renderChapters();
+      syncCartControls();
       renderCart();
       showToast(`Scaled cart ×${multiplierValue} bathrooms`);
     };
@@ -2072,8 +2204,7 @@
       checkoutSnapshot = null;
       saveCart();
       updateSummaryBar();
-      renderSuites();
-      renderChapters();
+      syncCartControls();
       renderCart();
     };
 
@@ -2086,8 +2217,7 @@
       cart.clear();
       saveCart();
       updateSummaryBar();
-      renderSuites();
-      renderChapters();
+      syncCartControls();
       renderCart();
     };
 
@@ -2100,11 +2230,22 @@
       floatingBar.classList.toggle("visible", count > 0);
     }
 
+    function syncCartControls() {
+      suitesGrid.querySelectorAll(".suite-card[data-suite-id]").forEach(card => {
+        const kit = suiteById[card.dataset.suiteId];
+        const ctaSlot = card.querySelector(".suite-cta-slot");
+        if (kit && ctaSlot) populateSuiteCtaSlot(ctaSlot, kit);
+      });
+      chaptersRoot.querySelectorAll(".obj-card[data-sku-id]").forEach(card => {
+        const obj = byId[card.dataset.skuId];
+        if (obj) populateObjectCardCartState(card, obj);
+      });
+    }
+
     function syncAfterCartChange() {
       saveCart();
       updateSummaryBar();
-      renderSuites();
-      renderChapters();
+      syncCartControls();
       if (estimatorModal.classList.contains("open")) renderCart();
     }
 
@@ -2188,21 +2329,25 @@
       }
     }
 
+    let suitesScrollRaf = 0;
     suitesGrid.addEventListener("scroll", () => {
-      if (activeMatch !== "all") return;
-      const cards = Array.from(suitesGrid.querySelectorAll(".suite-card"));
-      if (cards.length <= 1) return;
-      let bestIdx = 0;
-      let bestDist = Infinity;
-      const gridLeft = suitesGrid.getBoundingClientRect().left;
-      cards.forEach((c, i) => {
-        const dist = Math.abs(c.getBoundingClientRect().left - gridLeft);
-        if (dist < bestDist) {
-          bestDist = dist;
-          bestIdx = i;
-        }
+      if (activeMatch !== "all" || suitesScrollRaf) return;
+      suitesScrollRaf = requestAnimationFrame(() => {
+        suitesScrollRaf = 0;
+        const cards = Array.from(suitesGrid.querySelectorAll(".suite-card"));
+        if (cards.length <= 1) return;
+        let bestIdx = 0;
+        let bestDist = Infinity;
+        const gridLeft = suitesGrid.getBoundingClientRect().left;
+        cards.forEach((c, i) => {
+          const dist = Math.abs(c.getBoundingClientRect().left - gridLeft);
+          if (dist < bestDist) {
+            bestDist = dist;
+            bestIdx = i;
+          }
+        });
+        updateActiveDot(bestIdx);
       });
-      updateActiveDot(bestIdx);
     }, { passive: true });
 
     function createQtyStepper(qty, onChange, light = false) {
@@ -2224,6 +2369,24 @@
       return wrap;
     }
 
+    function populateSuiteCtaSlot(ctaSlot, kit) {
+      const key = "suite:" + kit.id;
+      const inCart = cart.get(key);
+      ctaSlot.innerHTML = "";
+      if (inCart) {
+        ctaSlot.appendChild(createQtyStepper(inCart.qty, q => setCartQty(key, q)));
+      } else {
+        const btn = document.createElement("button");
+        btn.className = "suite-btn";
+        btn.type = "button";
+        btn.textContent = "+ Add to Cart";
+        btn.onclick = () => addToCart({
+          key, type: "Suite", id: kit.roman, name: kit.name, price: kit.bundle_price, image: kit.hero_image
+        }, 1);
+        ctaSlot.appendChild(btn);
+      }
+    }
+
     function renderSuites() {
       suitesGrid.innerHTML = "";
       const visibleSuites = activeMatch === "all"
@@ -2234,23 +2397,23 @@
       if (visibleSuites.length === 1) suitesGrid.scrollLeft = 0;
 
       visibleSuites.forEach(kit => {
-        const key = "suite:" + kit.id;
-        const inCart = cart.get(key);
         const isMatched = activeMatch === kit.id;
+        const isCover = kit.hero_image.endsWith("/cover_hero.jpg");
 
         const card = document.createElement("article");
         card.className = `suite-card${isMatched ? " matched" : ""}`;
+        card.dataset.suiteId = kit.id;
 
         const thumbsHtml = kit.sku_ids.map(id => {
           const obj = byId[id];
           return obj
-            ? `<button class="suite-thumb-btn" type="button" title="${obj.name}"><img src="${obj.image}" alt="${obj.name}" loading="lazy" /></button>`
+            ? `<button class="suite-thumb-btn img-shell" type="button" title="${escAttr(obj.name)}">${thumbPictureHtml(obj.image, obj.name, 48)}</button>`
             : "";
         }).join("");
 
         card.innerHTML = `
-          <div class="suite-photo" role="button" tabindex="0" aria-label="Inspect ${kit.name}">
-            <img src="${kit.hero_image}" alt="${kit.name}" />
+          <div class="suite-photo img-shell" role="button" tabindex="0" aria-label="Inspect ${escAttr(kit.name)}">
+            ${pictureHtml(kit.hero_image, kit.name, { width: isCover ? 864 : 1152, height: isCover ? 1152 : 864, lazy: true })}
             <span class="suite-tag">${kit.roman}</span>
             <span class="suite-match-badge">Recommended Match</span>
             <span class="suite-save">Save EGP ${kit.savings.toLocaleString()}</span>
@@ -2274,19 +2437,7 @@
           </div>
         `;
 
-        const ctaSlot = card.querySelector(".suite-cta-slot");
-        if (inCart) {
-          ctaSlot.appendChild(createQtyStepper(inCart.qty, q => setCartQty(key, q)));
-        } else {
-          const btn = document.createElement("button");
-          btn.className = "suite-btn";
-          btn.type = "button";
-          btn.textContent = "+ Add to Cart";
-          btn.onclick = () => addToCart({
-            key, type: "Suite", id: kit.roman, name: kit.name, price: kit.bundle_price, image: kit.hero_image
-          }, 1);
-          ctaSlot.appendChild(btn);
-        }
+        populateSuiteCtaSlot(card.querySelector(".suite-cta-slot"), kit);
 
         card.querySelector(".suite-photo").onclick = () => openSuiteBreakdown(kit);
         card.querySelectorAll(".suite-thumb-btn").forEach(btn => {
@@ -2297,6 +2448,7 @@
         suitesGrid.appendChild(card);
       });
 
+      wireLoadedImages(suitesGrid);
       renderSuiteDots(visibleSuites.length);
     }
 
@@ -2311,7 +2463,7 @@
         if (!obj) return "";
         return `
           <div class="suite-modal-item" data-sku="${obj.id}" role="button" tabindex="0">
-            <img src="${obj.image}" alt="${obj.name}" />
+            ${thumbPictureHtml(obj.image, obj.name, 64)}
             <div class="suite-modal-item-info">
               <div class="suite-modal-item-meta">${obj.id} · ${obj.pieces}</div>
               <div class="suite-modal-item-name">${obj.name}</div>
@@ -2371,6 +2523,7 @@
       });
 
       detailBody.querySelector("#suiteModalClose").onclick = () => detailModal.classList.remove("open");
+      wireLoadedImages(detailBody);
       detailModal.classList.add("open");
     }
 
@@ -2386,7 +2539,7 @@
         <div class="eyebrow">${obj.id} · ${obj.material}</div>
         <h2 style="margin:0 0 10px;font-size:28px;line-height:1.1;">${obj.name}</h2>
         ${includedSuite ? `<div class="included-suite-pill" style="margin-bottom:12px;">✓ Included in your ${getSuiteShortName(includedSuite)}${inCart ? ` (+${inCart.qty} extra)` : ""}</div>` : ""}
-        <img src="${obj.image}" alt="${obj.name}" style="width:100%;max-height:360px;object-fit:cover;border-radius:12px;border:1px solid var(--stone);margin-bottom:14px;" />
+        ${pictureHtml(obj.image, obj.name, { width: 800, height: 600, lazy: false, pictureClass: "lb-media-pic" })}
         <p style="font-size:14px;line-height:1.7;color:var(--taupe);margin:0 0 16px;">${obj.tagline}</p>
         <div style="display:flex;justify-content:space-between;align-items:center;padding-top:14px;border-top:1px solid var(--stone);gap:12px;">
           <div>
@@ -2435,6 +2588,7 @@
         ctaSlot.appendChild(btn);
       }
 
+      wireLoadedImages(detailBody);
       detailModal.classList.add("open");
     }
 
@@ -2480,30 +2634,21 @@
       return copy;
     }
 
-    function buildObjectCard(obj) {
+    function populateObjectCardCartState(card, obj) {
       const key = "sku:" + obj.id;
       const inCart = cart.get(key);
       const includedSuite = getIncludedSuiteForSku(obj.id);
-      const card = document.createElement("article");
-      card.className = "obj-card";
-      card.innerHTML = `
-        <div class="obj-media">
-          <img src="${obj.image}" alt="${obj.name}" loading="lazy" />
-          <span class="sku-pill">${obj.id}</span>
-        </div>
-        <div class="obj-body">
-          <div class="obj-mat">${obj.material} · ${obj.pieces}</div>
-          <h3 class="obj-title">${obj.name}</h3>
-          ${includedSuite ? `<div class="included-suite-pill">✓ Included in your ${getSuiteShortName(includedSuite)}${inCart ? ` (+${inCart.qty} extra)` : ""}</div>` : ""}
-          <p class="obj-desc">${obj.tagline}</p>
-          <div class="obj-foot">
-            <div class="obj-price"><strong>${obj.price.toLocaleString()}</strong><span>EGP</span></div>
-            <div class="obj-actions-wrap"></div>
-          </div>
-        </div>
-      `;
+
+      const pillSlot = card.querySelector(".obj-included-slot");
+      if (pillSlot) {
+        pillSlot.innerHTML = includedSuite
+          ? `<div class="included-suite-pill">✓ Included in your ${getSuiteShortName(includedSuite)}${inCart ? ` (+${inCart.qty} extra)` : ""}</div>`
+          : "";
+      }
 
       const slot = card.querySelector(".obj-actions-wrap");
+      if (!slot) return;
+      slot.innerHTML = "";
       if (inCart) {
         slot.appendChild(createQtyStepper(inCart.qty, q => setCartQty(key, q)));
       } else if (includedSuite) {
@@ -2535,7 +2680,30 @@
         };
         slot.appendChild(btn);
       }
+    }
 
+    function buildObjectCard(obj) {
+      const card = document.createElement("article");
+      card.className = "obj-card";
+      card.dataset.skuId = obj.id;
+      card.innerHTML = `
+        <div class="obj-media img-shell">
+          ${pictureHtml(obj.image, obj.name, { width: 800, height: 600, lazy: true })}
+          <span class="sku-pill">${obj.id}</span>
+        </div>
+        <div class="obj-body">
+          <div class="obj-mat">${obj.material} · ${obj.pieces}</div>
+          <h3 class="obj-title">${obj.name}</h3>
+          <div class="obj-included-slot"></div>
+          <p class="obj-desc">${obj.tagline}</p>
+          <div class="obj-foot">
+            <div class="obj-price"><strong>${obj.price.toLocaleString()}</strong><span>EGP</span></div>
+            <div class="obj-actions-wrap"></div>
+          </div>
+        </div>
+      `;
+
+      populateObjectCardCartState(card, obj);
       card.onclick = () => openLightbox(obj);
       return card;
     }
@@ -2580,7 +2748,7 @@
           const hero = document.createElement("div");
           hero.className = ch.banner ? "chapter-hero" : "chapter-hero text-only";
           hero.innerHTML = `
-            ${ch.banner ? `<div class="chapter-img"><img src="${ch.banner}" alt="${ch.title}" /></div>` : ""}
+            ${ch.banner ? `<div class="chapter-img img-shell">${pictureHtml(ch.banner, ch.title, { width: 1152, height: 864, lazy: true })}</div>` : ""}
             <div class="chapter-copy">
               <div class="eyebrow">${ch.roman} · ${list.length} CURATED OBJECTS</div>
               <h2>${ch.title}</h2>
@@ -2596,6 +2764,8 @@
           chaptersRoot.appendChild(sec);
         });
       }
+
+      wireLoadedImages(chaptersRoot);
 
       if (q) {
         searchStatus.innerHTML = `<span>Showing <strong>${totalMatches}</strong> matching object${totalMatches === 1 ? "" : "s"} across all categories</span><button class="search-clear-btn" type="button">Clear search</button>`;
@@ -2668,7 +2838,7 @@
         row.className = "cart-row";
         row.innerHTML = `
           <div class="cart-row-top">
-            ${e.image ? `<img class="cart-row-thumb" src="${e.image}" alt="${e.name}" />` : ""}
+            ${e.image ? thumbPictureHtml(e.image, e.name, 54, "cart-row-thumb") : ""}
             <div class="cart-row-info">
               <div style="font-size:10px;letter-spacing:0.1em;text-transform:uppercase;color:var(--brass-deep);font-weight:700;">${e.type} · ${e.id}</div>
               <div style="font-size:13.5px;font-weight:600;line-height:1.3;">${e.name}</div>
@@ -2690,6 +2860,7 @@
 
       cartGrandTotal.textContent = `EGP ${getCartSubtotal().toLocaleString()}`;
       checkoutBtn.disabled = false;
+      wireLoadedImages(cartItems);
     }
 
     copyQuoteBtn.onclick = () => {
@@ -2700,22 +2871,28 @@
       });
     };
 
+    let searchRenderTimer = null;
     let searchScrollTimer = null;
     searchInput.addEventListener("input", () => {
-      renderChapters();
       const q = searchInput.value.trim();
+      clearTimeout(searchRenderTimer);
       clearTimeout(searchScrollTimer);
-      if (q) {
-        searchScrollTimer = setTimeout(() => {
-          const objEl = document.getElementById("objects");
-          if (!objEl) return;
-          const headerH = headerWrap ? headerWrap.getBoundingClientRect().height : 0;
-          const rect = objEl.getBoundingClientRect();
-          if (rect.top > window.innerHeight * 0.65 || rect.top < headerH - 40) {
-            smoothScrollToSection("#objects");
-          }
-        }, 200);
+      if (!q) {
+        renderChapters();
+        return;
       }
+      searchRenderTimer = setTimeout(() => {
+        renderChapters();
+      }, 120);
+      searchScrollTimer = setTimeout(() => {
+        const objEl = document.getElementById("objects");
+        if (!objEl) return;
+        const headerH = headerWrap ? headerWrap.getBoundingClientRect().height : 0;
+        const rect = objEl.getBoundingClientRect();
+        if (rect.top > window.innerHeight * 0.65 || rect.top < headerH - 40) {
+          smoothScrollToSection("#objects");
+        }
+      }, 240);
     });
 
     loadCart();
