@@ -11,7 +11,11 @@ const SKUS = [
     "material": "Matte Porcelain & Brushed Steel",
     "pieces": "6-Piece Suite",
     "price": 4960,
-    "image": "assets/skus/MS-BTH-001.jpg"
+    "image": "assets/skus/MS-BTH-001.jpg",
+    "dims": "Bin 20 × 26 × 20 cm · Dispenser 8 × 15 cm",
+    "mounting": "Freestanding · Ships assembled",
+    "care": "Wipe matte porcelain with damp soft cloth; avoid abrasives.",
+    "unit_label": "Per set"
   },
   {
     "id": "MS-BTH-002",
@@ -21,7 +25,11 @@ const SKUS = [
     "material": "Carved Travertine Porcelain",
     "pieces": "6-Piece Suite",
     "price": 4960,
-    "image": "assets/skus/MS-BTH-002.jpg"
+    "image": "assets/skus/MS-BTH-002.jpg",
+    "dims": "Bin 20 × 26 × 20 cm · Dispenser 8 × 15 cm",
+    "mounting": "Freestanding · Ships assembled",
+    "care": "Mild soap & dry cloth; keep steel brush handle dry.",
+    "unit_label": "Per set"
   },
   {
     "id": "MS-BTH-003",
@@ -31,7 +39,11 @@ const SKUS = [
     "material": "Natural Honed Marble & Brass Pump",
     "pieces": "4-Piece Set",
     "price": 3520,
-    "image": "assets/skus/MS-BTH-003.jpg"
+    "image": "assets/skus/MS-BTH-003.jpg",
+    "dims": "Tray 28 × 2.5 × 14 cm · Dispenser 8 × 17 cm",
+    "mounting": "Freestanding · Ready to place",
+    "care": "Neutral stone cleaner only; avoid acidic splashes.",
+    "unit_label": "Per set"
   },
   {
     "id": "MS-BTH-004",
@@ -41,7 +53,11 @@ const SKUS = [
     "material": "Natural Veined Marble & Solid Walnut",
     "pieces": "4-Piece Set",
     "price": 2320,
-    "image": "assets/skus/MS-BTH-004.jpg"
+    "image": "assets/skus/MS-BTH-004.jpg",
+    "dims": "Plinth 29 × 2.5 × 13 cm · Dispenser 8 × 17 cm",
+    "mounting": "Freestanding · Ready to place",
+    "care": "Wipe marble dry; re-oil walnut base periodically.",
+    "unit_label": "Per set"
   },
   {
     "id": "MS-BTH-005",
@@ -51,7 +67,11 @@ const SKUS = [
     "material": "Fluted Matte Resin-Stone & Natural Bamboo",
     "pieces": "6-Piece Suite",
     "price": 1040,
-    "image": "assets/skus/MS-BTH-005.jpg"
+    "image": "assets/skus/MS-BTH-005.jpg",
+    "dims": "Bin 19 × 25 × 19 cm · Dispenser 7.5 × 16 cm",
+    "mounting": "Freestanding · Ships assembled",
+    "care": "Wipe bamboo lids dry after heavy steam.",
+    "unit_label": "Per set"
   },
   {
     "id": "MS-BTH-006",
@@ -61,7 +81,11 @@ const SKUS = [
     "material": "Ribbed Matte Stone-Finish & Bamboo",
     "pieces": "6-Piece Suite",
     "price": 830,
-    "image": "assets/skus/MS-BTH-006.jpg"
+    "image": "assets/skus/MS-BTH-006.jpg",
+    "dims": "Bin 19 × 25 × 19 cm · Dispenser 7.5 × 16 cm",
+    "mounting": "Freestanding · Ships assembled",
+    "care": "Gentle damp cloth; avoid soaking bamboo collars.",
+    "unit_label": "Per set"
   },
   {
     "id": "MS-BTH-007",
@@ -71,7 +95,11 @@ const SKUS = [
     "material": "Matte Glazed Porcelain",
     "pieces": "4-Piece Set",
     "price": 1120,
-    "image": "assets/skus/MS-BTH-007.jpg"
+    "image": "assets/skus/MS-BTH-007.jpg",
+    "dims": "Tray 26 × 2 × 13 cm · Dispenser 8 × 16 cm",
+    "mounting": "Freestanding · Ready to place",
+    "care": "Hand wash porcelain; wipe glazed relief gently.",
+    "unit_label": "Per set"
   },
   {
     "id": "MS-BTH-008",
@@ -81,7 +109,11 @@ const SKUS = [
     "material": "Matte Ceramic & Natural Bamboo",
     "pieces": "3-Piece Duo + Tray",
     "price": 320,
-    "image": "assets/skus/MS-BTH-008.jpg"
+    "image": "assets/skus/MS-BTH-008.jpg",
+    "dims": "Tray 22 × 1.5 × 11 cm · Bottles 7 × 18 cm",
+    "mounting": "Freestanding · Ready to place",
+    "care": "Refillable pump bottles; dry bamboo base weekly.",
+    "unit_label": "Per set"
   },
   {
     "id": "MS-BTH-009",
@@ -91,7 +123,12 @@ const SKUS = [
     "material": "Matte Stone-Finish & Bamboo Collar",
     "pieces": "Single Dispenser",
     "price": 240,
-    "image": "assets/skus/MS-BTH-009.jpg"
+    "image": "assets/skus/MS-BTH-009.jpg",
+    "dims": "8 × 17 × 8 cm (3.1 × 6.7 × 3.1 in)",
+    "mounting": "Freestanding · Refillable pump",
+    "care": "Wipe matte shell clean; rinse pump mechanism periodically.",
+    "unit_label": "Per piece",
+    "isolated_image": "assets/skus/isolated/MS-BTH-009.jpg"
   },
   {
     "id": "MS-BTH-010",
@@ -101,7 +138,12 @@ const SKUS = [
     "material": "Solid Walnut Wood & Brushed Brass",
     "pieces": "Single Mirror",
     "price": 620,
-    "image": "assets/skus/MS-BTH-010.jpg"
+    "image": "assets/skus/MS-BTH-010.jpg",
+    "dims": "21 × 31 × 12 cm (8.3 × 12.2 × 4.7 in)",
+    "mounting": "Countertop easel · Arrives assembled",
+    "care": "Dust walnut frame dry; clean glass with lint-free cloth.",
+    "unit_label": "Per piece",
+    "isolated_image": "assets/skus/isolated/MS-BTH-010.jpg"
   },
   {
     "id": "MS-BTH-011",
@@ -111,7 +153,12 @@ const SKUS = [
     "material": "Solid Oiled Oak Wood",
     "pieces": "Single Vessel",
     "price": 880,
-    "image": "assets/skus/MS-BTH-011.jpg"
+    "image": "assets/skus/MS-BTH-011.jpg",
+    "dims": "24 × 10 × 13 cm (9.4 × 3.9 × 5.1 in)",
+    "mounting": "Freestanding · Fits standard boxes",
+    "care": "Wipe oiled oak dry; avoid standing water.",
+    "unit_label": "Per piece",
+    "isolated_image": "assets/skus/isolated/MS-BTH-011.jpg"
   },
   {
     "id": "MS-BTH-012",
@@ -121,7 +168,11 @@ const SKUS = [
     "material": "Textured Linen-Grain Leatherette",
     "pieces": "Single Valet Box",
     "price": 350,
-    "image": "assets/skus/MS-BTH-012.jpg"
+    "image": "assets/skus/MS-BTH-012.jpg",
+    "dims": "26 × 10 × 18 cm (10.2 × 3.9 × 7.1 in)",
+    "mounting": "Freestanding · Ready to place",
+    "care": "Damp microfiber cloth only; mild soap for spills.",
+    "unit_label": "Per piece"
   },
   {
     "id": "MS-BTH-013",
@@ -131,7 +182,11 @@ const SKUS = [
     "material": "Fluted Matte Stoneware, Rope & Wood",
     "pieces": "Single Lidded Vessel",
     "price": 1200,
-    "image": "assets/skus/MS-BTH-013.jpg"
+    "image": "assets/skus/MS-BTH-013.jpg",
+    "dims": "11 × 15 × 11 cm (4.3 × 5.9 × 4.3 in)",
+    "mounting": "Freestanding · Removable lid",
+    "care": "Dry wipe stoneware; keep rope accents dry.",
+    "unit_label": "Per piece"
   },
   {
     "id": "MS-BTH-014",
@@ -141,7 +196,12 @@ const SKUS = [
     "material": "Amber Borosilicate Glass & Natural Cork",
     "pieces": "Single Canister",
     "price": 1920,
-    "image": "assets/skus/MS-BTH-014.jpg"
+    "image": "assets/skus/MS-BTH-014.jpg",
+    "dims": "10 × 16 × 10 cm (3.9 × 6.3 × 3.9 in)",
+    "mounting": "Freestanding · Cork seal included",
+    "care": "Hand wash glass vessel; brush cork stopper dry.",
+    "unit_label": "Per piece",
+    "isolated_image": "assets/skus/isolated/MS-BTH-014.jpg"
   },
   {
     "id": "MS-BTH-015",
@@ -151,7 +211,12 @@ const SKUS = [
     "material": "Woven Natural Cane & Solid Oak",
     "pieces": "Single Tray",
     "price": 1040,
-    "image": "assets/skus/MS-BTH-015.jpg"
+    "image": "assets/skus/MS-BTH-015.jpg",
+    "dims": "35 × 5 × 24 cm (13.8 × 2.0 × 9.4 in)",
+    "mounting": "Freestanding · Ships assembled",
+    "care": "Wipe oak frame damp; keep cane weave dry.",
+    "unit_label": "Per piece",
+    "isolated_image": "assets/skus/isolated/MS-BTH-015.jpg"
   },
   {
     "id": "MS-BTH-016",
@@ -161,7 +226,11 @@ const SKUS = [
     "material": "Hand-Laid Natural Teakwood",
     "pieces": "Set of 2 Trays",
     "price": 2400,
-    "image": "assets/skus/MS-BTH-016.jpg"
+    "image": "assets/skus/MS-BTH-016.jpg",
+    "dims": "L: 38 × 4 × 26 cm · S: 30 × 4 × 20 cm",
+    "mounting": "Freestanding · Nested 2-piece set",
+    "care": "Soft damp cloth; oil teak lightly for coastal stays.",
+    "unit_label": "Per set"
   },
   {
     "id": "MS-BTH-017",
@@ -171,7 +240,11 @@ const SKUS = [
     "material": "Water-Treated Natural Bamboo",
     "pieces": "2-Piece Spa Set",
     "price": 400,
-    "image": "assets/skus/MS-BTH-017.jpg"
+    "image": "assets/skus/MS-BTH-017.jpg",
+    "dims": "Mat 60 × 3 × 40 cm · Dish 12 × 2 × 8 cm",
+    "mounting": "Floor-laying · Ships flat",
+    "care": "Stand mat upright to air dry after showers.",
+    "unit_label": "Per set"
   },
   {
     "id": "MS-BTH-018",
@@ -181,7 +254,11 @@ const SKUS = [
     "material": "Matte Black Glass & Brushed Brass",
     "pieces": "3-Piece Fragrance Set",
     "price": 1680,
-    "image": "assets/skus/MS-BTH-018.jpg"
+    "image": "assets/skus/MS-BTH-018.jpg",
+    "dims": "Diffuser 150 ml · Candle 180 g · Mist 100 ml",
+    "mounting": "Freestanding · Gift-ready coffret",
+    "care": "Trim candle wick to 5 mm before each lighting.",
+    "unit_label": "Per set"
   },
   {
     "id": "MS-BTH-019",
@@ -191,7 +268,11 @@ const SKUS = [
     "material": "Heavy Apothecary Glass & Brushed Gold",
     "pieces": "Diffuser + Reeds",
     "price": 1150,
-    "image": "assets/skus/MS-BTH-019.jpg"
+    "image": "assets/skus/MS-BTH-019.jpg",
+    "dims": "9 × 24 × 9 cm (3.5 × 9.4 × 3.5 in) · 200 ml",
+    "mounting": "Freestanding · 8 reeds included",
+    "care": "Flip reeds weekly for refreshed scent throw.",
+    "unit_label": "Per piece"
   },
   {
     "id": "MS-BTH-020",
@@ -201,7 +282,11 @@ const SKUS = [
     "material": "Frosted Sand Glass & Natural Wood Wick",
     "pieces": "Set of 3 Candles",
     "price": 1330,
-    "image": "assets/skus/MS-BTH-020.jpg"
+    "image": "assets/skus/MS-BTH-020.jpg",
+    "dims": "8 × 9 × 8 cm each (3.1 × 3.5 × 3.1 in)",
+    "mounting": "Freestanding · 3-candle set",
+    "care": "Allow full melt pool on first burn; keep off drafts.",
+    "unit_label": "Per set"
   },
   {
     "id": "MS-BTH-021",
@@ -211,7 +296,11 @@ const SKUS = [
     "material": "Natural Wood, Ribbed Glass & Wax",
     "pieces": "5-Piece Styled Tray",
     "price": 1200,
-    "image": "assets/skus/MS-BTH-021.jpg"
+    "image": "assets/skus/MS-BTH-021.jpg",
+    "dims": "Tray Ø 24 × 2 cm (9.4 × 0.8 in)",
+    "mounting": "Freestanding · 5-piece styled set",
+    "care": "Wipe wood tray dry; lift candles before wiping.",
+    "unit_label": "Per piece"
   },
   {
     "id": "MS-BTH-022",
@@ -221,7 +310,11 @@ const SKUS = [
     "material": "Textured Stoneware, Cotton Rope & Wood",
     "pieces": "Single Holder",
     "price": 640,
-    "image": "assets/skus/MS-BTH-022.jpg"
+    "image": "assets/skus/MS-BTH-022.jpg",
+    "dims": "10 × 18 × 10 cm (3.9 × 7.1 × 3.9 in)",
+    "mounting": "Freestanding · Fits Ø 7.5 cm pillar",
+    "care": "Dust stoneware gently; keep rope clear of flame.",
+    "unit_label": "Per piece"
   },
   {
     "id": "MS-BTH-023",
@@ -231,7 +324,11 @@ const SKUS = [
     "material": "Rustic Matte Stoneware & Twine",
     "pieces": "Set of 3 Heights",
     "price": 350,
-    "image": "assets/skus/MS-BTH-023.jpg"
+    "image": "assets/skus/MS-BTH-023.jpg",
+    "dims": "H: 14 / 11 / 8 cm · Base Ø 6 cm",
+    "mounting": "Freestanding · Fits standard tapers",
+    "care": "Warm cloth to lift wax drips cleanly.",
+    "unit_label": "Per set"
   },
   {
     "id": "MS-BTH-024",
@@ -241,7 +338,12 @@ const SKUS = [
     "material": "Hand-Glazed Earth Stoneware",
     "pieces": "Single Vase",
     "price": 1040,
-    "image": "assets/skus/MS-BTH-024.jpg"
+    "image": "assets/skus/MS-BTH-024.jpg",
+    "dims": "13 × 22 × 13 cm (5.1 × 8.7 × 5.1 in)",
+    "mounting": "Freestanding · Watertight interior",
+    "care": "Hand wash glaze; ideal for dried stems or fresh branches.",
+    "unit_label": "Per piece",
+    "isolated_image": "assets/skus/isolated/MS-BTH-024.jpg"
   },
   {
     "id": "MS-BTH-025",
@@ -251,7 +353,11 @@ const SKUS = [
     "material": "Fluted Matte Porcelain & Faux Botanicals",
     "pieces": "Single Planter",
     "price": 390,
-    "image": "assets/skus/MS-BTH-025.jpg"
+    "image": "assets/skus/MS-BTH-025.jpg",
+    "dims": "11 × 19 × 11 cm (4.3 × 7.5 × 4.3 in)",
+    "mounting": "Freestanding · Foliage included",
+    "care": "No watering needed; mist or dust leaves lightly.",
+    "unit_label": "Per piece"
   },
   {
     "id": "MS-BTH-026",
@@ -261,7 +367,11 @@ const SKUS = [
     "material": "Structured Matte Ivory Leatherette",
     "pieces": "2-Piece Suite Duo",
     "price": 1680,
-    "image": "assets/skus/MS-BTH-026.jpg"
+    "image": "assets/skus/MS-BTH-026.jpg",
+    "dims": "Bin 22 × 27 × 22 cm · Tissue 25 × 10 × 13 cm",
+    "mounting": "Freestanding · Matched 2-piece set",
+    "care": "Wipe pebbled surface with damp soft cloth.",
+    "unit_label": "Per set"
   },
   {
     "id": "MS-BTH-027",
@@ -271,7 +381,11 @@ const SKUS = [
     "material": "Natural Jute Rope & Cotton Macramé",
     "pieces": "2-Piece Coastal Duo",
     "price": 400,
-    "image": "assets/skus/MS-BTH-027.jpg"
+    "image": "assets/skus/MS-BTH-027.jpg",
+    "dims": "Bin 21 × 26 × 21 cm · Tissue 24 × 10 × 13 cm",
+    "mounting": "Freestanding · Hand-coiled duo",
+    "care": "Spot clean with dry brush; avoid soaking rope.",
+    "unit_label": "Per set"
   },
   {
     "id": "MS-BTH-028",
@@ -281,7 +395,11 @@ const SKUS = [
     "material": "Natural Seagrass & Washable Linen",
     "pieces": "Single Lidded Hamper",
     "price": 2560,
-    "image": "assets/skus/MS-BTH-028.jpg"
+    "image": "assets/skus/MS-BTH-028.jpg",
+    "dims": "Ø 36 × 52 cm (14.2 × 20.5 in) · Lid included",
+    "mounting": "Freestanding · Removable liner",
+    "care": "Machine wash linen liner cold; air dry seagrass.",
+    "unit_label": "Per piece"
   },
   {
     "id": "MS-BTH-029",
@@ -291,7 +409,11 @@ const SKUS = [
     "material": "Slatted Natural Bamboo & Linen Liner",
     "pieces": "Set of 3 Boxes",
     "price": 1360,
-    "image": "assets/skus/MS-BTH-029.jpg"
+    "image": "assets/skus/MS-BTH-029.jpg",
+    "dims": "L: 34×18×24 · M: 28×15×20 · S: 22×12×16 cm",
+    "mounting": "Freestanding · Nesting 3-piece set",
+    "care": "Spot clean liners; wipe slatted bamboo dry.",
+    "unit_label": "Per set"
   },
   {
     "id": "MS-BTH-030",
@@ -301,7 +423,11 @@ const SKUS = [
     "material": "100% Heavyweight Woven Cotton Rope",
     "pieces": "Set of 3 Baskets",
     "price": 540,
-    "image": "assets/skus/MS-BTH-030.jpg"
+    "image": "assets/skus/MS-BTH-030.jpg",
+    "dims": "L: 28×14×20 · M: 24×12×17 · S: 20×10×14 cm",
+    "mounting": "Freestanding · Nested 3-piece set",
+    "care": "Steam or stuff briefly to reshape after shipping.",
+    "unit_label": "Per set"
   },
   {
     "id": "MS-BTH-031",
@@ -311,7 +437,12 @@ const SKUS = [
     "material": "Powder-Coated Rust-Proof Metal",
     "pieces": "5-Piece Wall Suite",
     "price": 540,
-    "image": "assets/skus/MS-BTH-031.jpg"
+    "image": "assets/skus/MS-BTH-031.jpg",
+    "dims": "Corner 30 × 6 × 22 cm · Caddy 12 × 14 × 8 cm",
+    "mounting": "Zero-drill adhesive wall mount · Hardware included",
+    "care": "Allow 24 hrs adhesive cure on clean dry tile.",
+    "unit_label": "Per set",
+    "isolated_image": "assets/skus/isolated/MS-BTH-031.jpg"
   },
   {
     "id": "MS-BTH-032",
@@ -321,7 +452,11 @@ const SKUS = [
     "material": "100% Pure Heavyweight Cotton Terry",
     "pieces": "Single Bathrobe",
     "price": 1520,
-    "image": "assets/skus/MS-BTH-032.jpg"
+    "image": "assets/skus/MS-BTH-032.jpg",
+    "dims": "One Size (Relaxed) · Length 120 cm (47.2 in)",
+    "mounting": "Ready to hang · Belt included",
+    "care": "Machine wash warm 40 °C; tumble dry low.",
+    "unit_label": "Per piece"
   }
 ];
 
@@ -343,12 +478,14 @@ const SUITES = [
       "MS-BTH-028"
     ],
     "hero_image": "assets/suites/suite_alba.jpg",
-    "a_la_carte": 13010,
     "bundle_price": 11400,
-    "savings": 1610,
     "img_w": 1200,
     "img_h": 800,
-    "numeral": "I"
+    "numeral": "I",
+    "short_pos": "Warm stone and oiled oak curated for flagship urban penthouses.",
+    "summary": "Balanced neutral ensemble designed for calm, high-ADR master bathrooms.",
+    "care": "Wipe porcelain, marble, and oak dry after heavy steam; removable seagrass liner is cold machine washable.",
+    "fit": "Pairs cleanly with beige, travertine, sand porcelain, and warm wood vanities."
   },
   {
     "id": "kit_warm_organic",
@@ -367,12 +504,14 @@ const SUITES = [
       "MS-BTH-026"
     ],
     "hero_image": "assets/suites/vanity_suite.jpg",
-    "a_la_carte": 10270,
     "bundle_price": 9000,
-    "savings": 1270,
     "img_w": 1152,
     "img_h": 864,
-    "numeral": "II"
+    "numeral": "II",
+    "short_pos": "Blush stone and woven cane adding warmth to bright, minimalist spaces.",
+    "summary": "Tactile natural accents styled to soften white marble and sunlit walls.",
+    "care": "Use neutral stone cleaner only on blush marble; keep French cane tray away from standing water.",
+    "fit": "Pairs cleanly with white marble, pale plaster, and brushed brass or chrome fixtures."
   },
   {
     "id": "kit_coastal_spa",
@@ -391,12 +530,14 @@ const SUITES = [
       "MS-BTH-032"
     ],
     "hero_image": "assets/suites/spa_sanctuary.jpg",
-    "a_la_carte": 5410,
     "bundle_price": 4750,
-    "savings": 660,
     "img_w": 1152,
     "img_h": 864,
-    "numeral": "III"
+    "numeral": "III",
+    "short_pos": "Breezy bamboo, jute, and plush terry made for relaxed coastal villas.",
+    "summary": "Airy, moisture-conscious pieces tailored to North Coast and Red Sea stays.",
+    "care": "Stand slatted bamboo mat upright to dry between uses; spot-clean jute and launder bathrobe at 40 °C.",
+    "fit": "Pairs cleanly with light stone, microcement, sandy tile, and bright coastal daylight."
   },
   {
     "id": "kit_superhost_modern",
@@ -415,12 +556,14 @@ const SUITES = [
       "MS-BTH-031"
     ],
     "hero_image": "assets/suites/hardware_suite.jpg",
-    "a_la_carte": 5350,
     "bundle_price": 4650,
-    "savings": 700,
     "img_w": 1152,
     "img_h": 864,
-    "numeral": "IV"
+    "numeral": "IV",
+    "short_pos": "Crisp charcoal, bamboo, and wall-mounted storage built for busy turnovers.",
+    "summary": "Streamlined, easy-to-reset setup suited to multi-unit portfolios and modern tiles.",
+    "care": "Zero-drill shower caddies install with included adhesives (24 hr cure); wipe fluted surfaces damp.",
+    "fit": "Pairs cleanly with grey slate, dark ceramic, concrete-look tile, and matte black fixtures."
   }
 ];
 
@@ -430,7 +573,7 @@ const CHAPTERS = [
     "roman": "CHAPTER I",
     "short": "Vanity",
     "title": "Sculptural Vanity Suites & Dispensers",
-    "subtitle": "Carved honed marble, sandstone-textured porcelain, and fluted bamboo architectural ensembles that establish quiet luxury at the very first wash.",
+    "subtitle": "Sculptural dispensers, tumblers, and countertop ensembles that set a quiet tone at the sink.",
     "banner": "assets/chapters/chapter_vanity.jpg",
     "banner_w": 1200,
     "banner_h": 800,
@@ -443,7 +586,7 @@ const CHAPTERS = [
     "roman": "CHAPTER II",
     "short": "Vessels & Trays",
     "title": "Countertop Vessels, Trays & Hardwood Objects",
-    "subtitle": "Heirloom oiled oak tissue covers, mouth-blown amber glass canisters, woven French cane trays, and brushed-brass vanity mirrors.",
+    "subtitle": "Mirrors, trays, tissue covers, and canisters sized for effortless countertop organization.",
     "banner": "assets/chapters/chapter_vessels.jpg",
     "banner_w": 1200,
     "banner_h": 675,
@@ -456,7 +599,7 @@ const CHAPTERS = [
     "roman": "CHAPTER III",
     "short": "Scent & Botanicals",
     "title": "Signature Scent, Candlelight & Botanicals",
-    "subtitle": "Curated boutique fragrance coffrets, wood-wick frosted candles, raw travertine stoneware taper holders, and maintenance-free greenery.",
+    "subtitle": "Diffusers, warm candlelight, taper holders, and botanical vessels for layered calm.",
     "banner": "assets/chapters/chapter_scent.jpg",
     "banner_w": 1200,
     "banner_h": 675,
@@ -469,7 +612,7 @@ const CHAPTERS = [
     "roman": "CHAPTER IV",
     "short": "Storage & Spa",
     "title": "Woven Storage, Spa Textiles & Shower Architecture",
-    "subtitle": "Hand-braided seagrass hampers, linen-lined bamboo storage boxes, plush oatmeal cotton robes, and zero-drill matte metal shower caddies.",
+    "subtitle": "Hampers, baskets, bath textiles, and zero-drill shower hardware for tidy turnovers.",
     "banner": "assets/chapters/chapter_storage.jpg",
     "banner_w": 1200,
     "banner_h": 675,
@@ -529,11 +672,11 @@ function pictureHtml(jpgPath, alt, opts = {}) {
     fetchPriority = "",
   } = opts;
   const webp = toWebp(jpgPath);
-  const isHero = jpgPath.endsWith("/cover_hero.jpg");
+  const isHero = jpgPath.endsWith("/hero_campaign.jpg");
   const srcset = isHero
-    ? `assets/suites/cover_hero-640.webp 640w, ${webp} 864w`
+    ? `assets/suites/hero_campaign-768.webp 768w, ${webp} 1344w`
     : webp;
-  const sizesAttr = isHero ? ` sizes="${sizes || "(max-width: 979px) 100vw, 52vw"}"` : "";
+  const sizesAttr = isHero ? ` sizes="${sizes || "100vw"}"` : "";
   const picClassAttr = pictureClass ? ` class="${pictureClass}"` : "";
   const classes = [imgClass, "fade-img"].filter(Boolean).join(" ");
   const loadAttr = lazy ? ' loading="lazy"' : "";

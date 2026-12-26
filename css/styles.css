@@ -128,13 +128,19 @@ img.fade-img.is-loaded { opacity: 1; }
 }
 
 /* =====================================================================
-   PERSISTENT SITE HEADER (Calm 4-link nav + Search + Cart)
+   PERSISTENT SITE HEADER (Auto-hide on scroll down, reveal on scroll up)
    ===================================================================== */
+:root { --header-visible-h: 96px; }
 #siteHeader {
   position: sticky;
   top: 0;
   z-index: 50;
   width: 100%;
+  transition: transform 250ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+#siteHeader.is-hidden {
+  transform: translateY(-100%);
 }
 .header-wrap {
   position: relative;
@@ -965,11 +971,12 @@ img.fade-img.is-loaded { opacity: 1; }
 /* Suites Page Jump Strip */
 .jump-strip {
   position: sticky;
-  top: var(--header-h, 96px);
+  top: var(--header-visible-h, 0px);
   z-index: 35;
   background: rgba(28, 25, 23, 0.96);
   backdrop-filter: blur(12px);
   border-bottom: 1px solid var(--espresso-line);
+  transition: top 250ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 .jump-strip-inner {
   display: flex;
@@ -1070,11 +1077,7 @@ img.fade-img.is-loaded { opacity: 1; }
   align-items: center;
   justify-content: space-between;
   gap: 16px;
-  padding-top: 16px;
-  border-top: 1px solid rgba(125, 91, 57, 0.25);
-}
-.suite-showcase.is-dark .suite-showcase-actions {
-  border-top-color: var(--espresso-line);
+  padding-top: 14px;
 }
 .suite-showcase-price .strike {
   display: block;
@@ -1211,12 +1214,13 @@ img.fade-img.is-loaded { opacity: 1; }
    ===================================================================== */
 .objects-toolbar-wrap {
   position: sticky;
-  top: var(--header-h, 96px);
+  top: var(--header-visible-h, 0px);
   z-index: 35;
   background: rgba(250, 247, 242, 0.96);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
   border-bottom: 1px solid var(--stone);
+  transition: top 250ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 .objects-toolbar {
   display: flex;
@@ -1864,11 +1868,11 @@ img.fade-img.is-loaded { opacity: 1; }
   cursor: pointer;
   color: var(--espresso);
 }
-.lb-media-pic { display: block; width: 100%; margin-bottom: 14px; }
+.lb-media-pic { display: block; width: 100%; margin-bottom: 12px; }
 .lb-media-pic img {
   display: block;
   width: 100%;
-  max-height: 360px;
+  max-height: 270px;
   object-fit: cover;
   border-radius: 10px;
   border: 1px solid var(--stone);
@@ -2243,4 +2247,381 @@ body.modal-open .toast { opacity: 0 !important; pointer-events: none !important;
 }
 @media (min-width: 640px) {
   .footer-bottom { flex-direction: row; justify-content: space-between; }
+}
+
+/* =====================================================================
+   UX & MERCHANDISING REFACTOR COMPONENTS
+   ===================================================================== */
+
+/* Nav subtle hover explainer for Match & Trade */
+.nav-desktop-links a {
+  position: relative;
+}
+.nav-desktop-links a[data-hint]::after {
+  content: attr(data-hint);
+  position: absolute;
+  left: 50%;
+  top: calc(100% + 10px);
+  transform: translate(-50%, -4px);
+  background: var(--espresso);
+  color: var(--alabaster);
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-transform: none;
+  padding: 5px 10px;
+  border-radius: 4px;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.16s ease, transform 0.16s ease;
+  z-index: 80;
+}
+.nav-desktop-links a[data-hint]:hover::after,
+.nav-desktop-links a[data-hint]:focus-visible::after {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+/* Home Editorial Doorways (Suites vs Objects — distinct from catalog grids) */
+.doorways-section {
+  background: var(--espresso);
+  color: var(--alabaster);
+  border-top: 1px solid #2e2925;
+  border-bottom: 1px solid #2e2925;
+}
+.doorways-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+}
+@media (min-width: 820px) {
+  .doorways-grid { grid-template-columns: 1fr 1fr; }
+}
+.doorway {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  min-height: 360px;
+  padding: 36px 24px 38px;
+  text-decoration: none;
+  color: var(--alabaster);
+  overflow: hidden;
+  border-bottom: 1px solid var(--espresso-line);
+}
+@media (min-width: 820px) {
+  .doorway {
+    min-height: 490px;
+    padding: 48px 52px;
+    border-bottom: none;
+  }
+  .doorway:first-child { border-right: 1px solid var(--espresso-line); }
+}
+.doorway-media {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+.doorway-media picture,
+.doorway-media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.55s ease;
+}
+.doorway:hover .doorway-media img { transform: scale(1.035); }
+.doorway::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(to top, rgba(20, 17, 15, 0.9) 0%, rgba(20, 17, 15, 0.45) 48%, rgba(20, 17, 15, 0.14) 100%);
+  pointer-events: none;
+}
+.doorway-copy { position: relative; z-index: 2; max-width: 440px; }
+.doorway-copy .eyebrow { color: var(--brass-light); margin-bottom: 8px; }
+.doorway-copy h2 { font-size: 36px; line-height: 1.05; margin: 0 0 10px; color: var(--alabaster); }
+.doorway-copy p { font-size: 13.5px; line-height: 1.62; color: rgba(250, 247, 242, 0.84); margin: 0 0 20px; }
+@media (min-width: 980px) {
+  .doorway-copy h2 { font-size: 44px; }
+}
+
+/* Home Quiet Typographic Chapter Index (no repeated card grid) */
+.chapter-index-section {
+  padding: 56px 0 64px;
+  background: var(--alabaster);
+}
+.chapter-index-list {
+  border-top: 1px solid var(--stone-deep);
+}
+.chapter-index-row {
+  display: grid;
+  grid-template-columns: 44px 1fr auto;
+  align-items: center;
+  gap: 16px;
+  padding: 20px 4px;
+  border-bottom: 1px solid var(--stone-deep);
+  text-decoration: none;
+  color: var(--espresso);
+  transition: padding-left 0.2s ease, background 0.2s ease;
+}
+.chapter-index-row:hover {
+  padding-left: 14px;
+  background: rgba(241, 235, 226, 0.55);
+}
+.chapter-index-num {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 26px;
+  color: var(--brass-deep);
+  line-height: 1;
+}
+.chapter-index-title {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-size: 25px;
+  font-weight: 500;
+  line-height: 1.1;
+  margin-bottom: 2px;
+}
+.chapter-index-sub {
+  font-size: 12.5px;
+  color: var(--taupe);
+}
+.chapter-index-meta {
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--taupe);
+  white-space: nowrap;
+}
+@media (max-width: 560px) {
+  .chapter-index-row { grid-template-columns: 34px 1fr; gap: 10px; }
+  .chapter-index-meta { grid-column: 2; margin-top: -6px; }
+}
+
+/* Home Dual Utility Strip: Match & Trade made unmistakable */
+.utility-pair-section {
+  background: var(--travertine);
+  border-top: 1px solid var(--stone);
+  padding: 48px 0 56px;
+}
+.utility-pair-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+}
+@media (min-width: 768px) {
+  .utility-pair-grid { grid-template-columns: 1fr 1fr; gap: 28px; }
+}
+.utility-panel {
+  display: flex;
+  flex-direction: column;
+  padding: 32px 28px;
+  border-radius: 4px;
+  text-decoration: none;
+  border: 1px solid var(--stone-deep);
+  background: var(--surface);
+  color: var(--espresso);
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+.utility-panel:hover { border-color: var(--espresso); transform: translateY(-2px); }
+.utility-panel.sage-panel {
+  background: var(--sage);
+  color: #fff;
+  border-color: var(--sage);
+}
+.utility-panel.sage-panel .eyebrow { color: rgba(255, 255, 255, 0.8); }
+.utility-panel.sage-panel p { color: rgba(255, 255, 255, 0.86); }
+.utility-panel h3 { font-size: 30px; line-height: 1.08; margin: 0 0 8px; }
+.utility-panel p { font-size: 13.5px; line-height: 1.62; color: var(--taupe); margin: 0 0 20px; }
+.utility-panel .text-link { margin-top: auto; align-self: flex-start; }
+
+/* Suite Expandable Specs & Care Accordion */
+.suite-details {
+  margin-bottom: 18px;
+  border-top: 1px solid rgba(125, 91, 57, 0.28);
+  border-bottom: 1px solid rgba(125, 91, 57, 0.28);
+}
+.suite-showcase.is-dark .suite-details {
+  border-color: var(--espresso-line);
+}
+.suite-details summary {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 13px 0;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  cursor: pointer;
+  color: var(--brass-deep);
+}
+.suite-showcase.is-dark .suite-details summary { color: var(--brass-light); }
+.suite-details summary::-webkit-details-marker { display: none; }
+.suite-details summary::after {
+  content: "+";
+  font-size: 18px;
+  font-weight: 400;
+  line-height: 1;
+}
+.suite-details[open] summary::after { content: "−"; }
+.suite-details-body {
+  padding: 0 0 14px;
+  font-size: 12.5px;
+  line-height: 1.62;
+  opacity: 0.84;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.suite-details-body strong { font-weight: 600; }
+
+/* Suite flat package pricing badge */
+.suite-flat-tag {
+  display: inline-block;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--brass-deep);
+  margin-bottom: 2px;
+}
+.suite-showcase.is-dark .suite-flat-tag { color: var(--brass-light); }
+
+/* Object Card Spec Strip (Dimensions & Mounting) */
+.obj-specs {
+  margin: 4px 0 6px;
+  padding: 8px 10px;
+  background: var(--alabaster);
+  border: 1px solid var(--stone);
+  border-radius: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  font-size: 11px;
+  line-height: 1.4;
+  color: var(--ink);
+}
+.obj-specs span { display: flex; gap: 6px; }
+.obj-specs em {
+  font-style: normal;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  font-size: 9.5px;
+  color: var(--taupe);
+  min-width: 44px;
+  flex-shrink: 0;
+  padding-top: 1px;
+}
+.obj-price .unit-sub {
+  display: block;
+  font-size: 9.5px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--taupe);
+  margin-left: 0;
+}
+
+/* Object Card In-Context / Isolated View Switcher */
+.view-toggle-chip {
+  position: absolute;
+  bottom: 10px;
+  right: 10px;
+  z-index: 3;
+  background: rgba(250, 247, 242, 0.94);
+  border: 1px solid var(--stone-deep);
+  color: var(--espresso);
+  border-radius: 999px;
+  padding: 5px 10px;
+  font-family: inherit;
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+.view-toggle-chip:hover { background: var(--espresso); color: #fff; border-color: var(--espresso); }
+.obj-media.is-isolated { background: #f8f5f0; }
+.obj-media.is-isolated img { object-fit: contain; padding: 12px; }
+
+/* Lightbox Dual-Image Toggle & Structured Spec Table */
+.lb-view-tabs {
+  display: inline-flex;
+  gap: 6px;
+  margin-bottom: 10px;
+  background: var(--travertine);
+  padding: 4px;
+  border-radius: 999px;
+  border: 1px solid var(--stone);
+}
+.lb-view-tab {
+  border: none;
+  background: transparent;
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-family: inherit;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--taupe);
+  cursor: pointer;
+}
+.lb-view-tab.active {
+  background: var(--espresso);
+  color: #fff;
+}
+.lb-media-pic.is-isolated img {
+  background: #f8f5f0;
+  object-fit: contain;
+  padding: 16px;
+}
+.lb-spec-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 6px;
+  margin: 0 0 14px;
+  padding: 10px 14px;
+  background: #fff;
+  border: 1px solid var(--stone);
+  border-radius: 10px;
+}
+.lb-spec-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 12px;
+  line-height: 1.45;
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--travertine);
+}
+.lb-spec-row:last-child { padding-bottom: 0; border-bottom: none; }
+.lb-spec-row span {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--taupe);
+  flex-shrink: 0;
+}
+.lb-spec-row strong {
+  font-weight: 500;
+  color: var(--espresso);
+  text-align: right;
+}
+
+/* Match Page micro-explainer */
+.match-explainer {
+  background: var(--travertine);
+  border-left: 2px solid var(--sage);
+  padding: 12px 16px;
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--ink);
+  margin-bottom: 28px;
+  max-width: 720px;
 }

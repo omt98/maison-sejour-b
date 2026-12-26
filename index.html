@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta name="theme-color" content="#faf7f2" />
-  <title>MAISON SÉJOUR — The Bath Edition | Objects of Quiet Hospitality</title>
-  <meta name="description" content="Curated zero-plastic travertine, marble, porcelain, oak, and bamboo bath collections for Airbnb hosts and boutique property managers." />
+  <meta name="theme-color" content="#1c1917" />
+  <title>MAISON SÉJOUR — Objects of Quiet Hospitality</title>
+  <meta name="description" content="Curated bathroom and countertop essentials that bring calm, five-star warmth to boutique stays, Airbnb residences, and thoughtful interiors." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="preload" as="image" type="image/webp" href="assets/suites/hero_campaign.webp" imagesrcset="assets/suites/hero_campaign-768.webp 768w, assets/suites/hero_campaign.webp 1344w" imagesizes="100vw" fetchpriority="high" />
@@ -18,84 +18,108 @@
   <div id="siteHeader"></div>
 
   <main id="mainContent">
-    <!-- Tier 1: Full-Bleed Campaign Hero -->
+    <!-- Tier 1: Quiet Editorial Hero (brand-first, no rigid material lock-in) -->
     <section class="hero">
       <div class="hero-visual">
         <picture>
           <source type="image/webp" srcset="assets/suites/hero_campaign-768.webp 768w, assets/suites/hero_campaign.webp 1344w" sizes="100vw" />
-          <img src="assets/suites/hero_campaign.jpg" alt="Maison Séjour Travertine Bath Sanctuary" width="1344" height="756" fetchpriority="high" decoding="sync" />
+          <img src="assets/suites/hero_campaign.jpg" alt="Maison Séjour Bathroom Sanctuary" width="1344" height="756" fetchpriority="high" decoding="sync" />
         </picture>
       </div>
       <div class="hero-copy">
-        <div class="eyebrow">The Bath Edition · Host &amp; Trade Lookbook</div>
+        <div class="eyebrow">The Bath Edition · Quiet Hospitality</div>
         <h1>Tactile Calm for <em>Five-Star</em> Stays.</h1>
         <p>
-          Curated exclusively for Airbnb hosts and boutique property managers.
-          Zero-plastic honed marble, matte porcelain, oiled oak, bamboo,
-          amber glass, and handwoven seagrass.
+          Cohesive bath and countertop essentials curated for boutique stays,
+          short-let residences, and calm everyday living.
         </p>
         <div class="hero-cta-row">
           <a class="btn-light" href="suites.html">Explore Turnkey Suites</a>
-          <a class="text-link light" href="objects.html">Browse 32 Objects &rarr;</a>
+          <a class="text-link light" href="objects.html">Shop Standalone Objects &rarr;</a>
         </div>
         <div class="pillars">
-          <div class="pillar"><strong>Natural</strong><span>Stone, Oak &amp; Glass</span></div>
-          <div class="pillar"><strong>4 Suites</strong><span>Room-in-a-Box</span></div>
-          <div class="pillar"><strong>32 Objects</strong><span>Host Pricing</span></div>
+          <div class="pillar"><strong>4 Suites</strong><span>Flat Package Price</span></div>
+          <div class="pillar"><strong>32 Objects</strong><span>Unit Pricing &amp; Specs</span></div>
+          <div class="pillar"><strong>Trade</strong><span>Bulk &amp; Host Orders</span></div>
         </div>
       </div>
     </section>
 
-    <!-- Brand Manifesto -->
+    <!-- Editorial Threshold Statement -->
     <section class="manifesto">
       <div class="eyebrow">The Maison Séjour Standard</div>
-      <h2>The bathroom is where guests judge the standard of an entire residence.</h2>
+      <h2>The bathroom is where guests quietly measure the care of an entire stay.</h2>
       <p>
-        Every piece in The Bath Edition has been audited for material weight and warm organic harmony —
-        priced transparently for single-unit Superhosts and multi-property portfolios.
+        Every piece is chosen for calm proportion, durability between turnovers, and cohesive styling —
+        available as a flat-price room suite or individually with full dimensions.
       </p>
     </section>
 
-    <!-- Tier 2: Deep Espresso Turnkey Suites Preview Band -->
-    <section class="suites-band" aria-labelledby="suitesBandTitle">
-      <div class="container">
-        <div class="band-head">
-          <div>
-            <div class="eyebrow light">Room-in-a-Box Collections · Save Up to EGP 1,610</div>
-            <h2 id="suitesBandTitle">Turnkey Bathroom Suites</h2>
-            <p>Complete 7-item ensembles styled for instant listing photography. Choose a cohesive suite or inspect every included object.</p>
+    <!-- Distinct Two-Pathway Editorial Doorways (NO repeated catalog grid) -->
+    <section class="doorways-section" aria-label="Primary shopping pathways">
+      <div class="doorways-grid">
+        <a class="doorway" href="suites.html">
+          <div class="doorway-media img-shell dark-shell">
+            <picture>
+              <source type="image/webp" srcset="assets/suites/suite_alba.webp" />
+              <img src="assets/suites/suite_alba.jpg" alt="Complete Turnkey Bathroom Suites" width="1200" height="800" loading="lazy" decoding="async" class="fade-img" onload="markImgReady(this)" onerror="markImgReady(this)" />
+            </picture>
           </div>
-          <a class="text-link light" href="suites.html">View All 4 Suites &rarr;</a>
-        </div>
-        <div id="homeSuitesGrid" class="suite-preview-grid"></div>
+          <div class="doorway-copy">
+            <div class="eyebrow">Pathway 01 · Room-in-a-Box</div>
+            <h2>Turnkey Suites</h2>
+            <p>Four curated 7-piece bathroom setups offered at a single flat package price — styled to place straight from the box.</p>
+            <span class="btn-light">View All 4 Suites &rarr;</span>
+          </div>
+        </a>
+        <a class="doorway" href="objects.html">
+          <div class="doorway-media img-shell dark-shell">
+            <picture>
+              <source type="image/webp" srcset="assets/chapters/chapter_vessels.webp" />
+              <img src="assets/chapters/chapter_vessels.jpg" alt="Standalone Bathroom Objects" width="1200" height="675" loading="lazy" decoding="async" class="fade-img" onload="markImgReady(this)" onerror="markImgReady(this)" />
+            </picture>
+          </div>
+          <div class="doorway-copy">
+            <div class="eyebrow">Pathway 02 · À La Carte</div>
+            <h2>Standalone Objects</h2>
+            <p>Individual mirrors, trays, dispensers, vessels, and hardware with isolated views, clear unit prices, and exact dimensions.</p>
+            <span class="btn-outline-light">Browse 32 Objects &rarr;</span>
+          </div>
+        </a>
       </div>
     </section>
 
-    <!-- Tier 3: Sharp Tonal Chapter Plates (Oversized Roman Numerals) -->
-    <section class="chapters-overview" aria-labelledby="chaptersBandTitle">
+    <!-- Quiet Typographic Chapter Index (links cleanly into objects.html) -->
+    <section class="chapter-index-section" aria-labelledby="chapterIndexHeading">
       <div class="container">
         <div class="section-head-light">
           <div>
-            <div class="eyebrow">À La Carte · 4 Curated Chapters</div>
-            <h2 id="chaptersBandTitle">Shop by Chapter</h2>
-            <p>Individual objects crafted across four distinct material stories — mix, replenish, or extend any Turnkey Suite.</p>
+            <div class="eyebrow">Catalog Index</div>
+            <h2 id="chapterIndexHeading">Browse by Chapter</h2>
+            <p>Jump straight into a single category of standalone pieces.</p>
           </div>
-          <a class="text-link" href="objects.html">All 32 Objects &rarr;</a>
+          <a class="text-link" href="objects.html">View All 32 &rarr;</a>
         </div>
+        <div id="homeChapterIndex" class="chapter-index-list"></div>
       </div>
-      <div id="homeChaptersGrid" class="chapter-plate-grid"></div>
     </section>
 
-    <!-- Calm Sage Bathroom Match Callout -->
-    <section class="match-callout">
+    <!-- Self-Explanatory Match & Trade Utility Pair -->
+    <section class="utility-pair-section" aria-label="Guidance and Hospitality Trade">
       <div class="container">
-        <div class="match-callout-inner">
-          <div>
-            <div class="eyebrow light" style="opacity:0.85;">2-Step Styling Assistant</div>
-            <h2>Not sure which suite fits your tiles?</h2>
-            <p>Match your bathroom finish and stay profile in 30 seconds — we'll pair you with the exact Turnkey Suite and runner-up.</p>
-          </div>
-          <a class="btn-light" href="match.html">Find Your Match &rarr;</a>
+        <div class="utility-pair-grid">
+          <a class="utility-panel sage-panel" href="match.html">
+            <div class="eyebrow">Recommended Pairing Guide</div>
+            <h3>Style Match</h3>
+            <p>Pick your tile tone and stay type to compare our top two Suite pairings side by side before choosing.</p>
+            <span class="text-link light">Open Style Match &rarr;</span>
+          </a>
+          <a class="utility-panel" href="trade.html">
+            <div class="eyebrow">Hospitality, Airbnb &amp; Bulk Orders</div>
+            <h3>Trade Program</h3>
+            <p>Multi-bathroom scaling, room-labeled delivery across Cairo, North Coast &amp; El Gouna, and flexible replenishment.</p>
+            <span class="text-link">Explore Trade &rarr;</span>
+          </a>
         </div>
       </div>
     </section>
@@ -107,50 +131,21 @@
   <script src="js/app.js"></script>
   <script>
     (function initHome() {
-      const suitesGrid = document.getElementById("homeSuitesGrid");
-      suitesGrid.innerHTML = SUITES.map(kit => `
-        <a class="suite-preview-card" href="suites.html#${kit.id}">
-          <div class="suite-preview-media img-shell dark-shell">
-            ${pictureHtml(kit.hero_image, kit.name, { width: kit.img_w, height: kit.img_h, lazy: true })}
-            <span class="suite-roman-badge">${escHtml(kit.roman)}</span>
-            <span class="suite-save-pill">Save EGP ${kit.savings.toLocaleString()}</span>
-          </div>
-          <div class="suite-preview-body">
-            <div class="suite-preview-pos">${escHtml(kit.positioning)}</div>
-            <h3>${escHtml(kit.name)}</h3>
-            <p>${escHtml(kit.description)}</p>
-            <div class="suite-preview-foot">
-              <div class="suite-price-dark">
-                <span class="strike">EGP ${kit.a_la_carte.toLocaleString()}</span>
-                <span class="amt">${kit.bundle_price.toLocaleString()}</span>
-                <span class="unit">EGP / Bath</span>
-              </div>
-              <span class="suite-arrow">Inspect &rarr;</span>
-            </div>
-          </div>
-        </a>
-      `).join("");
-      wireLoadedImages(suitesGrid);
-
-      const chaptersGrid = document.getElementById("homeChaptersGrid");
-      chaptersGrid.innerHTML = CHAPTERS.map(ch => {
+      const list = document.getElementById("homeChapterIndex");
+      list.innerHTML = CHAPTERS.map(ch => {
         const count = SKUS.filter(s => s.collection === ch.id).length;
         return `
-          <a class="chapter-plate" data-tone="${ch.tone}" href="objects.html?category=${ch.id}">
-            <div class="chapter-plate-media img-shell${ch.tone === "umber" ? " dark-shell" : ""}">
-              ${pictureHtml(ch.banner, ch.title, { width: ch.banner_w, height: ch.banner_h, lazy: true })}
+          <a class="chapter-index-row" href="objects.html?category=${ch.id}">
+            <span class="chapter-index-num">${ch.numeral}</span>
+            <div>
+              <div class="chapter-index-title">${escHtml(ch.short)}</div>
+              <div class="chapter-index-sub">${escHtml(ch.subtitle)}</div>
             </div>
-            <div class="chapter-plate-body">
-              <span class="chapter-numeral-bg" aria-hidden="true">${ch.numeral}</span>
-              <div class="eyebrow">${escHtml(ch.roman)} · ${count} Objects</div>
-              <h3>${escHtml(ch.title)}</h3>
-              <p>${escHtml(ch.subtitle)}</p>
-              <span class="chapter-cta-line">Explore ${escHtml(ch.short)} &rarr;</span>
-            </div>
+            <span class="chapter-index-meta">${count} Objects &rarr;</span>
           </a>
         `;
       }).join("");
-      wireLoadedImages(chaptersGrid);
+      wireLoadedImages(document);
     })();
   </script>
 </body>

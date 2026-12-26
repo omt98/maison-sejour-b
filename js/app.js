@@ -80,14 +80,8 @@
   }
 
   function getCartSavings() {
-    let savings = 0;
-    cart.forEach(item => {
-      if (item.type === "Suite") {
-        const kit = SUITES.find(s => s.roman === item.id || ("suite:" + s.id) === item.key);
-        if (kit) savings += kit.savings * item.qty;
-      }
-    });
-    return savings;
+    // Flat package pricing mode — no itemized à la carte diff shown
+    return 0;
   }
 
   function getSuiteShortName(suite) {
@@ -107,10 +101,10 @@
     const headerMount = document.getElementById("siteHeader");
     if (headerMount) {
       const desktopLinks = [
-        ["suites", "suites.html", "Turnkey Suites"],
-        ["objects", "objects.html", "Objects"],
-        ["match", "match.html", "Bathroom Match"],
-        ["trade", "trade.html", "Trade"],
+        ["suites", "suites.html", "Turnkey Suites", ""],
+        ["objects", "objects.html", "Objects", ""],
+        ["match", "match.html", "Match", "Suite pairing guide"],
+        ["trade", "trade.html", "Trade", "Hospitality, Airbnb & bulk orders"],
       ];
       const mobileLinks = [
         ["home", "index.html", "Home"],
@@ -127,7 +121,7 @@
               <span class="sub">Objects of Quiet Hospitality</span>
             </a>
             <nav class="nav-desktop-links" aria-label="Primary navigation">
-              ${desktopLinks.map(([id, href, label]) => `<a href="${href}"${pageId === id ? ' class="active" aria-current="page"' : ""}>${label}</a>`).join("")}
+              ${desktopLinks.map(([id, href, label, hint]) => `<a href="${href}"${pageId === id ? ' class="active" aria-current="page"' : ""}${hint ? ` data-hint="${escAttr(hint)}" title="${escAttr(hint)}"` : ""}>${label}</a>`).join("")}
             </nav>
             <div class="nav-actions">
               <button id="toggleSearch" class="icon-btn" type="button" aria-label="Search" aria-expanded="false" aria-controls="searchDrawer">
@@ -159,16 +153,16 @@
             <div class="footer-grid">
               <div>
                 <div class="f-brand">Maison Séjour</div>
-                <p>Curated zero-plastic stone, porcelain, oak, bamboo, amber glass, and handwoven seagrass collections for five-star Airbnb hosts and boutique property managers.</p>
+                <p>Curated bath and countertop essentials for boutique stays, Airbnb hosts, and design-led residences across Egypt.</p>
               </div>
               <div class="footer-col">
                 <h4>Explore</h4>
                 <ul>
                   <li><a href="index.html">Home</a></li>
                   <li><a href="suites.html">Turnkey Suites</a></li>
-                  <li><a href="objects.html">All 32 Objects</a></li>
-                  <li><a href="match.html">Bathroom Finish Match</a></li>
-                  <li><a href="trade.html">Trade &amp; Standards</a></li>
+                  <li><a href="objects.html">Standalone Objects</a></li>
+                  <li><a href="match.html">Style Match (Suite Guide)</a></li>
+                  <li><a href="trade.html">Trade (Hospitality &amp; Bulk)</a></li>
                 </ul>
               </div>
               <div class="footer-col">
@@ -260,6 +254,7 @@
   loadCart();
   injectShell();
 
+  const siteHeader = document.getElementById("siteHeader");
   const headerWrap = document.querySelector(".header-wrap");
   const toggleSearch = document.getElementById("toggleSearch");
   const searchDrawer = document.getElementById("searchDrawer");
@@ -286,12 +281,59 @@
   const checkoutBtn = document.getElementById("checkoutBtn");
   const copyQuoteBtn = document.getElementById("copyQuoteBtn");
 
+  let lastScrollY = window.scrollY;
+  let headerHidden = false;
+
+  function setHeaderHidden(hidden) {
+    if (!siteHeader) return;
+    headerHidden = hidden;
+    siteHeader.classList.toggle("is-hidden", hidden);
+    const h = Math.round(headerWrap ? headerWrap.getBoundingClientRect().height : 0);
+    document.documentElement.style.setProperty("--header-visible-h", hidden ? "0px" : `${h}px`);
+  }
+
   function updateHeaderHeightVar() {
     if (!headerWrap) return;
-    document.documentElement.style.setProperty("--header-h", `${Math.round(headerWrap.getBoundingClientRect().height)}px`);
+    const h = Math.round(headerWrap.getBoundingClientRect().height);
+    document.documentElement.style.setProperty("--header-h", `${h}px`);
+    document.documentElement.style.setProperty("--header-visible-h", headerHidden ? "0px" : `${h}px`);
   }
   updateHeaderHeightVar();
   window.addEventListener("resize", updateHeaderHeightVar, { passive: true });
+
+  // Auto-hide sticky top bar on scroll down; smoothly reveal on scroll up or top
+  let scrollDirRaf = 0;
+  window.addEventListener("scroll", () => {
+    if (scrollDirRaf) return;
+    scrollDirRaf = requestAnimationFrame(() => {
+      scrollDirRaf = 0;
+      const y = Math.max(0, window.scrollY);
+      const headerH = headerWrap ? headerWrap.getBoundingClientRect().height : 96;
+      const keepShown =
+        y <= headerH ||
+        document.body.classList.contains("modal-open") ||
+        searchDrawer.classList.contains("open") ||
+        (siteHeader && siteHeader.contains(document.activeElement));
+
+      if (keepShown) {
+        if (headerHidden) setHeaderHidden(false);
+        lastScrollY = y;
+        return;
+      }
+      const delta = y - lastScrollY;
+      if (Math.abs(delta) >= 10) {
+        if (delta > 0 && !headerHidden) setHeaderHidden(true);
+        else if (delta < 0 && headerHidden) setHeaderHidden(false);
+        lastScrollY = y;
+      }
+    });
+  }, { passive: true });
+
+  if (siteHeader) {
+    siteHeader.addEventListener("focusin", () => {
+      if (headerHidden) setHeaderHidden(false);
+    });
+  }
 
   function dismissToast() {
     clearTimeout(toastTimer);
@@ -414,54 +456,84 @@
     return wrap;
   }
 
-  function openLightbox(obj) {
+  function openLightbox(obj, opts = {}) {
+    const { fromSuite = false, view = "context" } = opts;
     const key = "sku:" + obj.id;
     const inCart = cart.get(key);
     const includedSuite = getIncludedSuiteForSku(obj.id);
+    const hasIsolated = Boolean(obj.isolated_image);
+    const activeView = (view === "isolated" && hasIsolated) ? "isolated" : "context";
+    const activeImg = activeView === "isolated" ? obj.isolated_image : obj.image;
+
     detailBody.innerHTML = `
       <div class="eyebrow">${obj.id} · ${escHtml(obj.material)}</div>
       <h2 style="margin:0 0 10px;font-size:28px;line-height:1.1;">${escHtml(obj.name)}</h2>
-      ${includedSuite ? `<div class="included-suite-pill" style="margin-bottom:12px;">✓ Included in your ${getSuiteShortName(includedSuite)}${inCart ? ` (+${inCart.qty} extra)` : ""}</div>` : ""}
-      ${pictureHtml(obj.image, obj.name, { width: 800, height: 600, lazy: false, pictureClass: "lb-media-pic" })}
-      <p style="font-size:14px;line-height:1.7;color:var(--taupe);margin:0 0 16px;">${escHtml(obj.tagline)}</p>
-      <div style="display:flex;justify-content:space-between;align-items:center;padding-top:14px;border-top:1px solid var(--stone);gap:12px;">
-        <div>
-          <span style="font-size:10px;letter-spacing:0.1em;text-transform:uppercase;color:var(--taupe);display:block;">${escHtml(obj.pieces)} · Host Price</span>
-          <strong class="serif" style="font-size:28px;">EGP ${obj.price.toLocaleString()}</strong>
+      ${includedSuite && !fromSuite ? `<div class="included-suite-pill" style="margin-bottom:10px;">✓ Included in your ${getSuiteShortName(includedSuite)}${inCart ? ` (+${inCart.qty} extra)` : ""}</div>` : ""}
+      ${hasIsolated ? `
+        <div class="lb-view-tabs" role="tablist" aria-label="Product image view">
+          <button type="button" class="lb-view-tab${activeView === "context" ? " active" : ""}" data-view="context">In Context</button>
+          <button type="button" class="lb-view-tab${activeView === "isolated" ? " active" : ""}" data-view="isolated">Isolated View</button>
         </div>
-        <div id="lbCtaSlot" class="obj-actions-wrap"></div>
+      ` : ""}
+      ${pictureHtml(activeImg, obj.name, { width: 800, height: 600, lazy: false, pictureClass: `lb-media-pic${activeView === "isolated" ? " is-isolated" : ""}` })}
+      <p style="font-size:13.5px;line-height:1.65;color:var(--taupe);margin:0 0 14px;">${escHtml(obj.tagline)}</p>
+      <div class="lb-spec-grid">
+        <div class="lb-spec-row"><span>Dimensions</span><strong>${escHtml(obj.dims || "Standard bath scale")}</strong></div>
+        <div class="lb-spec-row"><span>Placement</span><strong>${escHtml(obj.mounting || "Freestanding")}</strong></div>
+        <div class="lb-spec-row"><span>Care</span><strong>${escHtml(obj.care || "Wipe gently with soft cloth.")}</strong></div>
       </div>
+      ${fromSuite ? `
+        <div style="display:flex;justify-content:space-between;align-items:center;padding-top:14px;border-top:1px solid var(--stone);gap:12px;flex-wrap:wrap;">
+          <span style="font-size:12px;color:var(--taupe);">Included in this flat-price Turnkey Suite (${escHtml(obj.pieces)}).</span>
+          <a class="text-link" href="objects.html?q=${encodeURIComponent(obj.id)}">View Standalone &rarr;</a>
+        </div>
+      ` : `
+        <div style="display:flex;justify-content:space-between;align-items:center;padding-top:14px;border-top:1px solid var(--stone);gap:12px;">
+          <div>
+            <span style="font-size:10px;letter-spacing:0.1em;text-transform:uppercase;color:var(--taupe);display:block;">${escHtml(obj.unit_label || "Unit")} · ${escHtml(obj.pieces)}</span>
+            <strong class="serif" style="font-size:28px;">EGP ${obj.price.toLocaleString()}</strong>
+          </div>
+          <div id="lbCtaSlot" class="obj-actions-wrap"></div>
+        </div>
+      `}
     `;
+
+    detailBody.querySelectorAll(".lb-view-tab").forEach(tab => {
+      tab.onclick = () => openLightbox(obj, { fromSuite, view: tab.dataset.view });
+    });
+
     const slot = detailBody.querySelector("#lbCtaSlot");
-    if (inCart) {
-      slot.appendChild(createQtyStepper(inCart.qty, q => { setCartQty(key, q); openLightbox(obj); }));
-    } else if (includedSuite) {
-      const locked = document.createElement("button");
-      locked.className = "add-btn locked";
-      locked.type = "button";
-      locked.disabled = true;
-      locked.textContent = "✓ Included";
-      const extra = document.createElement("button");
-      extra.className = "add-extra-link";
-      extra.type = "button";
-      extra.textContent = "Add an extra";
-      extra.onclick = () => {
-        addToCart({ key, type: "Object", id: obj.id, name: obj.name, price: obj.price, image: obj.image }, 1);
-        openLightbox(obj);
-      };
-      slot.appendChild(locked);
-      slot.appendChild(extra);
-    } else {
-      const btn = document.createElement("button");
-      btn.className = "btn-primary";
-      btn.type = "button";
-      btn.style.minHeight = "42px";
-      btn.textContent = "+ Add to Cart";
-      btn.onclick = () => {
-        addToCart({ key, type: "Object", id: obj.id, name: obj.name, price: obj.price, image: obj.image }, 1);
-        openLightbox(obj);
-      };
-      slot.appendChild(btn);
+    if (slot) {
+      if (inCart) {
+        slot.appendChild(createQtyStepper(inCart.qty, q => { setCartQty(key, q); openLightbox(obj, opts); }));
+      } else if (includedSuite) {
+        const locked = document.createElement("button");
+        locked.className = "add-btn locked";
+        locked.type = "button";
+        locked.disabled = true;
+        locked.textContent = "✓ Included";
+        const extra = document.createElement("button");
+        extra.className = "add-extra-link";
+        extra.type = "button";
+        extra.textContent = "Add an extra";
+        extra.onclick = () => {
+          addToCart({ key, type: "Object", id: obj.id, name: obj.name, price: obj.price, image: obj.image }, 1);
+          openLightbox(obj, opts);
+        };
+        slot.appendChild(locked);
+        slot.appendChild(extra);
+      } else {
+        const btn = document.createElement("button");
+        btn.className = "btn-primary";
+        btn.type = "button";
+        btn.style.minHeight = "42px";
+        btn.textContent = "+ Add to Cart";
+        btn.onclick = () => {
+          addToCart({ key, type: "Object", id: obj.id, name: obj.name, price: obj.price, image: obj.image }, 1);
+          openLightbox(obj, opts);
+        };
+        slot.appendChild(btn);
+      }
     }
     wireLoadedImages(detailBody);
     openModal(detailModal);
