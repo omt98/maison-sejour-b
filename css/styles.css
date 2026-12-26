@@ -420,26 +420,30 @@ img.fade-img.is-loaded { opacity: 1; }
 .text-link.light:hover { border-bottom-color: var(--alabaster); }
 
 /* =====================================================================
-   TIER 1: CAMPAIGN HERO (Full-bleed architectural split, 0px corners)
+   TIER 1: CAMPAIGN HERO (Full-bleed atmospheric banner, 0px corners)
    ===================================================================== */
 .hero {
+  position: relative;
   display: flex;
   flex-direction: column;
-  background: var(--travertine);
-  border-bottom: 1px solid var(--stone);
+  background: var(--espresso);
+  color: var(--alabaster);
+  border-bottom: 1px solid #2b2621;
+  overflow: hidden;
 }
 .hero-visual {
   position: relative;
   width: 100%;
-  height: 260px;
+  aspect-ratio: 16 / 10;
   overflow: hidden;
   border-radius: 0;
+  background: #231f1b;
 }
 .hero-visual::after {
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(to top, rgba(28, 25, 23, 0.22) 0%, transparent 45%);
+  background: linear-gradient(to top, var(--espresso) 0%, rgba(28, 25, 23, 0.32) 28%, transparent 62%);
   pointer-events: none;
 }
 .hero-visual picture,
@@ -448,26 +452,31 @@ img.fade-img.is-loaded { opacity: 1; }
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: 86% center;
 }
 .hero-copy {
-  padding: 24px 18px 28px;
+  position: relative;
+  z-index: 2;
+  padding: 6px 18px 28px;
 }
+.hero-copy .eyebrow { color: var(--brass-light); margin-bottom: 10px; }
 .hero-copy h1 {
   font-size: 38px;
   line-height: 1.04;
   margin: 0 0 12px;
+  color: var(--alabaster);
 }
 .hero-copy h1 em {
   font-style: italic;
-  color: var(--brass-deep);
+  color: var(--brass-light);
   white-space: nowrap;
 }
 .hero-copy p {
   font-size: 13.5px;
   line-height: 1.65;
-  color: var(--taupe);
-  margin: 0 0 20px;
-  max-width: 520px;
+  color: rgba(250, 247, 242, 0.8);
+  margin: 0 0 22px;
+  max-width: 470px;
 }
 .hero-cta-row {
   display: flex;
@@ -476,52 +485,73 @@ img.fade-img.is-loaded { opacity: 1; }
   gap: 12px;
   margin-bottom: 22px;
 }
-.hero-cta-row .btn-primary { width: 100%; }
-.hero-cta-row .text-link { align-self: center; }
+.hero-cta-row .btn-light { width: 100%; }
+.hero-cta-row .text-link.light { align-self: center; }
 
 .pillars {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 12px;
   padding-top: 16px;
-  border-top: 1px solid var(--stone);
+  border-top: 1px solid rgba(250, 247, 242, 0.16);
 }
 .pillar strong {
   display: block;
   font-family: "Cormorant Garamond", Georgia, serif;
   font-size: 21px;
   font-weight: 600;
+  color: var(--alabaster);
 }
 .pillar span {
   font-size: 9.5px;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--taupe);
+  color: var(--espresso-muted);
 }
 
 @media (min-width: 640px) {
-  .hero-visual { height: 360px; }
-  .hero-copy { padding: 36px 28px 40px; }
+  .hero-visual { aspect-ratio: 16 / 9; }
+  .hero-copy { padding: 12px 28px 36px; }
   .hero-cta-row { flex-direction: row; align-items: center; gap: 22px; }
-  .hero-cta-row .btn-primary { width: auto; }
-  .hero-cta-row .text-link { align-self: auto; }
+  .hero-cta-row .btn-light { width: auto; }
+  .hero-cta-row .text-link.light { align-self: auto; }
 }
-@media (min-width: 980px) {
+@media (min-width: 820px) {
   .hero {
-    display: grid;
-    grid-template-columns: 1fr 1.1fr;
-    min-height: 610px;
-  }
-  .hero-visual { order: 2; height: auto; min-height: 610px; }
-  .hero-copy {
-    order: 1;
-    padding: 68px 56px 68px 64px;
     display: flex;
-    flex-direction: column;
     justify-content: center;
+    min-height: 580px;
   }
-  .hero-copy h1 { font-size: 62px; margin-bottom: 16px; }
-  .hero-copy p { font-size: 14.5px; line-height: 1.72; margin-bottom: 26px; }
+  .hero-visual {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    aspect-ratio: auto;
+  }
+  .hero-visual img { object-position: right center; }
+  .hero-visual::after {
+    background: linear-gradient(
+      90deg,
+      rgba(22, 19, 16, 0.92) 0%,
+      rgba(24, 21, 18, 0.72) 34%,
+      rgba(24, 21, 18, 0.18) 58%,
+      transparent 78%
+    );
+  }
+  .hero-copy {
+    width: 100%;
+    max-width: 1380px;
+    margin: 0 auto;
+    padding: 68px 44px;
+  }
+  .hero-copy h1 { font-size: 56px; max-width: 520px; margin-bottom: 16px; }
+  .hero-copy p { font-size: 14.5px; line-height: 1.72; max-width: 440px; margin-bottom: 28px; }
+  .pillars { max-width: 440px; padding-top: 20px; }
+}
+@media (min-width: 1120px) {
+  .hero { min-height: 640px; }
+  .hero-copy h1 { font-size: 66px; max-width: 560px; }
 }
 
 /* Home Manifesto Strip */
