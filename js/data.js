@@ -127,8 +127,7 @@ const SKUS = [
     "dims": "8 × 17 × 8 cm (3.1 × 6.7 × 3.1 in)",
     "mounting": "Freestanding · Refillable pump",
     "care": "Wipe matte shell clean; rinse pump mechanism periodically.",
-    "unit_label": "Per piece",
-    "isolated_image": "assets/skus/isolated/MS-BTH-009.jpg"
+    "unit_label": "Per piece"
   },
   {
     "id": "MS-BTH-010",
@@ -157,8 +156,7 @@ const SKUS = [
     "dims": "24 × 10 × 13 cm (9.4 × 3.9 × 5.1 in)",
     "mounting": "Freestanding · Fits standard boxes",
     "care": "Wipe oiled oak dry; avoid standing water.",
-    "unit_label": "Per piece",
-    "isolated_image": "assets/skus/isolated/MS-BTH-011.jpg"
+    "unit_label": "Per piece"
   },
   {
     "id": "MS-BTH-012",
@@ -200,8 +198,7 @@ const SKUS = [
     "dims": "10 × 16 × 10 cm (3.9 × 6.3 × 3.9 in)",
     "mounting": "Freestanding · Cork seal included",
     "care": "Hand wash glass vessel; brush cork stopper dry.",
-    "unit_label": "Per piece",
-    "isolated_image": "assets/skus/isolated/MS-BTH-014.jpg"
+    "unit_label": "Per piece"
   },
   {
     "id": "MS-BTH-015",
@@ -342,8 +339,7 @@ const SKUS = [
     "dims": "13 × 22 × 13 cm (5.1 × 8.7 × 5.1 in)",
     "mounting": "Freestanding · Watertight interior",
     "care": "Hand wash glaze; ideal for dried stems or fresh branches.",
-    "unit_label": "Per piece",
-    "isolated_image": "assets/skus/isolated/MS-BTH-024.jpg"
+    "unit_label": "Per piece"
   },
   {
     "id": "MS-BTH-025",
@@ -441,8 +437,7 @@ const SKUS = [
     "dims": "Corner 30 × 6 × 22 cm · Caddy 12 × 14 × 8 cm",
     "mounting": "Zero-drill adhesive wall mount · Hardware included",
     "care": "Allow 24 hrs adhesive cure on clean dry tile.",
-    "unit_label": "Per set",
-    "isolated_image": "assets/skus/isolated/MS-BTH-031.jpg"
+    "unit_label": "Per set"
   },
   {
     "id": "MS-BTH-032",
