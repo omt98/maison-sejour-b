@@ -289,12 +289,14 @@
   const copyQuoteBtn = document.getElementById("copyQuoteBtn");
 
   let lastScrollY = window.scrollY;
+  let scrollAnchorY = window.scrollY;
   let headerHidden = false;
 
   function setHeaderHidden(hidden) {
     if (!siteHeader) return;
     headerHidden = hidden;
     siteHeader.classList.toggle("is-hidden", hidden);
+    document.body.classList.toggle("nav-is-hidden", hidden);
     const h = Math.round(headerWrap ? headerWrap.getBoundingClientRect().height : 0);
     document.documentElement.style.setProperty("--header-visible-h", hidden ? "0px" : `${h}px`);
   }
@@ -308,33 +310,56 @@
   updateHeaderHeightVar();
   window.addEventListener("resize", updateHeaderHeightVar, { passive: true });
 
-  // Auto-hide sticky top bar on scroll down; smoothly reveal on scroll up or top
+  // Asymmetric, jitter-free auto-hide navbar on scroll down; quick silky reveal on scroll up
   let scrollDirRaf = 0;
-  window.addEventListener("scroll", () => {
-    if (scrollDirRaf) return;
-    scrollDirRaf = requestAnimationFrame(() => {
-      scrollDirRaf = 0;
-      const y = Math.max(0, window.scrollY);
-      const headerH = headerWrap ? headerWrap.getBoundingClientRect().height : 96;
-      const keepShown =
-        y <= headerH ||
-        document.body.classList.contains("modal-open") ||
-        searchDrawer.classList.contains("open") ||
-        (siteHeader && siteHeader.contains(document.activeElement));
+  function handleScrollNav() {
+    scrollDirRaf = 0;
+    const maxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+    const y = Math.min(maxScroll, Math.max(0, window.scrollY));
+    const headerH = headerWrap ? headerWrap.getBoundingClientRect().height : 96;
 
-      if (keepShown) {
-        if (headerHidden) setHeaderHidden(false);
-        lastScrollY = y;
-        return;
-      }
-      const delta = y - lastScrollY;
-      if (Math.abs(delta) >= 10) {
-        if (delta > 0 && !headerHidden) setHeaderHidden(true);
-        else if (delta < 0 && headerHidden) setHeaderHidden(false);
-        lastScrollY = y;
-      }
-    });
+    if (siteHeader) siteHeader.classList.toggle("is-scrolled", y > 12);
+
+    const keepShown =
+      y <= headerH + 40 ||
+      document.body.classList.contains("modal-open") ||
+      searchDrawer.classList.contains("open") ||
+      (siteHeader && siteHeader.contains(document.activeElement));
+
+    if (keepShown) {
+      if (headerHidden) setHeaderHidden(false);
+      lastScrollY = y;
+      scrollAnchorY = y;
+      return;
+    }
+
+    // Ignore bottom rubber-band bounce on iOS/macOS
+    if (y >= maxScroll - 24 && lastScrollY >= maxScroll - 24) {
+      lastScrollY = y;
+      return;
+    }
+
+    const dir = y - lastScrollY;
+    // Reset hysteresis anchor whenever direction reverses
+    if ((dir > 0 && lastScrollY < scrollAnchorY) || (dir < 0 && lastScrollY > scrollAnchorY)) {
+      scrollAnchorY = lastScrollY;
+    }
+    const travel = y - scrollAnchorY;
+
+    if (travel >= 28 && !headerHidden) {
+      setHeaderHidden(true);
+      scrollAnchorY = y;
+    } else if (travel <= -8 && headerHidden) {
+      setHeaderHidden(false);
+      scrollAnchorY = y;
+    }
+    lastScrollY = y;
+  }
+
+  window.addEventListener("scroll", () => {
+    if (!scrollDirRaf) scrollDirRaf = requestAnimationFrame(handleScrollNav);
   }, { passive: true });
+  handleScrollNav();
 
   if (siteHeader) {
     siteHeader.addEventListener("focusin", () => {
