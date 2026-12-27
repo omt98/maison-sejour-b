@@ -288,10 +288,12 @@
   const checkoutBtn = document.getElementById("checkoutBtn");
   const copyQuoteBtn = document.getElementById("copyQuoteBtn");
 
-  // 1:1 scroll-linked top bar: translates pixel-for-pixel with scroll speed
+  // 1:1 scroll-linked top bar with clean settle-snap (never rests partially visible)
   let lastScrollY = Math.max(0, window.scrollY);
+  let lastScrollDir = 0; // 1 = scrolling down, -1 = scrolling up
   let navOffset = 0; // 0 (fully visible) .. headerH (fully tucked above viewport)
   let headerH = Math.round(headerWrap ? headerWrap.getBoundingClientRect().height : 96);
+  let snapTimer = 0;
 
   function applyNavOffset(offset, snap = false) {
     navOffset = Math.max(0, Math.min(headerH, offset));
@@ -302,6 +304,26 @@
       siteHeader.classList.toggle("is-snapping", snap);
       siteHeader.classList.toggle("is-fully-hidden", navOffset >= headerH - 0.5);
     }
+    document.body.classList.toggle("nav-is-snapping", snap);
+  }
+
+  function snapNavIfPartial() {
+    clearTimeout(snapTimer);
+    if (navOffset <= 0.5 || navOffset >= headerH - 0.5) return;
+    const y = Math.max(0, window.scrollY);
+    if (y <= 12) {
+      applyNavOffset(0, true);
+      return;
+    }
+    // Snap completely hidden or completely visible — never rest half-clipped
+    const shouldHide =
+      navOffset >= headerH * 0.5 || (lastScrollDir > 0 && navOffset >= headerH * 0.28);
+    applyNavOffset(shouldHide ? headerH : 0, true);
+  }
+
+  function scheduleNavSnap() {
+    clearTimeout(snapTimer);
+    snapTimer = setTimeout(snapNavIfPartial, 120);
   }
 
   function updateHeaderHeightVar() {
@@ -341,24 +363,29 @@
       (siteHeader && siteHeader.contains(document.activeElement));
 
     if (forceVisible) {
+      clearTimeout(snapTimer);
       if (navOffset !== 0) applyNavOffset(0, true);
       return;
     }
 
     if (y <= 0) {
+      clearTimeout(snapTimer);
       applyNavOffset(0, false);
       return;
     }
 
-    // Track scroll delta directly 1:1 (positive = hide upward, negative = reveal downward)
+    // Track scroll delta directly 1:1, then snap to fully open or fully hidden on pause
     if (delta !== 0) {
+      lastScrollDir = delta > 0 ? 1 : -1;
       applyNavOffset(navOffset + delta, false);
+      scheduleNavSnap();
     }
   }
 
   window.addEventListener("scroll", () => {
     if (!scrollDirRaf) scrollDirRaf = requestAnimationFrame(handleScrollNav);
   }, { passive: true });
+  window.addEventListener("scrollend", snapNavIfPartial, { passive: true });
   handleScrollNav();
 
   if (siteHeader) {

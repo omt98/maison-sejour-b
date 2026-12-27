@@ -166,8 +166,14 @@ img.fade-img.is-loaded { opacity: 1; }
   box-shadow: 0 8px 24px rgba(28, 25, 23, 0.06);
   border-bottom-color: rgba(213, 201, 186, 0.85);
 }
+body.nav-is-snapping .jump-strip,
+body.nav-is-snapping .objects-toolbar-wrap {
+  transition: top 220ms cubic-bezier(0.16, 1, 0.3, 1);
+}
 @media (prefers-reduced-motion: reduce) {
-  #siteHeader.is-snapping { transition: none !important; }
+  #siteHeader.is-snapping,
+  body.nav-is-snapping .jump-strip,
+  body.nav-is-snapping .objects-toolbar-wrap { transition: none !important; }
 }
 .nav {
   display: flex;
