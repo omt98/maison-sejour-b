@@ -27,10 +27,6 @@
 
     <section class="match-layout">
       <div class="container">
-        <div class="match-explainer">
-          <strong>How this works:</strong> Changing either option below updates your recommended Suite and runner-up alternative live — both offered at flat package pricing.
-        </div>
-
         <div class="match-step">
           <span class="match-step-label">Step 1 · Your Tile &amp; Vanity Tone</span>
           <div id="toneOptions" class="match-options four-col"></div>
@@ -39,6 +35,10 @@
         <div class="match-step">
           <span class="match-step-label">Step 2 · Your Property &amp; Stay Profile</span>
           <div id="stayOptions" class="match-options three-col"></div>
+        </div>
+
+        <div class="mobile-see-match-wrap">
+          <button id="seeMatchBtn" type="button" class="btn-outline">See Recommended Pairing &darr;</button>
         </div>
 
         <div id="matchResultMount"></div>
@@ -171,6 +171,13 @@
       renderControls();
       renderResult();
       MS.onCartChange(renderResult);
+
+      const seeMatchBtn = document.getElementById("seeMatchBtn");
+      if (seeMatchBtn) {
+        seeMatchBtn.onclick = () => {
+          resultMount.scrollIntoView({ behavior: "smooth", block: "start" });
+        };
+      }
     })();
   </script>
 </body>

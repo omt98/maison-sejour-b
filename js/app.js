@@ -214,7 +214,7 @@
             <div id="multiplierBar" class="multiplier-bar" style="display:none;">
               <div class="multiplier-copy">
                 <strong>Scale for multiple bathrooms</strong>
-                <span>Multiply every item qty in one tap</span>
+                <span>Multiply current quantities</span>
               </div>
               <div class="multiplier-controls">
                 <div class="qty-mini light">
@@ -222,7 +222,11 @@
                   <span id="multDisplay" class="qty-val">2</span>
                   <button id="incMult" type="button" aria-label="Increase multiplier">+</button>
                 </div>
-                <button id="applyMultBtn" class="apply-mult-btn" type="button">Multiply</button>
+                <button id="applyMultBtn" class="apply-mult-btn" type="button">Apply &times;2</button>
+              </div>
+              <div class="mult-preview">
+                <span>After applying</span>
+                <strong id="multPreviewTotal">EGP 0</strong>
               </div>
             </div>
             <div class="cart-scroll">
@@ -237,9 +241,9 @@
                 <span style="font-size:11px;letter-spacing:0.1em;text-transform:uppercase;color:var(--taupe);">Subtotal</span>
                 <span id="cartGrandTotal" class="serif" style="font-size:30px;font-weight:600;">EGP 0</span>
               </div>
-              <p class="reassurance-line">Cairo, North Coast &amp; El Gouna delivery · No minimum order</p>
+              <p class="reassurance-line">Cairo, North Coast &amp; El Gouna · Lead time confirmed per quote</p>
               <div class="action-stack">
-                <button id="checkoutBtn" class="checkout-btn" type="button">Proceed to Checkout (Demo)</button>
+                <button id="checkoutBtn" class="checkout-btn" type="button">Prepare Quote / Order Request</button>
                 <button id="copyQuoteBtn" class="copy-link-btn" type="button">Copy Cart Summary</button>
               </div>
             </div>
@@ -274,6 +278,9 @@
   const clearCartBtn = document.getElementById("clearCartBtn");
   const multiplierBar = document.getElementById("multiplierBar");
   const multDisplay = document.getElementById("multDisplay");
+  const applyMultBtn = document.getElementById("applyMultBtn");
+  const multPreviewTotal = document.getElementById("multPreviewTotal");
+  let quoteFormOpen = false;
   const cartFooter = document.getElementById("cartFooter");
   const cartGrandTotal = document.getElementById("cartGrandTotal");
   const cartSavingsRow = document.getElementById("cartSavingsRow");
@@ -544,27 +551,98 @@
     const count = getTotalItemCount();
     cartItemCountLabel.textContent = `${count} item${count === 1 ? "" : "s"}`;
     clearCartBtn.style.display = entries.length ? "inline" : "none";
-    multiplierBar.style.display = entries.length ? "flex" : "none";
+    multiplierBar.style.display = (entries.length && !quoteFormOpen && !checkoutDoneRef) ? "flex" : "none";
     multDisplay.textContent = multiplierValue;
+    if (applyMultBtn) applyMultBtn.textContent = `Apply ×${multiplierValue}`;
+    if (multPreviewTotal) multPreviewTotal.textContent = `EGP ${(getCartSubtotal() * multiplierValue).toLocaleString()} (×${multiplierValue})`;
+
+    if (quoteFormOpen && !checkoutDoneRef) {
+      cartFooter.style.display = "none";
+      cartItems.innerHTML = `
+        <form id="quoteRequestForm" class="quote-form">
+          <div>
+            <h3>Quote / Order Request</h3>
+            <p class="qf-sub">Add a few details to generate a clean, copy-ready summary for our team.</p>
+          </div>
+          <div class="qf-field">
+            <label for="qfName">Name or Property</label>
+            <input id="qfName" type="text" placeholder="e.g. Nadia · Zamalek Loft (4 baths)" />
+          </div>
+          <div class="qf-field">
+            <label for="qfArea">Delivery Area</label>
+            <select id="qfArea">
+              <option>Greater Cairo</option>
+              <option>North Coast (Sahel)</option>
+              <option>El Gouna / Red Sea</option>
+              <option>Other / Multiple Locations</option>
+            </select>
+          </div>
+          <div class="qf-field">
+            <label for="qfNotes">Notes (Optional)</label>
+            <textarea id="qfNotes" placeholder="Preferred delivery window, room labels, or invoice needs..."></textarea>
+          </div>
+          <div class="qf-actions">
+            <button type="submit" class="checkout-btn">Generate Order Request</button>
+            <button type="button" id="qfBackBtn" class="copy-link-btn">&larr; Back to Cart</button>
+          </div>
+        </form>
+      `;
+      cartItems.querySelector("#qfBackBtn").onclick = () => { quoteFormOpen = false; renderCart(); };
+      cartItems.querySelector("#quoteRequestForm").onsubmit = e => {
+        e.preventDefault();
+        const name = cartItems.querySelector("#qfName").value.trim() || "Guest Inquiry";
+        const area = cartItems.querySelector("#qfArea").value;
+        const notes = cartItems.querySelector("#qfNotes").value.trim();
+        const ref = `MS-${Math.floor(1000 + Math.random() * 9000)}`;
+        const summary = [
+          `MAISON SÉJOUR — QUOTE REQUEST (${ref})`,
+          `Property / Contact: ${name}`,
+          `Delivery Area: ${area}`,
+          ...(notes ? [`Notes: ${notes}`] : []),
+          "",
+          buildSummaryText(),
+        ].join("\n");
+        checkoutDoneRef = ref;
+        checkoutSnapshot = { totalItems: getTotalItemCount(), totalAmount: getCartSubtotal(), summary };
+        quoteFormOpen = false;
+        renderCart();
+      };
+      return;
+    }
 
     if (checkoutDoneRef && checkoutSnapshot) {
       cartFooter.style.display = "none";
+      const hasSummary = Boolean(checkoutSnapshot.summary);
       cartItems.innerHTML = `
         <div class="checkout-confirm">
           <div class="checkout-confirm-badge">✓</div>
-          <h3 style="margin:0 0 6px;font-size:26px;">Demo Order Received</h3>
+          <h3 style="margin:0 0 6px;font-size:26px;">Request Ready to Send</h3>
           <div class="checkout-ref">Ref ${checkoutDoneRef}</div>
-          <p style="font-size:13px;color:var(--taupe);line-height:1.55;margin:0 0 16px;">
+          <p style="font-size:13px;color:var(--taupe);line-height:1.55;margin:0 0 12px;">
             <strong>${checkoutSnapshot.totalItems} item${checkoutSnapshot.totalItems === 1 ? "" : "s"}</strong> ·
-            <strong>EGP ${checkoutSnapshot.totalAmount.toLocaleString()}</strong><br />
-            Preview checkout flow — no payment was charged.
+            <strong>EGP ${checkoutSnapshot.totalAmount.toLocaleString()}</strong>
           </p>
-          <button id="continueAfterDemoBtn" class="btn-primary" type="button" style="width:100%;">Continue Browsing</button>
+          ${hasSummary ? `<div class="qf-summary-box" style="text-align:left;margin-bottom:14px;">${escHtml(checkoutSnapshot.summary)}</div>` : ""}
+          <div class="qf-actions">
+            ${hasSummary ? `<button id="copyReqSummaryBtn" class="checkout-btn" type="button">Copy Request Summary</button>` : ""}
+            <button id="continueAfterDemoBtn" class="btn-outline" type="button" style="width:100%;">Continue Browsing</button>
+          </div>
         </div>
       `;
+      const copyBtn = cartItems.querySelector("#copyReqSummaryBtn");
+      if (copyBtn) {
+        copyBtn.onclick = () => {
+          const text = checkoutSnapshot.summary;
+          const ok = () => { copyBtn.textContent = "Copied ✓"; };
+          const fail = () => { if (fallbackCopyText(text)) ok(); };
+          if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(ok, fail);
+          else fail();
+        };
+      }
       cartItems.querySelector("#continueAfterDemoBtn").onclick = () => {
         checkoutDoneRef = null;
         checkoutSnapshot = null;
+        quoteFormOpen = false;
         closeModal(estimatorModal);
       };
       return;
@@ -594,7 +672,7 @@
         <div class="cart-row-top">
           ${e.image ? thumbPictureHtml(e.image, e.name, 54, "cart-row-thumb") : ""}
           <div class="cart-row-info">
-            <div style="font-size:9.5px;letter-spacing:0.1em;text-transform:uppercase;color:var(--brass-deep);font-weight:700;">${escHtml(e.type)} · ${escHtml(e.id)}</div>
+            <div style="font-size:11px;letter-spacing:0.08em;text-transform:uppercase;color:var(--brass-deep);font-weight:700;">${escHtml(e.type)} · ${escHtml(e.id)}</div>
             <div style="font-size:13.5px;font-weight:600;line-height:1.3;">${escHtml(e.name)}</div>
             <div style="font-size:11.5px;color:var(--taupe);margin-top:2px;">EGP ${e.price.toLocaleString()} each</div>
           </div>
@@ -653,22 +731,23 @@
   estimatorModal.onclick = e => { if (e.target === estimatorModal) closeModal(estimatorModal); };
 
   document.getElementById("decMult").onclick = () => {
-    if (multiplierValue > 2) { multiplierValue--; multDisplay.textContent = multiplierValue; }
+    if (multiplierValue > 2) { multiplierValue--; renderCart(); }
   };
   document.getElementById("incMult").onclick = () => {
-    if (multiplierValue < 50) { multiplierValue++; multDisplay.textContent = multiplierValue; }
+    if (multiplierValue < 50) { multiplierValue++; renderCart(); }
   };
   document.getElementById("applyMultBtn").onclick = () => {
     if (!cart.size) return;
     checkoutDoneRef = null;
     cart.forEach(item => { item.qty = Math.min(999, item.qty * multiplierValue); });
     notifyCartChange();
-    showToast(`Scaled cart ×${multiplierValue} bathrooms`);
+    showToast(`Scaled quantities ×${multiplierValue}`);
   };
   clearCartBtn.onclick = () => {
     if (!cart.size) return;
     const backup = Array.from(cart.entries()).map(([k, v]) => [k, { ...v }]);
     cart.clear();
+    quoteFormOpen = false;
     checkoutDoneRef = null;
     checkoutSnapshot = null;
     notifyCartChange();
@@ -681,10 +760,9 @@
   };
   checkoutBtn.onclick = () => {
     if (!cart.size) return;
-    checkoutDoneRef = `MS-${Math.floor(1000 + Math.random() * 9000)}`;
-    checkoutSnapshot = { totalItems: getTotalItemCount(), totalAmount: getCartSubtotal() };
-    cart.clear();
-    notifyCartChange();
+    quoteFormOpen = true;
+    checkoutDoneRef = null;
+    renderCart();
   };
   copyQuoteBtn.onclick = () => {
     if (!cart.size) return;

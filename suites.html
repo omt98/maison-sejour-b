@@ -86,11 +86,11 @@
             <button type="button" class="piece-row" data-sku="${obj.id}">
               ${thumbPictureHtml(obj.image, obj.name, 56)}
               <div class="piece-row-info">
-                <div class="piece-row-sku">${obj.id} · ${escHtml(obj.pieces)}</div>
                 <div class="piece-row-name">${escHtml(obj.name)}</div>
-                <div class="piece-row-mat">${escHtml(obj.dims || obj.material)}</div>
+                <div class="piece-row-sub">${escHtml(obj.pieces)} · ${escHtml(obj.dims || obj.material)}</div>
+                <div class="piece-row-sku-muted">${obj.id}</div>
               </div>
-              <div style="font-size:10px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;opacity:0.65;white-space:nowrap;">Specs &rarr;</div>
+              <div style="font-size:11px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;opacity:0.7;white-space:nowrap;">Specs &rarr;</div>
             </button>
           `;
         }).join("");
@@ -128,8 +128,13 @@
                 </div>
               </div>
               <div class="suite-breakdown-block">
-                <div class="suite-breakdown-title">Included in ${escHtml(kit.roman)} — Tap any piece for dimensions &amp; placement specs</div>
-                <div class="suite-pieces-grid">${piecesHtml}</div>
+                <details class="suite-pieces-details"${window.innerWidth >= 640 ? " open" : ""}>
+                  <summary>
+                    <span class="suite-breakdown-title">Included in ${escHtml(kit.roman)} (${kit.sku_ids.length} pieces)</span>
+                    <span class="suite-pieces-toggle-icon" aria-hidden="true"></span>
+                  </summary>
+                  <div class="suite-pieces-grid">${piecesHtml}</div>
+                </details>
               </div>
             </div>
           </section>
