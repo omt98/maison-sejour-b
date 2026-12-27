@@ -288,60 +288,36 @@
   const checkoutBtn = document.getElementById("checkoutBtn");
   const copyQuoteBtn = document.getElementById("copyQuoteBtn");
 
-  // 1:1 scroll-linked top bar with clean settle-snap (never rests partially visible)
+  // Direction-triggered fixed header: single GPU slide, 100% open or 100% hidden
   let lastScrollY = Math.max(0, window.scrollY);
-  let lastScrollDir = 0; // 1 = scrolling down, -1 = scrolling up
-  let navOffset = 0; // 0 (fully visible) .. headerH (fully tucked above viewport)
   let headerH = Math.round(headerWrap ? headerWrap.getBoundingClientRect().height : 96);
-  let snapTimer = 0;
+  let navHidden = false;
+  let scrollAccum = 0;
 
-  function applyNavOffset(offset, snap = false) {
-    navOffset = Math.max(0, Math.min(headerH, offset));
-    const root = document.documentElement.style;
-    root.setProperty("--nav-offset", `${navOffset}px`);
-    root.setProperty("--header-visible-h", `${Math.max(0, headerH - navOffset)}px`);
-    if (siteHeader) {
-      siteHeader.classList.toggle("is-snapping", snap);
-      siteHeader.classList.toggle("is-fully-hidden", navOffset >= headerH - 0.5);
-    }
-    document.body.classList.toggle("nav-is-snapping", snap);
-  }
+  const heroStage = document.getElementById("heroStage");
+  const heroCopyTrack = heroStage ? heroStage.querySelector(".hero-copy-track") : null;
+  let heroTrackH = heroCopyTrack ? heroCopyTrack.offsetHeight : 0;
 
-  function snapNavIfPartial() {
-    clearTimeout(snapTimer);
-    if (navOffset <= 0.5 || navOffset >= headerH - 0.5) return;
-    const y = Math.max(0, window.scrollY);
-    if (y <= 12) {
-      applyNavOffset(0, true);
-      return;
-    }
-    // Snap completely hidden or completely visible — never rest half-clipped
-    const shouldHide =
-      navOffset >= headerH * 0.5 || (lastScrollDir > 0 && navOffset >= headerH * 0.28);
-    applyNavOffset(shouldHide ? headerH : 0, true);
-  }
-
-  function scheduleNavSnap() {
-    clearTimeout(snapTimer);
-    snapTimer = setTimeout(snapNavIfPartial, 120);
+  function setNavHidden(hidden) {
+    if (navHidden === hidden) return;
+    navHidden = hidden;
+    if (siteHeader) siteHeader.classList.toggle("is-hidden", hidden);
+    document.body.classList.toggle("nav-is-hidden", hidden);
   }
 
   function updateHeaderHeightVar() {
     if (!headerWrap) return;
     headerH = Math.round(headerWrap.getBoundingClientRect().height);
     document.documentElement.style.setProperty("--header-h", `${headerH}px`);
-    applyNavOffset(Math.min(navOffset, headerH), false);
+    if (heroCopyTrack) heroTrackH = heroCopyTrack.offsetHeight;
   }
   updateHeaderHeightVar();
   window.addEventListener("resize", updateHeaderHeightVar, { passive: true });
 
-  const heroStage = document.getElementById("heroStage");
-  const heroCopyTrack = heroStage ? heroStage.querySelector(".hero-copy-track") : null;
   function updateHeroProgress() {
     if (!heroStage) return;
     const rect = heroStage.getBoundingClientRect();
-    const trackH = heroCopyTrack ? heroCopyTrack.offsetHeight : heroStage.offsetHeight;
-    const scrollable = Math.max(1, trackH * 0.82);
+    const scrollable = Math.max(1, (heroTrackH || heroStage.offsetHeight) * 0.82);
     const p = Math.max(0, Math.min(1, -rect.top / scrollable));
     heroStage.style.setProperty("--hero-p", p.toFixed(4));
   }
@@ -349,8 +325,7 @@
   let scrollDirRaf = 0;
   function handleScrollNav() {
     scrollDirRaf = 0;
-    const maxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
-    const y = Math.min(maxScroll, Math.max(0, window.scrollY));
+    const y = Math.max(0, window.scrollY);
     const delta = y - lastScrollY;
     lastScrollY = y;
 
@@ -362,36 +337,36 @@
       searchDrawer.classList.contains("open") ||
       (siteHeader && siteHeader.contains(document.activeElement));
 
-    if (forceVisible) {
-      clearTimeout(snapTimer);
-      if (navOffset !== 0) applyNavOffset(0, true);
+    if (forceVisible || y <= 16) {
+      scrollAccum = 0;
+      setNavHidden(false);
       return;
     }
 
-    if (y <= 0) {
-      clearTimeout(snapTimer);
-      applyNavOffset(0, false);
-      return;
-    }
+    if (delta === 0) return;
 
-    // Track scroll delta directly 1:1, then snap to fully open or fully hidden on pause
-    if (delta !== 0) {
-      lastScrollDir = delta > 0 ? 1 : -1;
-      applyNavOffset(navOffset + delta, false);
-      scheduleNavSnap();
+    // Reset accumulator on direction reversal for crisp hysteresis
+    if ((delta > 0 && scrollAccum < 0) || (delta < 0 && scrollAccum > 0)) {
+      scrollAccum = 0;
+    }
+    scrollAccum += delta;
+
+    if (scrollAccum >= 12 && y > headerH) {
+      setNavHidden(true);
+      scrollAccum = 0;
+    } else if (scrollAccum <= -8) {
+      setNavHidden(false);
+      scrollAccum = 0;
     }
   }
 
   window.addEventListener("scroll", () => {
     if (!scrollDirRaf) scrollDirRaf = requestAnimationFrame(handleScrollNav);
   }, { passive: true });
-  window.addEventListener("scrollend", snapNavIfPartial, { passive: true });
   handleScrollNav();
 
   if (siteHeader) {
-    siteHeader.addEventListener("focusin", () => {
-      if (navOffset > 0) applyNavOffset(0, true);
-    });
+    siteHeader.addEventListener("focusin", () => setNavHidden(false));
   }
 
   function dismissToast() {
