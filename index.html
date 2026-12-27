@@ -11,7 +11,7 @@
   <link rel="preload" as="image" type="image/webp" href="assets/suites/hero_campaign.webp" imagesrcset="assets/suites/hero_campaign-768.webp 768w, assets/suites/hero_campaign.webp 1344w" imagesizes="100vw" fetchpriority="high" />
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" onload="this.onload=null;this.rel='stylesheet'" />
   <noscript><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" /></noscript>
-  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="stylesheet" href="css/styles.css?v=20261227e" />
 </head>
 <body data-page="home">
   <a class="skip-link" href="#mainContent">Skip to content</a>
@@ -51,7 +51,7 @@
 
       <!-- Smooth Curtain Transition glides directly over the pinned hero -->
       <div class="manifesto-curtain">
-        <section class="manifesto">
+        <section class="manifesto ms-reveal">
           <div class="eyebrow">The Maison Séjour Standard</div>
           <h2>The bathroom is where guests quietly measure the care of an entire stay.</h2>
           <p>
@@ -115,13 +115,13 @@
     <section class="utility-pair-section" aria-label="Guidance and Hospitality Trade">
       <div class="container">
         <div class="utility-pair-grid">
-          <a class="utility-panel sage-panel" href="match.html">
+          <a class="utility-panel sage-panel ms-reveal" href="match.html">
             <div class="eyebrow">Recommended Pairing Guide</div>
             <h3>Style Match</h3>
             <p>Pick your tile tone and stay type to compare our top two Suite pairings side by side before choosing.</p>
             <span class="text-link light">Open Style Match &rarr;</span>
           </a>
-          <a class="utility-panel" href="trade.html">
+          <a class="utility-panel ms-reveal" style="--reveal-delay:70ms;" href="trade.html">
             <div class="eyebrow">Hospitality, Airbnb &amp; Bulk Orders</div>
             <h3>Trade Program</h3>
             <p>Multi-bathroom scaling, room-labeled delivery across Cairo, North Coast &amp; El Gouna, and flexible replenishment.</p>
@@ -134,25 +134,26 @@
 
   <div id="siteFooter"></div>
 
-  <script src="js/data.js"></script>
-  <script src="js/app.js"></script>
+  <script src="js/data.js?v=20261227e"></script>
+  <script src="js/app.js?v=20261227e"></script>
   <script>
     (function initHome() {
       const list = document.getElementById("homeChapterIndex");
-      list.innerHTML = CHAPTERS.map(ch => {
+      list.innerHTML = CHAPTERS.map((ch, idx) => {
         const count = SKUS.filter(s => s.collection === ch.id).length;
         return `
-          <a class="chapter-index-row" href="objects.html?category=${ch.id}">
+          <a class="chapter-index-row ms-reveal" style="--reveal-delay:${idx * 50}ms;" href="objects.html?category=${ch.id}">
             <span class="chapter-index-num">${ch.numeral}</span>
             <div>
               <div class="chapter-index-title">${escHtml(ch.short)}</div>
               <div class="chapter-index-sub">${escHtml(ch.subtitle)}</div>
             </div>
-            <span class="chapter-index-meta">${count} Objects &rarr;</span>
+            <span class="chapter-index-meta">${count} Objects <span class="chapter-index-arrow" aria-hidden="true">&rarr;</span></span>
           </a>
         `;
       }).join("");
       wireLoadedImages(document);
+      MS.observeReveals(list);
     })();
   </script>
 </body>

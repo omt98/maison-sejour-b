@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" onload="this.onload=null;this.rel='stylesheet'" />
   <noscript><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" /></noscript>
-  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="stylesheet" href="css/styles.css?v=20261227e" />
 </head>
 <body data-page="objects">
   <a class="skip-link" href="#mainContent">Skip to content</a>
@@ -48,8 +48,8 @@
 
   <div id="siteFooter"></div>
 
-  <script src="js/data.js"></script>
-  <script src="js/app.js"></script>
+  <script src="js/data.js?v=20261227e"></script>
+  <script src="js/app.js?v=20261227e"></script>
   <script>
     (function initObjects() {
       const categoryTabs = document.getElementById("categoryTabs");
@@ -107,6 +107,13 @@
         categoryTabs.innerHTML = buttons.map(b =>
           `<button type="button" class="cat-tab${activeCategory === b.id ? " active" : ""}${hasQ ? " search-muted" : ""}" data-cat="${b.id}">${escHtml(b.label)}</button>`
         ).join("");
+        const activeTabEl = categoryTabs.querySelector(".cat-tab.active");
+        if (activeTabEl && activeCategory !== "all" && categoryTabs.scrollWidth > categoryTabs.clientWidth) {
+          requestAnimationFrame(() => {
+            const targetLeft = activeTabEl.offsetLeft - (categoryTabs.clientWidth - activeTabEl.offsetWidth) / 2;
+            categoryTabs.scrollLeft = Math.max(0, targetLeft);
+          });
+        }
         categoryTabs.querySelectorAll(".cat-tab").forEach(btn => {
           btn.onclick = () => {
             activeCategory = btn.dataset.cat;
@@ -167,9 +174,10 @@
         }
       }
 
-      function buildCard(obj) {
+      function buildCard(obj, idx = 0) {
         const card = document.createElement("article");
-        card.className = "obj-card";
+        card.className = "obj-card ms-reveal";
+        if (idx < 6) card.style.setProperty("--reveal-delay", `${idx * 45}ms`);
         card.dataset.skuId = obj.id;
         card.dataset.view = "context";
         card.tabIndex = 0;
@@ -240,7 +248,7 @@
           wrap.style.paddingTop = "28px";
           const grid = document.createElement("div");
           grid.className = "obj-grid";
-          list.forEach(obj => grid.appendChild(buildCard(obj)));
+          list.forEach((obj, i) => grid.appendChild(buildCard(obj, i)));
           wrap.appendChild(grid);
           chaptersRoot.appendChild(wrap);
         } else {
@@ -261,7 +269,7 @@
               <div class="chapter-opener-media img-shell${ch.tone === "umber" ? " dark-shell" : ""}">
                 ${pictureHtml(ch.banner, ch.title, { width: ch.banner_w, height: ch.banner_h, lazy: idx > 0 })}
               </div>
-              <div class="chapter-opener-copy">
+              <div class="chapter-opener-copy ms-reveal">
                 <span class="chapter-numeral-bg" aria-hidden="true">${ch.numeral}</span>
                 <div class="eyebrow">${escHtml(ch.roman)} · ${list.length} Object${list.length === 1 ? "" : "s"}</div>
                 <h2>${escHtml(ch.title)}</h2>
@@ -274,7 +282,7 @@
             wrap.className = "container";
             const grid = document.createElement("div");
             grid.className = "obj-grid";
-            list.forEach(obj => grid.appendChild(buildCard(obj)));
+            list.forEach((obj, i) => grid.appendChild(buildCard(obj, i)));
             wrap.appendChild(grid);
             sec.appendChild(wrap);
             chaptersRoot.appendChild(sec);
@@ -335,6 +343,7 @@
         }
 
         wireLoadedImages(chaptersRoot);
+        MS.observeReveals(chaptersRoot);
       }
 
       function syncCardCartStates() {

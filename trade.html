@@ -10,105 +10,143 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" onload="this.onload=null;this.rel='stylesheet'" />
   <noscript><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" /></noscript>
-  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="preload" as="image" type="image/webp" href="assets/suites/cover_hero.webp" media="(max-width: 767px)" imagesrcset="assets/suites/cover_hero-640.webp 640w, assets/suites/cover_hero.webp 864w" imagesizes="100vw" fetchpriority="high" />
+  <link rel="preload" as="image" type="image/webp" href="assets/suites/scent_botanical.webp" media="(min-width: 768px)" fetchpriority="high" />
+  <link rel="stylesheet" href="css/styles.css?v=20261227e" />
 </head>
 <body data-page="trade">
   <a class="skip-link" href="#mainContent">Skip to content</a>
   <div id="siteHeader"></div>
 
   <main id="mainContent">
-    <section class="page-hero">
-      <div class="container">
-        <div class="eyebrow">Hospitality, Airbnb &amp; Bulk Orders</div>
-        <h1>Maison Séjour Trade</h1>
-        <p>Built for hosts, boutique hotels, and property managers furnishing multiple bathrooms. Flat package pricing, easy replenishment, and consolidated delivery with no minimum order.</p>
+    <section class="trade-hero">
+      <div class="trade-hero-media" aria-hidden="true">
+        <picture>
+          <source media="(min-width: 768px)" type="image/webp" srcset="assets/suites/scent_botanical.webp" />
+          <source media="(min-width: 768px)" type="image/jpeg" srcset="assets/suites/scent_botanical.jpg" />
+          <source type="image/webp" srcset="assets/suites/cover_hero-640.webp 640w, assets/suites/cover_hero.webp 864w" sizes="100vw" />
+          <img src="assets/suites/cover_hero.jpg" alt="" width="864" height="1152" fetchpriority="high" decoding="sync" />
+        </picture>
       </div>
-    </section>
-
-    <section class="container">
-      <div class="trade-grid">
-        <div class="trade-pillar-card">
-          <div class="num">01</div>
-          <h3>Flat Package Pricing</h3>
-          <p>Turnkey Suites ship at one predictable all-in price per bathroom — simplifying budgets across single listings or multi-property rollouts.</p>
-        </div>
-        <div class="trade-pillar-card">
-          <div class="num">02</div>
-          <h3>Turnover-Ready Selection</h3>
-          <p>Pieces are vetted for daily cleaning, humid coastal climates, and easy restyling between guest check-outs. Care notes live inside every product spec view.</p>
-        </div>
-        <div class="trade-pillar-card">
-          <div class="num">03</div>
-          <h3>One-Tap Portfolio Scaling</h3>
-          <p>Furnishing 4 apartments or 20 villas? Open your Cart Drawer and use the multi-bathroom multiplier to scale any Suite or object order in seconds.</p>
+      <div class="trade-hero-scrim" aria-hidden="true"></div>
+      <div class="trade-hero-copy">
+        <div class="container">
+          <div class="eyebrow light">Hospitality, Airbnb &amp; Bulk Orders</div>
+          <h1>Maison Séjour Trade</h1>
+          <p>Built for hosts, boutique hotels, and property managers furnishing multiple bathrooms. Flat package pricing, easy replenishment, and consolidated delivery with no minimum order.</p>
         </div>
       </div>
     </section>
 
-    <section class="trade-terms-band" aria-label="Commercial terms overview">
-      <div class="container">
-        <div class="eyebrow">Key Trade Answers</div>
-        <h2 style="font-size:32px;margin:0 0 22px;">What Property Managers Ask First</h2>
-        <div class="trade-terms-grid">
-          <div class="trade-term-card">
-            <div class="eyebrow">Lead Time</div>
-            <strong>Confirmed per quote</strong>
-            <p>Delivery windows across Cairo, North Coast &amp; El Gouna are confirmed before dispatch.</p>
+    <div class="trade-threshold">
+      <section class="container">
+        <div class="trade-grid">
+          <div class="trade-pillar-card ms-reveal">
+            <div class="num">01</div>
+            <h3>Flat Package Pricing</h3>
+            <p>Turnkey Suites ship at one predictable all-in price per bathroom — simplifying budgets across single listings or multi-property rollouts.</p>
           </div>
-          <div class="trade-term-card">
-            <div class="eyebrow">Volume Tiers</div>
-            <strong>5+ &amp; 10+ Bathrooms</strong>
-            <p>Custom portfolio pricing is available on multi-unit orders — share your unit count in the Cart quote request.</p>
+          <div class="trade-pillar-card ms-reveal" style="--reveal-delay:60ms;">
+            <div class="num">02</div>
+            <h3>Turnover-Ready Selection</h3>
+            <p>Pieces are vetted for daily cleaning, humid coastal climates, and easy restyling between guest check-outs. Care notes live inside every product spec view.</p>
           </div>
-          <div class="trade-term-card">
-            <div class="eyebrow">Transit Care</div>
-            <strong>Breakage Protection</strong>
-            <p>Fragile stone, porcelain, and glass pieces are individually cushioned; damaged arrivals are replaced promptly.</p>
-          </div>
-          <div class="trade-term-card">
-            <div class="eyebrow">Billing</div>
-            <strong>Itemized Invoices</strong>
-            <p>Clean order summaries and invoice documentation provided for hospitality and management accounting.</p>
+          <div class="trade-pillar-card ms-reveal" style="--reveal-delay:120ms;">
+            <div class="num">03</div>
+            <h3>One-Tap Portfolio Scaling</h3>
+            <p>Furnishing 4 apartments or 20 villas? Open your Cart Drawer and use the multi-bathroom multiplier to scale any Suite or object order in seconds.</p>
           </div>
         </div>
-      </div>
-    </section>
+      </section>
 
-    <section class="delivery-band">
-      <div class="container">
-        <div class="eyebrow light">Regional Fulfillment</div>
-        <h2 style="font-size:36px;margin:0 0 28px;color:var(--alabaster);">Delivery Across Egypt's Premier Stay Markets</h2>
-        <div class="delivery-grid">
-          <div class="delivery-item">
-            <h3>Greater Cairo</h3>
-            <p>Direct delivery for Zamalek, Maadi, New Cairo, Sheikh Zayed, and Heliopolis units with careful protective wrapping for fragile pieces.</p>
-          </div>
-          <div class="delivery-item">
-            <h3>North Coast (Sahel)</h3>
-            <p>Seasonal villa replenishment across Hacienda, Marassi, Almaza, and neighboring compounds — packed neatly by bathroom.</p>
-          </div>
-          <div class="delivery-item">
-            <h3>El Gouna &amp; Red Sea</h3>
-            <p>Consolidated shipping for boutique properties and multi-unit operators, labeled per room so housekeeping can stage straight from the box.</p>
+      <section class="trade-terms-band" aria-label="Commercial terms overview">
+        <div class="container">
+          <div class="eyebrow">Key Trade Answers</div>
+          <h2 style="font-size:32px;margin:0 0 22px;">What Property Managers Ask First</h2>
+          <div class="trade-terms-grid">
+            <div class="trade-term-card ms-reveal">
+              <div class="eyebrow">Lead Time</div>
+              <strong>Confirmed per quote</strong>
+              <p>Delivery windows across Cairo, North Coast &amp; El Gouna are confirmed before dispatch.</p>
+            </div>
+            <div class="trade-term-card ms-reveal" style="--reveal-delay:50ms;">
+              <div class="eyebrow">Volume Tiers</div>
+              <strong>5+ &amp; 10+ Bathrooms</strong>
+              <p>Custom portfolio pricing is available on multi-unit orders — share your unit count in the Cart quote request.</p>
+            </div>
+            <div class="trade-term-card ms-reveal" style="--reveal-delay:100ms;">
+              <div class="eyebrow">Transit Care</div>
+              <strong>Breakage Protection</strong>
+              <p>Fragile stone, porcelain, and glass pieces are individually cushioned; damaged arrivals are replaced promptly.</p>
+            </div>
+            <div class="trade-term-card ms-reveal" style="--reveal-delay:150ms;">
+              <div class="eyebrow">Billing</div>
+              <strong>Itemized Invoices</strong>
+              <p>Clean order summaries and invoice documentation provided for hospitality and management accounting.</p>
+            </div>
           </div>
         </div>
-      </div>
-    </section>
+      </section>
 
-    <section class="container" style="padding: 56px 18px 64px; text-align: center;">
-      <div class="eyebrow">Ready to Furnish?</div>
-      <h2 style="font-size:34px;margin:0 0 12px;">Start with a complete Turnkey Suite</h2>
-      <p style="font-size:13.5px;color:var(--taupe);max-width:520px;margin:0 auto 24px;line-height:1.65;">Each Suite bundles 7 harmonized pieces at one flat price, or mix individual standalone Objects with full dimensions.</p>
-      <div style="display:flex;flex-wrap:wrap;gap:12px;justify-content:center;">
-        <a class="btn-primary" href="suites.html">Explore Turnkey Suites</a>
-        <a class="btn-outline" href="objects.html">Shop Standalone Objects</a>
-      </div>
-    </section>
+      <section class="delivery-band">
+        <div class="container">
+          <div class="eyebrow light">Regional Fulfillment</div>
+          <h2 style="font-size:36px;margin:0 0 28px;color:var(--alabaster);">Delivery Across Egypt's Premier Stay Markets</h2>
+          <div id="deliveryCarousel" class="delivery-grid">
+            <div class="delivery-item">
+              <span class="delivery-item-num">01</span>
+              <h3>Greater Cairo</h3>
+              <p>Direct delivery for Zamalek, Maadi, New Cairo, Sheikh Zayed, and Heliopolis units with careful protective wrapping for fragile pieces.</p>
+            </div>
+            <div class="delivery-item">
+              <span class="delivery-item-num">02</span>
+              <h3>North Coast (Sahel)</h3>
+              <p>Seasonal villa replenishment across Hacienda, Marassi, Almaza, and neighboring compounds — packed neatly by bathroom.</p>
+            </div>
+            <div class="delivery-item">
+              <span class="delivery-item-num">03</span>
+              <h3>El Gouna &amp; Red Sea</h3>
+              <p>Consolidated shipping for boutique properties and multi-unit operators, labeled per room so housekeeping can stage straight from the box.</p>
+            </div>
+          </div>
+          <div id="deliveryDots" class="delivery-carousel-dots" aria-hidden="true">
+            <span class="active"></span><span></span><span></span>
+          </div>
+        </div>
+      </section>
+
+      <section class="container ms-reveal" style="padding: 56px 18px 64px; text-align: center;">
+        <div class="eyebrow">Ready to Furnish?</div>
+        <h2 style="font-size:34px;margin:0 0 12px;">Start with a complete Turnkey Suite</h2>
+        <p style="font-size:13.5px;color:var(--taupe);max-width:520px;margin:0 auto 24px;line-height:1.65;">Each Suite bundles 7 harmonized pieces at one flat price, or mix individual standalone Objects with full dimensions.</p>
+        <div style="display:flex;flex-wrap:wrap;gap:12px;justify-content:center;">
+          <a class="btn-primary" href="suites.html">Explore Turnkey Suites</a>
+          <a class="btn-outline" href="objects.html">Shop Standalone Objects</a>
+        </div>
+      </section>
+    </div>
   </main>
 
   <div id="siteFooter"></div>
 
-  <script src="js/data.js"></script>
-  <script src="js/app.js"></script>
+  <script src="js/data.js?v=20261227e"></script>
+  <script src="js/app.js?v=20261227e"></script>
+  <script>
+    (function initTradeCarousel() {
+      const track = document.getElementById("deliveryCarousel");
+      const dots = Array.from(document.querySelectorAll("#deliveryDots span"));
+      if (!track || !dots.length) return;
+      let raf = 0;
+      function syncDots() {
+        raf = 0;
+        const step = track.firstElementChild ? track.firstElementChild.getBoundingClientRect().width + 14 : 1;
+        const idx = Math.max(0, Math.min(dots.length - 1, Math.round(track.scrollLeft / step)));
+        dots.forEach((d, i) => d.classList.toggle("active", i === idx));
+      }
+      track.addEventListener("scroll", () => {
+        if (!raf) raf = requestAnimationFrame(syncDots);
+      }, { passive: true });
+    })();
+  </script>
 </body>
 </html>

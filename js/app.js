@@ -193,7 +193,7 @@
         </div>
         <div id="toast" class="toast" role="status" aria-live="polite"></div>
         <div id="detailModal" class="backdrop" role="dialog" aria-modal="true" aria-label="Item details">
-          <div class="modal">
+          <div class="modal detail-modal">
             <div class="sheet-handle"></div>
             <button id="closeDetail" class="close-btn" type="button" aria-label="Close">&times;</button>
             <div id="detailBody"></div>
@@ -500,36 +500,40 @@
     const activeImg = activeView === "isolated" ? obj.isolated_image : obj.image;
 
     detailBody.innerHTML = `
-      <div class="eyebrow">${obj.id} · ${escHtml(obj.material)}</div>
-      <h2 style="margin:0 0 10px;font-size:28px;line-height:1.1;">${escHtml(obj.name)}</h2>
-      ${includedSuite && !fromSuite ? `<div class="included-suite-pill" style="margin-bottom:10px;">✓ Included in your ${getSuiteShortName(includedSuite)}${inCart ? ` (+${inCart.qty} extra)` : ""}</div>` : ""}
-      ${hasIsolated ? `
-        <div class="lb-view-tabs" role="tablist" aria-label="Product image view">
-          <button type="button" class="lb-view-tab${activeView === "context" ? " active" : ""}" data-view="context">In Context</button>
-          <button type="button" class="lb-view-tab${activeView === "isolated" ? " active" : ""}" data-view="isolated">Isolated View</button>
-        </div>
-      ` : ""}
-      ${pictureHtml(activeImg, obj.name, { width: 800, height: 600, lazy: false, pictureClass: `lb-media-pic${activeView === "isolated" ? " is-isolated" : ""}` })}
-      <p style="font-size:13.5px;line-height:1.65;color:var(--taupe);margin:0 0 14px;">${escHtml(obj.tagline)}</p>
-      <div class="lb-spec-grid">
-        <div class="lb-spec-row"><span>Dimensions</span><strong>${escHtml(obj.dims || "Standard bath scale")}</strong></div>
-        <div class="lb-spec-row"><span>Placement</span><strong>${escHtml(obj.mounting || "Freestanding")}</strong></div>
-        <div class="lb-spec-row"><span>Care</span><strong>${escHtml(obj.care || "Wipe gently with soft cloth.")}</strong></div>
-      </div>
-      ${fromSuite ? `
-        <div style="display:flex;justify-content:space-between;align-items:center;padding-top:14px;border-top:1px solid var(--stone);gap:12px;flex-wrap:wrap;">
-          <span style="font-size:12px;color:var(--taupe);">Included in this flat-price Turnkey Suite (${escHtml(obj.pieces)}).</span>
-          <a class="text-link" href="objects.html?q=${encodeURIComponent(obj.id)}">View Standalone &rarr;</a>
-        </div>
-      ` : `
-        <div style="display:flex;justify-content:space-between;align-items:center;padding-top:14px;border-top:1px solid var(--stone);gap:12px;">
-          <div>
-            <span style="font-size:10px;letter-spacing:0.1em;text-transform:uppercase;color:var(--taupe);display:block;">${escHtml(obj.unit_label || "Unit")} · ${escHtml(obj.pieces)}</span>
-            <strong class="serif" style="font-size:28px;">EGP ${obj.price.toLocaleString()}</strong>
+      <div class="lb-hero-wrap${activeView === "isolated" ? " is-isolated" : ""}">
+        ${pictureHtml(activeImg, obj.name, { width: 800, height: 600, lazy: false, pictureClass: "lb-media-pic" })}
+        ${hasIsolated ? `
+          <div class="lb-view-tabs" role="tablist" aria-label="Product image view">
+            <button type="button" class="lb-view-tab${activeView === "context" ? " active" : ""}" data-view="context">In Context</button>
+            <button type="button" class="lb-view-tab${activeView === "isolated" ? " active" : ""}" data-view="isolated">Isolated View</button>
           </div>
-          <div id="lbCtaSlot" class="obj-actions-wrap"></div>
+        ` : ""}
+      </div>
+      <div class="lb-content">
+        <div class="eyebrow">${obj.id} · ${escHtml(obj.material)}</div>
+        <h2 style="margin:0 0 10px;font-size:28px;line-height:1.1;">${escHtml(obj.name)}</h2>
+        ${includedSuite && !fromSuite ? `<div class="included-suite-pill" style="margin-bottom:10px;">✓ Included in your ${getSuiteShortName(includedSuite)}${inCart ? ` (+${inCart.qty} extra)` : ""}</div>` : ""}
+        <p style="font-size:13.5px;line-height:1.65;color:var(--taupe);margin:0 0 14px;">${escHtml(obj.tagline)}</p>
+        <div class="lb-spec-grid">
+          <div class="lb-spec-row"><span>Dimensions</span><strong>${escHtml(obj.dims || "Standard bath scale")}</strong></div>
+          <div class="lb-spec-row"><span>Placement</span><strong>${escHtml(obj.mounting || "Freestanding")}</strong></div>
+          <div class="lb-spec-row"><span>Care</span><strong>${escHtml(obj.care || "Wipe gently with soft cloth.")}</strong></div>
         </div>
-      `}
+        ${fromSuite ? `
+          <div class="lb-foot is-suite">
+            <span style="font-size:12px;color:var(--taupe);">Included in this flat-price Turnkey Suite (${escHtml(obj.pieces)}).</span>
+            <a class="text-link" href="objects.html?q=${encodeURIComponent(obj.id)}">View Standalone &rarr;</a>
+          </div>
+        ` : `
+          <div class="lb-foot">
+            <div>
+              <span style="font-size:10px;letter-spacing:0.1em;text-transform:uppercase;color:var(--taupe);display:block;">${escHtml(obj.unit_label || "Unit")} · ${escHtml(obj.pieces)}</span>
+              <strong class="serif" style="font-size:28px;">EGP ${obj.price.toLocaleString()}</strong>
+            </div>
+            <div id="lbCtaSlot" class="obj-actions-wrap"></div>
+          </div>
+        `}
+      </div>
     `;
 
     detailBody.querySelectorAll(".lb-view-tab").forEach(tab => {
@@ -842,6 +846,31 @@
     }
   });
 
+  // One-shot IntersectionObserver reveals (zero scroll-listener cost)
+  let revealObserver = null;
+  const prefersReducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (!prefersReducedMotion && "IntersectionObserver" in window) {
+    document.body.classList.add("has-reveal");
+    revealObserver = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("is-revealed");
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.08, rootMargin: "0px 0px -28px 0px" });
+  }
+
+  function observeReveals(root = document) {
+    if (!root) return;
+    const nodes = root.querySelectorAll(".ms-reveal:not(.is-revealed)");
+    if (!revealObserver) {
+      nodes.forEach(el => el.classList.add("is-revealed"));
+      return;
+    }
+    nodes.forEach(el => revealObserver.observe(el));
+  }
+
   // Expose minimal shared API for page renderers
   window.MS = {
     cart,
@@ -850,6 +879,7 @@
     createQtyStepper,
     openLightbox,
     onCartChange,
+    observeReveals,
     getIncludedSuiteForSku,
     getSuiteShortName,
     syncGlobalSearchUi,
@@ -862,4 +892,5 @@
 
   updateSummaryBar();
   wireLoadedImages(document);
+  observeReveals(document);
 })();

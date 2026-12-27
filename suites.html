@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" onload="this.onload=null;this.rel='stylesheet'" />
   <noscript><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" /></noscript>
-  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="stylesheet" href="css/styles.css?v=20261227e" />
 </head>
 <body data-page="suites">
   <a class="skip-link" href="#mainContent">Skip to content</a>
@@ -27,6 +27,7 @@
 
     <nav class="jump-strip" aria-label="Jump to suite">
       <div id="suiteJumpStrip" class="jump-strip-inner"></div>
+      <div class="jump-progress" aria-hidden="true"><span id="jumpProgressBar"></span></div>
     </nav>
 
     <div id="suitesShowcaseRoot"></div>
@@ -47,11 +48,12 @@
 
   <div id="siteFooter"></div>
 
-  <script src="js/data.js"></script>
-  <script src="js/app.js"></script>
+  <script src="js/data.js?v=20261227e"></script>
+  <script src="js/app.js?v=20261227e"></script>
   <script>
     (function initSuites() {
       const jumpStrip = document.getElementById("suiteJumpStrip");
+      const progressBar = document.getElementById("jumpProgressBar");
       const root = document.getElementById("suitesShowcaseRoot");
 
       jumpStrip.innerHTML = SUITES.map((s, idx) =>
@@ -97,44 +99,47 @@
 
         return `
           <section id="${kit.id}" class="suite-showcase ${isDark ? "is-dark" : "is-warm"}" data-suite-id="${kit.id}">
-            <div class="container">
-              <div class="suite-showcase-grid">
-                <div class="suite-showcase-media img-shell${isDark ? " dark-shell" : ""}">
-                  ${pictureHtml(kit.hero_image, kit.name, { width: kit.img_w, height: kit.img_h, lazy: idx > 0 })}
-                  <span class="suite-roman-badge">${escHtml(kit.roman)}</span>
-                </div>
-                <div class="suite-showcase-info">
-                  <div class="eyebrow${isDark ? " light" : ""}">${escHtml(kit.roman)} · ${kit.sku_ids.length}-Piece Package</div>
-                  <h2>${escHtml(kit.name)}</h2>
-                  <p class="suite-desc">${escHtml(kit.short_pos)}</p>
-                  <details class="suite-details">
-                    <summary>Specs, Care &amp; Compatibility</summary>
-                    <div class="suite-details-body">
-                      <div><strong>Best fit:</strong> ${escHtml(kit.fit)}</div>
-                      <div><strong>Overview:</strong> ${escHtml(kit.summary)}</div>
-                      <div><strong>Care &amp; setup:</strong> ${escHtml(kit.care)}</div>
-                    </div>
-                  </details>
-                  <div class="suite-showcase-actions">
-                    <div class="suite-showcase-price">
-                      <span class="suite-flat-tag">Flat Package Price</span>
-                      <div>
-                        <span class="amt">EGP ${kit.bundle_price.toLocaleString()}</span>
-                        <span class="meta">All ${kit.sku_ids.length} pieces</span>
+            <div class="suite-lookbook-stage">
+              <div class="suite-visual-pin img-shell${isDark ? " dark-shell" : ""}">
+                ${pictureHtml(kit.hero_image, kit.name, { width: kit.img_w, height: kit.img_h, lazy: idx > 0 })}
+                <span class="suite-roman-badge">${escHtml(kit.roman)}</span>
+                <div class="suite-pin-scrim" aria-hidden="true"></div>
+              </div>
+              <div class="suite-sheet-curtain">
+                <div class="container">
+                  <div class="suite-showcase-info ms-reveal">
+                    <div class="eyebrow${isDark ? " light" : ""}">${escHtml(kit.roman)} · ${kit.sku_ids.length}-Piece Package</div>
+                    <h2>${escHtml(kit.name)}</h2>
+                    <p class="suite-desc">${escHtml(kit.short_pos)}</p>
+                    <details class="suite-details">
+                      <summary>Specs, Care &amp; Compatibility</summary>
+                      <div class="suite-details-body">
+                        <div><strong>Best fit:</strong> ${escHtml(kit.fit)}</div>
+                        <div><strong>Overview:</strong> ${escHtml(kit.summary)}</div>
+                        <div><strong>Care &amp; setup:</strong> ${escHtml(kit.care)}</div>
                       </div>
+                    </details>
+                    <div class="suite-showcase-actions">
+                      <div class="suite-showcase-price">
+                        <span class="suite-flat-tag">Flat Package Price</span>
+                        <div>
+                          <span class="amt">EGP ${kit.bundle_price.toLocaleString()}</span>
+                          <span class="meta">All ${kit.sku_ids.length} pieces</span>
+                        </div>
+                      </div>
+                      <div class="suite-cta-slot"></div>
                     </div>
-                    <div class="suite-cta-slot"></div>
+                  </div>
+                  <div class="suite-breakdown-block ms-reveal" style="--reveal-delay:60ms;">
+                    <details class="suite-pieces-details"${window.innerWidth >= 640 ? " open" : ""}>
+                      <summary>
+                        <span class="suite-breakdown-title">Included in ${escHtml(kit.roman)} (${kit.sku_ids.length} pieces)</span>
+                        <span class="suite-pieces-toggle-icon" aria-hidden="true"></span>
+                      </summary>
+                      <div class="suite-pieces-grid">${piecesHtml}</div>
+                    </details>
                   </div>
                 </div>
-              </div>
-              <div class="suite-breakdown-block">
-                <details class="suite-pieces-details"${window.innerWidth >= 640 ? " open" : ""}>
-                  <summary>
-                    <span class="suite-breakdown-title">Included in ${escHtml(kit.roman)} (${kit.sku_ids.length} pieces)</span>
-                    <span class="suite-pieces-toggle-icon" aria-hidden="true"></span>
-                  </summary>
-                  <div class="suite-pieces-grid">${piecesHtml}</div>
-                </details>
               </div>
             </div>
           </section>
@@ -158,13 +163,18 @@
       syncAllSuiteButtons();
       MS.onCartChange(syncAllSuiteButtons);
       wireLoadedImages(root);
+      MS.observeReveals(root);
+
+      function getHeaderH() {
+        return parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--header-h")) || 0;
+      }
 
       function alignToHash() {
         if (!window.location.hash) return;
         const target = document.getElementById(window.location.hash.slice(1));
         if (!target) return;
-        const headerH = document.querySelector(".header-wrap")?.getBoundingClientRect().height || 0;
-        const jumpH = jumpStrip.getBoundingClientRect().height || 0;
+        const headerH = getHeaderH();
+        const jumpH = jumpStrip.parentElement.getBoundingClientRect().height || 0;
         const top = target.getBoundingClientRect().top + window.scrollY - headerH - jumpH + 1;
         window.scrollTo({ top: Math.max(0, top), behavior: "instant" });
       }
@@ -174,21 +184,30 @@
       const pills = Array.from(jumpStrip.querySelectorAll(".jump-pill"));
       const sections = SUITES.map(s => document.getElementById(s.id)).filter(Boolean);
       let raf = 0;
-      function updateActiveJumpPill() {
-        const headerVis = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--header-visible-h")) || 0;
-        const jumpH = jumpStrip.getBoundingClientRect().height || 0;
+      function updateScrollUi() {
+        const headerH = getHeaderH();
+        const headerVis = document.body.classList.contains("nav-is-hidden") ? 0 : headerH;
+        const jumpH = jumpStrip.parentElement.getBoundingClientRect().height || 0;
         const threshold = headerVis + jumpH + 40;
         let active = sections[0]?.id;
         for (const sec of sections) {
           if (sec.getBoundingClientRect().top <= threshold) active = sec.id;
         }
         pills.forEach(p => p.classList.toggle("active", p.getAttribute("href") === `#${active}`));
+
+        if (progressBar && sections.length) {
+          const rootRect = root.getBoundingClientRect();
+          const total = Math.max(1, rootRect.height - window.innerHeight * 0.55);
+          const progressed = Math.max(0, Math.min(1, (-rootRect.top + threshold) / total));
+          progressBar.style.transform = `scaleX(${progressed.toFixed(4)})`;
+        }
       }
       window.addEventListener("scroll", () => {
         if (raf) return;
-        raf = requestAnimationFrame(() => { raf = 0; updateActiveJumpPill(); });
+        raf = requestAnimationFrame(() => { raf = 0; updateScrollUi(); });
       }, { passive: true });
-      setTimeout(updateActiveJumpPill, 80);
+      window.addEventListener("resize", updateScrollUi, { passive: true });
+      setTimeout(updateScrollUi, 80);
     })();
   </script>
 </body>
