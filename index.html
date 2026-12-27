@@ -18,45 +18,51 @@
   <div id="siteHeader"></div>
 
   <main id="mainContent">
-    <!-- Tier 1: Quiet Editorial Hero (brand-first, no rigid material lock-in) -->
-    <section class="hero">
-      <div class="hero-visual">
-        <picture>
-          <source type="image/webp" srcset="assets/suites/hero_campaign-768.webp 768w, assets/suites/hero_campaign.webp 1344w" sizes="100vw" />
-          <img src="assets/suites/hero_campaign.jpg" alt="Maison Séjour Bathroom Sanctuary" width="1344" height="756" fetchpriority="high" decoding="sync" />
-        </picture>
-      </div>
-      <div class="hero-copy">
-        <div class="eyebrow">The Bath Edition · Quiet Hospitality</div>
-        <h1>Tactile Calm for <em>Five-Star</em> Stays.</h1>
-        <p>
-          Cohesive bath and countertop essentials curated for boutique stays,
-          short-let residences, and calm everyday living.
-        </p>
-        <div class="hero-cta-row">
-          <a class="btn-light" href="suites.html">Explore Turnkey Suites</a>
-          <a class="text-link light" href="objects.html">Shop Standalone Objects &rarr;</a>
+    <!-- Tier 1: Apple-Style Pinned Editorial Hero -->
+    <section class="hero" id="heroStage">
+      <div class="hero-visual-stage" aria-hidden="true">
+        <div class="hero-visual">
+          <picture>
+            <source type="image/webp" srcset="assets/suites/hero_campaign-768.webp 768w, assets/suites/hero_campaign.webp 1344w" sizes="100vw" />
+            <img src="assets/suites/hero_campaign.jpg" alt="" width="1344" height="756" fetchpriority="high" decoding="sync" />
+          </picture>
         </div>
-        <div class="pillars">
-          <div class="pillar"><strong>4 Suites</strong><span>Flat Package Price</span></div>
-          <div class="pillar"><strong>32 Objects</strong><span>Unit Pricing &amp; Specs</span></div>
-          <div class="pillar"><strong>Trade</strong><span>Bulk &amp; Host Orders</span></div>
+        <div class="hero-scrim"></div>
+      </div>
+      <div class="hero-copy-track">
+        <div class="hero-copy">
+          <div class="eyebrow">The Bath Edition · Quiet Hospitality</div>
+          <h1>Tactile Calm for <em>Five-Star</em> Stays.</h1>
+          <p>
+            Cohesive bath and countertop essentials curated for boutique stays,
+            short-let residences, and calm everyday living.
+          </p>
+          <div class="hero-cta-row">
+            <a class="btn-light" href="suites.html">Explore Turnkey Suites</a>
+            <a class="text-link light" href="objects.html">Shop Standalone Objects &rarr;</a>
+          </div>
+          <div class="pillars">
+            <div class="pillar"><strong>4 Suites</strong><span>Flat Package Price</span></div>
+            <div class="pillar"><strong>32 Objects</strong><span>Unit Pricing &amp; Specs</span></div>
+            <div class="pillar"><strong>Trade</strong><span>Bulk &amp; Host Orders</span></div>
+          </div>
         </div>
       </div>
-    </section>
 
-    <!-- Editorial Threshold Statement -->
-    <section class="manifesto">
-      <div class="eyebrow">The Maison Séjour Standard</div>
-      <h2>The bathroom is where guests quietly measure the care of an entire stay.</h2>
-      <p>
-        Every piece is chosen for calm proportion, durability between turnovers, and cohesive styling —
-        available as a flat-price room suite or individually with full dimensions.
-      </p>
-    </section>
+      <!-- Smooth Curtain Transition glides directly over the pinned hero -->
+      <div class="manifesto-curtain">
+        <section class="manifesto">
+          <div class="eyebrow">The Maison Séjour Standard</div>
+          <h2>The bathroom is where guests quietly measure the care of an entire stay.</h2>
+          <p>
+            Every piece is chosen for calm proportion, durability between turnovers, and cohesive styling —
+            available as a flat-price room suite or individually with full dimensions.
+          </p>
+        </section>
+      </div>
 
-    <!-- Distinct Two-Pathway Editorial Doorways (NO repeated catalog grid) -->
-    <section class="doorways-section" aria-label="Primary shopping pathways">
+      <!-- Distinct Two-Pathway Editorial Doorways (NO repeated catalog grid) -->
+      <section class="doorways-section" aria-label="Primary shopping pathways">
       <div class="doorways-grid">
         <a class="doorway" href="suites.html">
           <div class="doorway-media img-shell dark-shell">
@@ -87,6 +93,7 @@
           </div>
         </a>
       </div>
+      </section>
     </section>
 
     <!-- Quiet Typographic Chapter Index (links cleanly into objects.html) -->

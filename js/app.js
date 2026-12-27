@@ -313,6 +313,17 @@
   updateHeaderHeightVar();
   window.addEventListener("resize", updateHeaderHeightVar, { passive: true });
 
+  const heroStage = document.getElementById("heroStage");
+  const heroCopyTrack = heroStage ? heroStage.querySelector(".hero-copy-track") : null;
+  function updateHeroProgress() {
+    if (!heroStage) return;
+    const rect = heroStage.getBoundingClientRect();
+    const trackH = heroCopyTrack ? heroCopyTrack.offsetHeight : heroStage.offsetHeight;
+    const scrollable = Math.max(1, trackH * 0.82);
+    const p = Math.max(0, Math.min(1, -rect.top / scrollable));
+    heroStage.style.setProperty("--hero-p", p.toFixed(4));
+  }
+
   let scrollDirRaf = 0;
   function handleScrollNav() {
     scrollDirRaf = 0;
@@ -322,6 +333,7 @@
     lastScrollY = y;
 
     if (siteHeader) siteHeader.classList.toggle("is-scrolled", y > 8);
+    updateHeroProgress();
 
     const forceVisible =
       document.body.classList.contains("modal-open") ||
