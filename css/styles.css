@@ -132,28 +132,22 @@ img.fade-img.is-loaded { opacity: 1; }
    ===================================================================== */
 :root {
   --header-visible-h: 96px;
-  --nav-hide-ease: cubic-bezier(0.32, 0.72, 0, 1);
-  --nav-show-ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --nav-offset: 0px;
 }
 #siteHeader {
   position: sticky;
   top: 0;
   z-index: 50;
   width: 100%;
-  opacity: 1;
-  transform: translate3d(0, 0, 0);
-  transition:
-    transform 300ms var(--nav-show-ease),
-    opacity 220ms ease;
-  will-change: transform, opacity;
+  transform: translate3d(0, calc(-1 * var(--nav-offset, 0px)), 0);
+  will-change: transform;
+  transition: none;
 }
-#siteHeader.is-hidden {
-  transform: translate3d(0, -100%, 0);
-  opacity: 0;
+#siteHeader.is-snapping {
+  transition: transform 220ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+#siteHeader.is-fully-hidden {
   pointer-events: none;
-  transition:
-    transform 360ms var(--nav-hide-ease),
-    opacity 240ms ease;
 }
 .header-wrap {
   position: relative;
@@ -163,22 +157,17 @@ img.fade-img.is-loaded { opacity: 1; }
   border-bottom: 1px solid var(--stone);
   box-shadow: 0 1px 0 rgba(28, 25, 23, 0);
   transition:
-    background 240ms ease,
-    box-shadow 260ms ease,
-    border-color 240ms ease;
+    background 200ms ease,
+    box-shadow 220ms ease,
+    border-color 200ms ease;
 }
-#siteHeader.is-scrolled:not(.is-hidden) .header-wrap {
+#siteHeader.is-scrolled:not(.is-fully-hidden) .header-wrap {
   background: rgba(250, 247, 242, 0.98);
   box-shadow: 0 8px 24px rgba(28, 25, 23, 0.06);
   border-bottom-color: rgba(213, 201, 186, 0.85);
 }
 @media (prefers-reduced-motion: reduce) {
-  #siteHeader,
-  #siteHeader.is-hidden,
-  .jump-strip,
-  .objects-toolbar-wrap {
-    transition: none !important;
-  }
+  #siteHeader.is-snapping { transition: none !important; }
 }
 .nav {
   display: flex;
@@ -1007,10 +996,7 @@ img.fade-img.is-loaded { opacity: 1; }
   background: rgba(28, 25, 23, 0.96);
   backdrop-filter: blur(12px);
   border-bottom: 1px solid var(--espresso-line);
-  transition: top 300ms var(--nav-show-ease);
-}
-body.nav-is-hidden .jump-strip {
-  transition: top 360ms var(--nav-hide-ease);
+  transition: none;
 }
 .jump-strip-inner {
   display: flex;
@@ -1254,10 +1240,7 @@ body.nav-is-hidden .jump-strip {
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
   border-bottom: 1px solid var(--stone);
-  transition: top 300ms var(--nav-show-ease);
-}
-body.nav-is-hidden .objects-toolbar-wrap {
-  transition: top 360ms var(--nav-hide-ease);
+  transition: none;
 }
 .objects-toolbar {
   display: flex;

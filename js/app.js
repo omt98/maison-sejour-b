@@ -288,72 +288,60 @@
   const checkoutBtn = document.getElementById("checkoutBtn");
   const copyQuoteBtn = document.getElementById("copyQuoteBtn");
 
-  let lastScrollY = window.scrollY;
-  let scrollAnchorY = window.scrollY;
-  let headerHidden = false;
+  // 1:1 scroll-linked top bar: translates pixel-for-pixel with scroll speed
+  let lastScrollY = Math.max(0, window.scrollY);
+  let navOffset = 0; // 0 (fully visible) .. headerH (fully tucked above viewport)
+  let headerH = Math.round(headerWrap ? headerWrap.getBoundingClientRect().height : 96);
 
-  function setHeaderHidden(hidden) {
-    if (!siteHeader) return;
-    headerHidden = hidden;
-    siteHeader.classList.toggle("is-hidden", hidden);
-    document.body.classList.toggle("nav-is-hidden", hidden);
-    const h = Math.round(headerWrap ? headerWrap.getBoundingClientRect().height : 0);
-    document.documentElement.style.setProperty("--header-visible-h", hidden ? "0px" : `${h}px`);
+  function applyNavOffset(offset, snap = false) {
+    navOffset = Math.max(0, Math.min(headerH, offset));
+    const root = document.documentElement.style;
+    root.setProperty("--nav-offset", `${navOffset}px`);
+    root.setProperty("--header-visible-h", `${Math.max(0, headerH - navOffset)}px`);
+    if (siteHeader) {
+      siteHeader.classList.toggle("is-snapping", snap);
+      siteHeader.classList.toggle("is-fully-hidden", navOffset >= headerH - 0.5);
+    }
   }
 
   function updateHeaderHeightVar() {
     if (!headerWrap) return;
-    const h = Math.round(headerWrap.getBoundingClientRect().height);
-    document.documentElement.style.setProperty("--header-h", `${h}px`);
-    document.documentElement.style.setProperty("--header-visible-h", headerHidden ? "0px" : `${h}px`);
+    headerH = Math.round(headerWrap.getBoundingClientRect().height);
+    document.documentElement.style.setProperty("--header-h", `${headerH}px`);
+    applyNavOffset(Math.min(navOffset, headerH), false);
   }
   updateHeaderHeightVar();
   window.addEventListener("resize", updateHeaderHeightVar, { passive: true });
 
-  // Asymmetric, jitter-free auto-hide navbar on scroll down; quick silky reveal on scroll up
   let scrollDirRaf = 0;
   function handleScrollNav() {
     scrollDirRaf = 0;
     const maxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
     const y = Math.min(maxScroll, Math.max(0, window.scrollY));
-    const headerH = headerWrap ? headerWrap.getBoundingClientRect().height : 96;
+    const delta = y - lastScrollY;
+    lastScrollY = y;
 
-    if (siteHeader) siteHeader.classList.toggle("is-scrolled", y > 12);
+    if (siteHeader) siteHeader.classList.toggle("is-scrolled", y > 8);
 
-    const keepShown =
-      y <= headerH + 40 ||
+    const forceVisible =
       document.body.classList.contains("modal-open") ||
       searchDrawer.classList.contains("open") ||
       (siteHeader && siteHeader.contains(document.activeElement));
 
-    if (keepShown) {
-      if (headerHidden) setHeaderHidden(false);
-      lastScrollY = y;
-      scrollAnchorY = y;
+    if (forceVisible) {
+      if (navOffset !== 0) applyNavOffset(0, true);
       return;
     }
 
-    // Ignore bottom rubber-band bounce on iOS/macOS
-    if (y >= maxScroll - 24 && lastScrollY >= maxScroll - 24) {
-      lastScrollY = y;
+    if (y <= 0) {
+      applyNavOffset(0, false);
       return;
     }
 
-    const dir = y - lastScrollY;
-    // Reset hysteresis anchor whenever direction reverses
-    if ((dir > 0 && lastScrollY < scrollAnchorY) || (dir < 0 && lastScrollY > scrollAnchorY)) {
-      scrollAnchorY = lastScrollY;
+    // Track scroll delta directly 1:1 (positive = hide upward, negative = reveal downward)
+    if (delta !== 0) {
+      applyNavOffset(navOffset + delta, false);
     }
-    const travel = y - scrollAnchorY;
-
-    if (travel >= 28 && !headerHidden) {
-      setHeaderHidden(true);
-      scrollAnchorY = y;
-    } else if (travel <= -8 && headerHidden) {
-      setHeaderHidden(false);
-      scrollAnchorY = y;
-    }
-    lastScrollY = y;
   }
 
   window.addEventListener("scroll", () => {
@@ -363,7 +351,7 @@
 
   if (siteHeader) {
     siteHeader.addEventListener("focusin", () => {
-      if (headerHidden) setHeaderHidden(false);
+      if (navOffset > 0) applyNavOffset(0, true);
     });
   }
 
