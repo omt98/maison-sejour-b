@@ -351,7 +351,8 @@
     }
     scrollAccum += delta;
 
-    if (scrollAccum >= 12 && y > headerH) {
+    const hideMinY = heroStage ? 16 : headerH;
+    if (scrollAccum >= 12 && y > hideMinY) {
       setNavHidden(true);
       scrollAccum = 0;
     } else if (scrollAccum <= -8) {

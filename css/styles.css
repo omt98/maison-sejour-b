@@ -53,6 +53,7 @@ body {
   display: flex;
   flex-direction: column;
 }
+body[data-page="home"] { padding-top: 0; }
 body.has-floating-bar { padding-bottom: calc(82px + var(--safe-bottom)); }
 body.modal-open { overflow: hidden; padding-right: var(--sb-comp, 0px); }
 @media (min-width: 980px) {
@@ -517,7 +518,7 @@ body.nav-is-hidden .objects-toolbar-wrap {
   display: flex;
   flex-direction: column;
   justify-content: flex-start;
-  padding-top: max(180px, calc(100svh - var(--header-h, 109px) - 430px));
+  padding-top: max(calc(var(--header-h, 109px) + 180px), calc(100svh - 430px));
   padding-bottom: 112px;
 }
 .hero-copy {
@@ -597,7 +598,7 @@ body.nav-is-hidden .objects-toolbar-wrap {
   .hero-cta-row .btn-light { width: auto; }
   .hero-cta-row .text-link.light { align-self: auto; }
   .hero-copy-track {
-    padding-top: max(220px, calc(100svh - var(--header-h, 109px) - 360px));
+    padding-top: max(calc(var(--header-h, 109px) + 220px), calc(100svh - 360px));
     padding-bottom: 132px;
   }
 }
@@ -615,7 +616,7 @@ body.nav-is-hidden .objects-toolbar-wrap {
   .hero-copy-track {
     min-height: 130vh;
     min-height: 130svh;
-    padding-top: max(120px, calc((100svh - var(--header-h, 69px) - 420px) * 0.55));
+    padding-top: max(calc(var(--header-h, 69px) + 120px), calc(var(--header-h, 69px) + (100svh - var(--header-h, 69px) - 420px) * 0.55));
     padding-bottom: 160px;
   }
   .hero-copy {
